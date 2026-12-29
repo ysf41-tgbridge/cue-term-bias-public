@@ -1,0 +1,15 @@
+{
+ "source": "renal8d_full.m4a",
+ "source_sha256": "014db571d922b66dbebf25a37833d1ed151886b8e13283a1c8c5999a47a0f459",
+ "arms": {
+  "levels": {
+   "arm": "levels",
+   "seconds": 216.7,
+   "sha256": "0a40b6d486f6223733f3ff45887680f0a5e042c6881db877754ef69db97735b5",
+   "bytes": 45879736,
+   "filter": "loudnorm=I=-16:TP=-1.5:LRA=11,highpass=f=80",
+   "windows": 48,
+   "chars": 20070
+  }
+ }
+}
