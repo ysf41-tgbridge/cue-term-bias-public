@@ -36,7 +36,6 @@ jobs:
       - name: cohere alone, plus terms, plus review (clip 1 and clip 2)
         run: /tmp/bigenv/bin/python run_open_pipeline.py
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: open-pipeline-results
           path: |
