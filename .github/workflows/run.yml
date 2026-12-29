@@ -26,6 +26,9 @@ jobs:
         run: python run_here.py
       - name: run whisper and dual-pass arms
         run: python run_extra.py
+      - name: run ready-made open models
+        run: python run_big.py
+        continue-on-error: true
       - name: apply the text layer
         run: python run_textlayer.py
       - uses: actions/upload-artifact@v4
@@ -36,5 +39,6 @@ jobs:
             work/out/**
             work/extra_arms/out/**
             work/textlayer/**
+            work/big_models/out/**
             work/**.log
           if-no-files-found: warn
