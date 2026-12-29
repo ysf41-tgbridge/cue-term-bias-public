@@ -66,7 +66,8 @@ def repair(text: str, glossary: list[str]) -> tuple[str, list[dict], list[dict]]
             cands = sorted({idx[k] for k in near})
         if len(cands) == 1:
             out.append(text[pos:m.start()])
-            out.append(cands[0])
+            prefix = "و" if tok.startswith("و") and len(tok) > len(cands[0]) else ""
+            out.append((prefix + " " if prefix else "") + cands[0])
             pos = m.end()
             replaced.append({"arabic": tok, "term": cands[0], "how": "exact" if exact else "one_edit"})
         elif len(cands) > 1:
