@@ -131,25 +131,32 @@ def apply_terms(text: str, pairs: list[dict]) -> tuple[str, list[dict]]:
 
 
 def transcribe_all(clips, outdir) -> dict:
-    """Stage 1: Cohere alone, on every clip, then free the 4.3 GB of weights."""
-    from transformers import pipeline
+    """Stage 1: Cohere alone, on every clip, then free the 4.3 GB of weights.
 
-    asr = pipeline("automatic-speech-recognition", model=ASR_MODEL, device=-1)
+    The generic ASR pipeline cannot drive this model: it needs the decoder prompt that carries the
+    language and transcript mode, which only the processor's apply_transcription_request adds. So
+    the model is called the way its own card documents. language=None (detect) keeps this arm on
+    the same footing as the earlier pipeline-based Cohere runs.
+    """
+    import torch
+    from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
+
+    processor = AutoProcessor.from_pretrained(ASR_MODEL)
+    model = AutoModelForSpeechSeq2Seq.from_pretrained(ASR_MODEL)
+    model.eval()
+    print("COHERE_READY", ASR_MODEL, str(model.dtype), flush=True)
     texts = {}
     for tag, wav, _ref in clips:
-        out = asr(str(wav))
-        text = (out["text"] if isinstance(out, dict) else str(out)).strip()
+        inputs = processor.apply_transcription_request(str(wav), language=None)
+        with torch.inference_mode():
+            outputs = model.generate(**inputs.to(model.device, dtype=model.dtype))
+        idx = inputs.get("audio_chunk_index")
+        text = processor.decode(outputs, skip_special_tokens=True, audio_chunk_index=idx)[0].strip()
         (outdir / f"{tag}_1_cohere.txt").write_text(text + "\n", encoding="utf-8")
         texts[tag] = text
         print("COHERE", tag, "chars", len(text), flush=True)
-    del asr
+    del model, processor
     gc.collect()
-    try:
-        import torch
-
-        torch.set_num_threads(max(1, torch.get_num_threads()))
-    except Exception:
-        pass
     print("COHERE_FREED", flush=True)
     return texts
 
