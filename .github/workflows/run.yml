@@ -46,6 +46,9 @@ jobs:
           mkdir -p work/eval_set_20261229 && cp score_frozen.py work/eval_set_20261229/
           cd work && /tmp/bigenv/bin/python run_clip2.py
         continue-on-error: true
+      - name: open pipeline (cohere + open text model + review)
+        run: /tmp/bigenv/bin/python run_open_pipeline.py
+        continue-on-error: true
       - name: apply the text layer
         run: python run_textlayer.py
       - uses: actions/upload-artifact@v4
@@ -58,5 +61,6 @@ jobs:
             work/textlayer/**
             work/big_models/out/**
             work/clip2_out/**
+            work/open_pipeline/pipe_out/**
             work/**.log
           if-no-files-found: warn
