@@ -1,0 +1,38 @@
+name: audio-chain
+# Does the audio chain earn its place? Same lecture, same engine, three arms:
+#   raw (already measured), loudnorm+highpass, loudnorm+highpass+DeepFilterNet3.
+on:
+  workflow_dispatch:
+jobs:
+  chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+      - name: install the engine
+        run: |
+          python -m venv /tmp/bigenv
+          /tmp/bigenv/bin/pip install -q --upgrade pip
+          /tmp/bigenv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          /tmp/bigenv/bin/pip install -q "transformers>=5.27" accelerate soundfile librosa
+          /tmp/bigenv/bin/python -c "import transformers, torch; print('BIGENV', transformers.__version__, torch.__version__)"
+      - name: levels, then DeepFilterNet3, then Cohere on both
+        run: |
+          mkdir -p work
+          /tmp/bigenv/bin/python audio_chain.py renal8d_full.m4a work/audio_out both
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-chain-results
+          path: |
+            work/audio_out/transcript_levels.txt
+            work/audio_out/transcript_dfn3.txt
+            work/audio_out/audio_chain.json
+          if-no-files-found: warn
