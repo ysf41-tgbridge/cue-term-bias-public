@@ -48,7 +48,6 @@ import score_frozen  # noqa: E402
 
 TEXT_MODEL = "Qwen/Qwen3-4B-Instruct-2507"
 ASR_MODEL = "CohereLabs/cohere-transcribe-2.0"
-CLITICS = ("وال", "بال", "كال", "فال", "لل", "ال", "و", "ل", "ب", "ف")
 ARABIC_WORD = re.compile(r"[\u0621-\u064A]{3,}")
 
 
@@ -112,22 +111,65 @@ def parse_terms(raw: str) -> list[dict]:
     return out
 
 
+CLITICS = ("وال", "بال", "كال", "فال", "لل", "ال", "و", "ل", "ب", "ف")
+EDGE = "\u060c\u061f.,:;!()[]{}\"'\u00ab\u00bb\u2026-\u2014"
+
+
+def _split_edges(tok: str) -> tuple[str, str, str]:
+    """Peel punctuation off a token so only the Arabic/Latin core is matched."""
+    core = tok.strip(EDGE)
+    if not core:
+        return tok, "", ""
+    i = tok.index(core)
+    return tok[:i], core, tok[i + len(core):]
+
+
+def match_token(core: str, ar: str):
+    """Return the clitic prefix this token carries on top of the term, or None.
+
+    The term is matched as a whole token, so a clitic cannot be found inside another word.
+    Arabic elides the alif of the article after li- (ل + اليوريا -> لليوريا), so that form is
+    built explicitly instead of by plain concatenation.
+    """
+    if core == ar:
+        return ""
+    for c in CLITICS:
+        if core == c + ar:
+            return c
+    if ar.startswith("ال"):
+        stem = ar[2:]
+        for c in ("وال", "بال", "كال", "فال", "لل"):
+            if core == c + stem:
+                return c
+        if core == "ل" + ar[1:]:
+            return "ل"
+        if core == stem:
+            return ""
+    return None
+
+
 def apply_terms(text: str, pairs: list[dict]) -> tuple[str, list[dict]]:
+    """Put the English term in place of the Arabic one, keeping any clitic prefix.
+
+    Matching is per token, with the clitic prefixes stripped for the comparison and kept in
+    the output: لليوريا becomes لurea, والكرياتينين becomes والcreatinine.
+    """
+    tokens = text.split(" ")
     log = []
     for p in pairs:
         ar, en = p["arabic"], p["english"]
-        if ar not in text:
-            log.append({**p, "applied": False, "why": "not found verbatim"})
-            continue
-        pre = ""
-        for c in sorted(CLITICS, key=len, reverse=True):
-            if ar.startswith(c) and len(ar) > len(c) + 2:
-                pre = c
-                break
-        repl = (pre + en) if pre else en
-        text = text.replace(ar, repl)
-        log.append({**p, "applied": True, "replacement": repl})
-    return text, log
+        hits = 0
+        for i, tok in enumerate(tokens):
+            lead, core, trail = _split_edges(tok)
+            pre = match_token(core, ar) if core else None
+            if pre is not None:
+                tokens[i] = lead + pre + en + trail
+                hits += 1
+        if hits:
+            log.append({**p, "applied": True, "count": hits})
+        else:
+            log.append({**p, "applied": False, "why": "not found as a token, with or without a clitic"})
+    return " ".join(tokens), log
 
 
 def transcribe_all(clips, outdir) -> dict:
