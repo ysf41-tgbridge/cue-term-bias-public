@@ -1,0 +1,37 @@
+name: full-lecture
+# The whole 23:53 Renal_8d lecture through Cohere on one runner, then the term layer as a single
+# Gemini request, run where the key lives. This is the end-to-end measurement.
+on:
+  workflow_dispatch:
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+      - name: install the open models
+        run: |
+          python -m venv /tmp/bigenv
+          /tmp/bigenv/bin/pip install -q --upgrade pip
+          /tmp/bigenv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          /tmp/bigenv/bin/pip install -q "transformers>=5.27" accelerate soundfile librosa
+          /tmp/bigenv/bin/python -c "import transformers, torch; print('BIGENV', transformers.__version__, torch.__version__)"
+      - name: cohere over the whole lecture
+        run: |
+          mkdir -p work
+          /tmp/bigenv/bin/python full_lecture.py renal8d_full.m4a work/full_out 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-lecture-transcript
+          path: |
+            work/full_out/transcript_full.txt
+            work/full_out/full_lecture.json
+          if-no-files-found: warn
