@@ -1,0 +1,8 @@
+{
+ "source": "gemini-3.1-flash-lite, temperature 0, given only the Qwen base transcript of the clip",
+ "prompt_rule": "for every English medical term written in Arabic letters, give its standard English form; do not invent terms not present",
+ "pairs": [
+  {"arabic": "الكرياتينين", "english": "creatinine"}
+ ],
+ "note": "the text model returned exactly one Arabic-rendered English term; every other term in this clip was already written in Latin by the engine"
+}
