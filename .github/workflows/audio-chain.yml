@@ -6,7 +6,11 @@ on:
 jobs:
   chain:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [levels, dfn3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,15 +28,14 @@ jobs:
           /tmp/bigenv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch
           /tmp/bigenv/bin/pip install -q "transformers>=5.27" accelerate soundfile librosa
           /tmp/bigenv/bin/python -c "import transformers, torch; print('BIGENV', transformers.__version__, torch.__version__)"
-      - name: levels, then DeepFilterNet3, then Cohere on both
+      - name: build the arm, then Cohere on it
         run: |
           mkdir -p work
-          /tmp/bigenv/bin/python audio_chain.py renal8d_full.m4a work/audio_out both
+          /tmp/bigenv/bin/python audio_chain.py renal8d_full.m4a work/audio_out ${{ matrix.arm }}
       - uses: actions/upload-artifact@v4
         with:
-          name: audio-chain-results
+          name: audio-chain-${{ matrix.arm }}
           path: |
-            work/audio_out/transcript_levels.txt
-            work/audio_out/transcript_dfn3.txt
+            work/audio_out/transcript_*.txt
             work/audio_out/audio_chain.json
           if-no-files-found: warn
