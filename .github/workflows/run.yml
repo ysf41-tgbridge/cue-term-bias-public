@@ -21,13 +21,17 @@ jobs:
           python -m pip install --no-deps qwen-asr
           # qwen-asr 0.0.6 pins these exactly; an unpinned transformers broke check_model_inputs()
           python -m pip install transformers==4.57.6 accelerate==1.12.0 nagisa==0.2.11 soynlp==0.0.493 qwen-omni-utils librosa soundfile
+          python -m pip install faster-whisper
       - name: run six arms
         run: python run_here.py
+      - name: run whisper and dual-pass arms
+        run: python run_extra.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bias-clip-results
           path: |
             work/out/**
+            work/extra_arms/out/**
             work/**.log
           if-no-files-found: warn
