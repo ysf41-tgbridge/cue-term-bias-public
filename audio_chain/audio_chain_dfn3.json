@@ -1,0 +1,25 @@
+{
+ "source": "renal8d_full.m4a",
+ "source_sha256": "014db571d922b66dbebf25a37833d1ed151886b8e13283a1c8c5999a47a0f459",
+ "arms": {
+  "levels": {
+   "arm": "levels",
+   "seconds": 13.03,
+   "sha256": "0a40b6d486f6223733f3ff45887680f0a5e042c6881db877754ef69db97735b5",
+   "bytes": 45879736,
+   "filter": "loudnorm=I=-16:TP=-1.5:LRA=11,highpass=f=80"
+  },
+  "dfn3": {
+   "arm": "dfn3",
+   "filter_seconds": 100.45,
+   "sha256": "e467ddeec84a240165b4b105f9d7a3be57a4b04e62eb0c847e055a81b2825334",
+   "bytes": 45878776,
+   "binary_sha256": "70775e251eee44c0f2451a1e833326cf8bcbbe304d3e7cd12851e6fce72ef7da",
+   "model_sha256": "c94d91f70911001c946e0fabb4aa9adc37045f45a03b56008cb0c8244cb63616",
+   "delay_compensation": true,
+   "windows": 48,
+   "seconds": 223.9,
+   "chars": 20066
+  }
+ }
+}
