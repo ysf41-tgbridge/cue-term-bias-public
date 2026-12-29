@@ -19,7 +19,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
           python -m pip install --no-deps qwen-asr
-          python -m pip install transformers accelerate soundfile
+          # qwen-asr 0.0.6 pins these exactly; an unpinned transformers broke check_model_inputs()
+          python -m pip install transformers==4.57.6 accelerate==1.12.0 nagisa==0.2.11 soynlp==0.0.493 qwen-omni-utils librosa soundfile
       - name: run six arms
         run: python run_here.py
       - uses: actions/upload-artifact@v4
