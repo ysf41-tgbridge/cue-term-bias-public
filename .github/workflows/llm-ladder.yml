@@ -1,0 +1,53 @@
+name: llm-ladder
+# Which open instruct model should extract and insert the Arabic-rendered English terms?
+# Same Cohere transcripts, same layer code, same frozen scorer, same two clips for every model.
+# One job per model, so each runner holds exactly one quantized model in 16 GB of RAM.
+on:
+  workflow_dispatch:
+jobs:
+  ladder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: qwen3-4b-2507-baseline
+            tag: qwen3:4b-instruct-2507-q4_K_M
+          - name: qwen3-14b
+            tag: qwen3:14b-q4_K_M
+          - name: gemma3-12b
+            tag: gemma3:12b-it-q4_K_M
+          - name: gpt-oss-20b
+            tag: gpt-oss:20b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: sources and disk
+        run: |
+          python payload.py
+          df -h /
+      - name: install ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://127.0.0.1:11434/api/tags > /dev/null; then echo "OLLAMA_UP"; break; fi
+            sleep 2
+          done
+          curl -s http://127.0.0.1:11434/api/version; echo
+      - name: pull the model
+        run: |
+          start=$(date +%s)
+          ollama pull "${{ matrix.tag }}"
+          echo "PULL_SECONDS $(( $(date +%s) - start ))"
+          ollama list
+      - name: terms, insertion and scoring on both clips
+        run: python run_llm_terms.py "${{ matrix.tag }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: llm-${{ matrix.name }}
+          path: work/llm_out/**
+          if-no-files-found: warn
