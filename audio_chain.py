@@ -60,10 +60,13 @@ def dfn3(src: pathlib.Path, dst: pathlib.Path, work: pathlib.Path) -> dict:
     run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(src), "-ac", "1", "-ar", "48000",
          "-c:a", "pcm_s16le", str(up)])
     t0 = time.time()
+    before = {w.name for w in work.glob("*.wav")}
     r = run([str(binp), "-D", "-m", str(model), "-o", str(work), str(up)],
             env={**os.environ, "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2"})
     secs = round(time.time() - t0, 2)
-    made = sorted(work.glob("in_48k_*.wav")) or ([filt] if filt.exists() else [])
+    made = [w for w in sorted(work.glob("*.wav")) if w.name not in before and w.name != "in_48k.wav"]
+    if not made:
+        made = sorted(work.glob("*.flac"))
     assert made, f"deep-filter produced nothing: {r.stdout[-400:]} {r.stderr[-400:]}"
     run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(made[0]), "-ac", "1", "-ar", "16000",
          "-c:a", "pcm_s16le", str(dst)])
