@@ -5,25 +5,49 @@
     layer fits them in  ->  the same open text model reviews the whole transcript and fixes it.
 
 Nothing here uses an API key. Text model: Qwen/Qwen3-4B-Instruct-2507 (4.0B params, bf16 on CPU,
-about 8 GB of the runner's 16 GB, which leaves room for Cohere's own weights loaded separately).
+about 8 GB of the runner's 16 GB).
+
+The two models are never in memory at the same time: Cohere (4.3 GB) transcribes both clips and
+is freed before the text model (8 GB) loads. That keeps the peak footprint at one model, which is
+what the runner can hold.
 
 Every stage is scored with the frozen scorer, and every edit is printed so a change can be
 accepted or rejected by eye.
 """
 from __future__ import annotations
 
+import gc
 import json
 import pathlib
 import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
+# The same file is run from two layouts: term_bias_20261229/open_pipeline/ in the build tree and
+# work/open_pipeline/ on the runner. The data and the scorer sit at the work root in both, so the
+# root is whichever candidate actually holds them.
+CANDIDATES = [HERE, HERE.parent, HERE.parent.parent]
+
+
+def find(*relpaths: str):
+    for base in CANDIDATES:
+        for rel in relpaths:
+            p = base / rel
+            if p.exists():
+                return p
+    return None
+
+
+for base in CANDIDATES:
+    for d in ("eval_set_20261229", "engine_pilot_20261229"):
+        if (base / d).is_dir():
+            sys.path.insert(0, str(base / d))
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE / "eval_set_20261229"))
 
 import score_frozen  # noqa: E402
 
 TEXT_MODEL = "Qwen/Qwen3-4B-Instruct-2507"
+ASR_MODEL = "CohereLabs/cohere-transcribe-2.0"
 CLITICS = ("وال", "بال", "كال", "فال", "لل", "ال", "و", "ل", "ب", "ف")
 ARABIC_WORD = re.compile(r"[\u0621-\u064A]{3,}")
 
@@ -83,7 +107,7 @@ def parse_terms(raw: str) -> list[dict]:
     for item in data.get("terms", []):
         ar = str(item.get("arabic", "")).strip()
         en = str(item.get("english", "")).strip()
-        if ar and en and ar in "".join(str(x) for x in [ar]):
+        if ar and en:
             out.append({"arabic": ar, "english": en})
     return out
 
@@ -106,12 +130,37 @@ def apply_terms(text: str, pairs: list[dict]) -> tuple[str, list[dict]]:
     return text, log
 
 
-def run_clip(tok, model, wav: pathlib.Path, reference: str, tag: str, outdir: pathlib.Path) -> dict:
+def transcribe_all(clips, outdir) -> dict:
+    """Stage 1: Cohere alone, on every clip, then free the 4.3 GB of weights."""
     from transformers import pipeline
 
-    asr = pipeline("automatic-speech-recognition", model="CohereLabs/cohere-transcribe-2.0", device=-1)
-    base = asr(str(wav))["text"].strip()
-    (outdir / f"{tag}_1_cohere.txt").write_text(base + "\n", encoding="utf-8")
+    asr = pipeline("automatic-speech-recognition", model=ASR_MODEL, device=-1)
+    texts = {}
+    for tag, wav, _ref in clips:
+        out = asr(str(wav))
+        text = (out["text"] if isinstance(out, dict) else str(out)).strip()
+        (outdir / f"{tag}_1_cohere.txt").write_text(text + "\n", encoding="utf-8")
+        texts[tag] = text
+        print("COHERE", tag, "chars", len(text), flush=True)
+    del asr
+    gc.collect()
+    try:
+        import torch
+
+        torch.set_num_threads(max(1, torch.get_num_threads()))
+    except Exception:
+        pass
+    print("COHERE_FREED", flush=True)
+    return texts
+
+
+def pack(s: dict) -> dict:
+    return {"recall": s["terms"]["recall"], "similarity": s["coverage"]["similarity_ratio"],
+            "false_additions": s["terms"]["false_addition_count"], "missing": s["terms"]["missing"]}
+
+
+def text_stages(tok, model, tag, base, reference, outdir) -> dict:
+    """Stages 2 and 3: the open text model lists the terms and then reviews the transcript."""
     s0 = score_frozen.score(base, reference)
 
     raw_terms = ask(tok, model, term_prompt(base), 512)
@@ -123,10 +172,6 @@ def run_clip(tok, model, wav: pathlib.Path, reference: str, tag: str, outdir: pa
     reviewed = ask(tok, model, review_prompt(with_terms), 1024).strip()
     (outdir / f"{tag}_3_review.txt").write_text(reviewed + "\n", encoding="utf-8")
     s2 = score_frozen.score(reviewed, reference)
-
-    def pack(s):
-        return {"recall": s["terms"]["recall"], "similarity": s["coverage"]["similarity_ratio"],
-                "false_additions": s["terms"]["false_addition_count"], "missing": s["terms"]["missing"]}
 
     rec = {
         "clip": tag,
@@ -151,18 +196,29 @@ def run_clip(tok, model, wav: pathlib.Path, reference: str, tag: str, outdir: pa
 def main() -> int:
     outdir = HERE / "pipe_out"
     outdir.mkdir(parents=True, exist_ok=True)
-    tok, model = load_text_model()
-    print("TEXT_MODEL_READY", TEXT_MODEL, flush=True)
-    recs = []
     clips = [
-        ("clip1", HERE / "renal_30s.canonical16k.wav", HERE / "engine_pilot_20261229" / "renal_reference.txt"),
-        ("clip2", HERE / "clip2_renal_30s.wav", HERE / "clip2_flow_reference.txt"),
+        ("clip1", find("renal_30s.canonical16k.wav"),
+         find("engine_pilot_20261229/renal_reference.txt", "renal_reference.txt")),
+        ("clip2", find("clip2_renal_30s.wav"), find("clip2_flow_reference.txt")),
     ]
     for tag, wav, ref in clips:
-        if not wav.exists() or not ref.exists():
-            print("PIPE_SKIP", tag, wav.exists(), ref.exists(), flush=True)
-            continue
-        recs.append(run_clip(tok, model, wav, ref.read_text(encoding="utf-8"), tag, outdir))
+        print("PIPE_RESOLVED", tag, str(wav), str(ref), flush=True)
+    live = [(t, w, r) for (t, w, r) in clips if w and r and w.exists() and r.exists()]
+    for tag, wav, ref in clips:
+        if (tag, wav, ref) not in live:
+            print("PIPE_SKIP", tag, wav, ref, flush=True)
+    if not live:
+        print("PIPE_NOTHING", flush=True)
+        return 1
+
+    texts = transcribe_all(live, outdir)
+
+    tok, model = load_text_model()
+    print("TEXT_MODEL_READY", TEXT_MODEL, flush=True)
+
+    recs = []
+    for tag, _wav, ref in live:
+        recs.append(text_stages(tok, model, tag, texts[tag], ref.read_text(encoding="utf-8"), outdir))
     (outdir / "pipeline.json").write_text(json.dumps(recs, ensure_ascii=False, indent=1), encoding="utf-8")
     print("PIPE_DONE", flush=True)
     return 0
