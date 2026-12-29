@@ -29,6 +29,13 @@ jobs:
       - name: run ready-made open models
         run: python run_big.py
         continue-on-error: true
+      - name: run clip 2 (second window)
+        run: |
+          mkdir -p work
+          cp clip2_renal_30s.wav clip2_flow_reference.txt score_frozen.py run_clip2.py work/
+          mkdir -p work/eval_set_20261229 && cp score_frozen.py work/eval_set_20261229/
+          cd work && python run_clip2.py
+        continue-on-error: true
       - name: apply the text layer
         run: python run_textlayer.py
       - uses: actions/upload-artifact@v4
@@ -40,5 +47,6 @@ jobs:
             work/extra_arms/out/**
             work/textlayer/**
             work/big_models/out/**
+            work/clip2_out/**
             work/**.log
           if-no-files-found: warn
