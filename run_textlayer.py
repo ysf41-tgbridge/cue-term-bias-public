@@ -19,7 +19,13 @@ SOURCES = [BASE] + sorted((WORK / "extra_arms" / "out").glob("extra_*.txt")) + s
 def main() -> int:
     reference = REFERENCE.read_text(encoding="utf-8")
     base_text = BASE.read_text(encoding="utf-8")
-    glossary = tl.glossary_from_texts([p.read_text(encoding="utf-8") for p in SOURCES if p.exists()])
+    own = tl.glossary_from_texts([p.read_text(encoding="utf-8") for p in SOURCES if p.exists()])
+    mapping_file = HERE / "glossary_text_model.json"
+    mapped = []
+    if mapping_file.exists():
+        mapped = [p["english"].lower() for p in json.loads(mapping_file.read_text(encoding="utf-8"))["pairs"]]
+        print("TEXTLAYER_TEXT_MODEL_PAIRS", json.dumps(mapped), flush=True)
+    glossary = sorted(set(own) | set(mapped))
     fixed, replaced, review = tl.repair(base_text, glossary)
     outdir = WORK / "textlayer"
     outdir.mkdir(parents=True, exist_ok=True)
