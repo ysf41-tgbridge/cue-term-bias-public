@@ -3,7 +3,9 @@
 import json, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-WORK = HERE.parent / "work"
+CANDIDATES = [HERE / "work", HERE.parent / "work"]
+WORK = next((c for c in CANDIDATES if (c / "engine_pilot_20261229" / "renal_reference.txt").exists()), CANDIDATES[0])
+print("TEXTLAYER_WORK", str(WORK), "exists", WORK.exists(), flush=True)
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(WORK / "eval_set_20261229"))
 
