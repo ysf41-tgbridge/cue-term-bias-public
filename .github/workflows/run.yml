@@ -26,15 +26,25 @@ jobs:
         run: python run_here.py
       - name: run whisper and dual-pass arms
         run: python run_extra.py
+      # Cohere 2.0 (cohere_asr_v2) and Voxtral realtime need transformers 5.x, which conflicts
+      # with the 4.57.6 that qwen-asr pins, so they run in their own venv.
+      - name: build venv for the big models
+        run: |
+          python -m venv /tmp/bigenv
+          /tmp/bigenv/bin/pip install -q --upgrade pip
+          /tmp/bigenv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          /tmp/bigenv/bin/pip install -q "transformers>=5.27" accelerate soundfile librosa
+          /tmp/bigenv/bin/python -c "import transformers, torch; print('BIGENV', transformers.__version__, torch.__version__)"
+        continue-on-error: true
       - name: run ready-made open models
-        run: python run_big.py
+        run: /tmp/bigenv/bin/python run_big.py
         continue-on-error: true
       - name: run clip 2 (second window)
         run: |
           mkdir -p work
           cp clip2_renal_30s.wav clip2_flow_reference.txt score_frozen.py run_clip2.py work/
           mkdir -p work/eval_set_20261229 && cp score_frozen.py work/eval_set_20261229/
-          cd work && python run_clip2.py
+          cd work && /tmp/bigenv/bin/python run_clip2.py
         continue-on-error: true
       - name: apply the text layer
         run: python run_textlayer.py
