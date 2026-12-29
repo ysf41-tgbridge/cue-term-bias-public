@@ -56,18 +56,20 @@ def dfn3(src: pathlib.Path, dst: pathlib.Path, work: pathlib.Path) -> dict:
     assert sha(binp) == DF_BIN_SHA, "deep-filter binary is not the Dec 28 build"
     assert sha(model) == DF_MODEL_SHA, "DeepFilterNet3 model is not the Dec 28 model"
     up = work / "in_48k.wav"
-    filt = work / "out_48k.wav"
+    # deep-filter keeps the input's basename and writes it into its output directory (default "out"),
+    # so give it an empty directory of its own instead of guessing at a suffix.
+    odir = work / "dfout"
+    odir.mkdir(exist_ok=True)
+    for stale in odir.glob("*"):
+        stale.unlink()
     run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(src), "-ac", "1", "-ar", "48000",
          "-c:a", "pcm_s16le", str(up)])
     t0 = time.time()
-    before = {w.name for w in work.glob("*.wav")}
-    r = run([str(binp), "-D", "-m", str(model), "-o", str(work), str(up)],
+    r = run([str(binp), "-D", "-m", str(model), "-o", str(odir), str(up)],
             env={**os.environ, "OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "2"})
     secs = round(time.time() - t0, 2)
-    made = [w for w in sorted(work.glob("*.wav")) if w.name not in before and w.name != "in_48k.wav"]
-    if not made:
-        made = sorted(work.glob("*.flac"))
-    assert made, f"deep-filter produced nothing: {r.stdout[-400:]} {r.stderr[-400:]}"
+    made = sorted([w for w in odir.glob("*.wav") if w.resolve() != up.resolve()])
+    assert made, f"deep-filter produced nothing in {odir}: {r.stdout[-400:]} {r.stderr[-400:]}"
     run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(made[0]), "-ac", "1", "-ar", "16000",
          "-c:a", "pcm_s16le", str(dst)])
     return {"arm": "dfn3", "filter_seconds": secs, "sha256": sha(dst), "bytes": dst.stat().st_size,
@@ -111,7 +113,9 @@ def main(argv: list[str]) -> int:
     meta["arms"]["levels"] = levels(audio, lev)
     print("LEVELS", json.dumps(meta["arms"]["levels"]), flush=True)
 
-    arms = [("levels", lev)]
+    arms = []
+    if which in ("levels", "both"):
+        arms.append(("levels", lev))
     if which in ("dfn3", "both"):
         den = outdir / "dfn3_16k.wav"
         meta["arms"]["dfn3"] = dfn3(lev, den, work)
