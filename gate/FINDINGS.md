@@ -101,3 +101,24 @@ What did not work: the same repair driven by the skeleton matcher instead of a t
 At 17k-18k lexicon terms a four-consonant skeleton has too many neighbours (benial collides with
 penile, pineal, penal; bonyndal with bundle), so "exactly one candidate" is not a safe rule and the
 topic active set as a disambiguator is not enough either.
+
+## 2026-12-30 10:40: the audio gain arm (run 52711699858)
+
+Same lecture, same engine, same 30 s windows, one arm: levels -> DeepFilterNet3 -> peak normalise to
+-1 dBFS (measured peak, then the gain applied).
+
+| arm | coverage | inventions |
+| --- | --- | --- |
+| raw | 102/155 | 27 |
+| loudnorm + highpass | 105/155 | 29 |
+| DeepFilterNet3 | 111/155 | 32 |
+| DeepFilterNet3 + peak to -1 dBFS | 111/155 | 32 |
+
+The arm is a no-op, and the metadata says why: the dfn3 output's measured maximum is **-0.9 dBFS**, so
+the gain applied was **-0.1 dB**. The raw m4a itself peaks at **-0.4 dBFS** (`ffmpeg volumedetect`), and
+loudnorm's TP=-1.5 already pins the true peak. There is no headroom to raise in this lecture: peak
+normalisation can only attenuate it.
+
+Answer to the question: when the audio is already clean, a peak-normalise step changes nothing, because
+there is no gain left to add. Testing "does gain matter" would need an arm that starts from a quiet
+source, which this lecture is not.
