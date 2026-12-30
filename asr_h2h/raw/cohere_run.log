@@ -1,0 +1,17 @@
+SEGMENTS 48
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1825 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 497/1825 [00:00<00:00, 4969.60it/s]Loading weights:  54%|█████▍    | 994/1825 [00:00<00:00, 4859.70it/s]Loading weights:  81%|████████  | 1481/1825 [00:00<00:00, 4825.68it/s]Loading weights: 100%|██████████| 1825/1825 [00:00<00:00, 4834.58it/s]
+COHERE_READY torch.bfloat16
+SEG 0 154.6 450
+SEG 1 152.04 424
+SEG 2 146.26 349
+SEG 3 145.44 295
+SEG 4 149.77 388
+SEG 5 148.56 336
+SEG 6 152.87 428
+SEG 7 153.25 564
+SEG 8 149.06 381
+SEG 9 152.19 459
+SEG 10 150.33 377
+SEG 11 151.28 421
+SEG 12 149.48 388
