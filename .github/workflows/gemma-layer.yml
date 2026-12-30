@@ -4,16 +4,16 @@ on:
     inputs:
       model:
         description: model id
-        default: gemini-3.5-flash
+        default: gemma-4-31b-it
       max_out:
         description: maxOutputTokens
-        default: "4096"
+        default: "32768"
       chunks:
         description: number of chunks
-        default: "6"
+        default: "2"
       tag:
         description: output tag
-        default: run
+        default: gemma32k
 jobs:
   run:
     runs-on: ubuntu-latest
