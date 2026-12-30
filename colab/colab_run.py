@@ -161,10 +161,10 @@ from concurrent.futures import ThreadPoolExecutor
 # truncation retries in the first place).
 _GEM_SEM = threading.Semaphore(2)
 
-def gem(prompt, body, mo=30000):
+def gem(prompt, body, mo=30000, think="low"):
     with _GEM_SEM:
         try:
-            return lecture.gemini_json(prompt, body, max_out=mo, think="low")
+            return lecture.gemini_json(prompt, body, max_out=mo, think=think)
         except Exception as e:
             print("v3 gemini call failed:", str(e)[:120], flush=True)
             return {}
@@ -188,13 +188,18 @@ def build_glossary_topic(topic_hint):
         r = groq("List up to 110 exact English medical terms in standard textbook spelling (lowercase unless proper noun) that a medical lecture on %r could use. Focus: %s. Only terms you are sure exist in standard textbooks; no explanations. Return JSON {\"terms\":[str]}." % (topic_hint, f))
         return [x.strip().lower() for x in (r.get("terms") or []) if isinstance(x, str) and 3 <= len(x) <= 45]
     terms = []
-    for i in range(0, len(FOC), 2):
-        for lst in _par2([lambda f=f: one(f) for f in FOC[i:i + 2]]):
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        for lst in ex.map(lambda f: one(f), FOC):
             terms += lst
     terms = list(dict.fromkeys(terms))
     r = groq("These English terms were already listed for a lecture on %r: %s. List up to 150 MORE exact textbook terms a lecturer on this topic could say that are NOT in that list. Return JSON {\"terms\":[str]}." % (topic_hint, "; ".join(terms[:300])))
     terms += [x.strip().lower() for x in (r.get("terms") or []) if isinstance(x, str) and 3 <= len(x) <= 45]
     return list(dict.fromkeys(terms))
+
+def fullctx(text, hint):
+    lines = text.split("\n"); body = "\n".join("%d|%s" % (i, TS.sub("", l)) for i, l in enumerate(lines))
+    r = gem("This is the complete noisy ASR transcript (Egyptian Arabic with English medical terms) of ONE medical lecture. Use your understanding of the whole lecture to find English medical terms that the ASR wrote in Arabic letters or garbled, and give the exact standard English term. Rules: span copied EXACTLY from the line, 1-3 consecutive words; only genuine English medical terms that the lecturer evidently said; never translate ordinary Arabic words; never add content that was not said; skip when unsure. Possible terms (hint only): " + "; ".join(hint[:250]) + ". Return JSON {\"edits\":[{\"line\":int,\"span\":str,\"english\":str}]}.", body, 30000, think="medium")
+    return [("full", str(e["span"]).strip(), str(e["english"]).strip().lower()) for e in (r.get("edits") or []) if isinstance(e, dict) and "span" in e and "english" in e]
 
 _orig_build_glossary = build_glossary
 
@@ -234,7 +239,7 @@ def debate(text, topic):
     eds = []
     for a in range(0, n, seg):
         sb = "\n".join("%d|%s" % (i, TS.sub("", lines[i])) for i in range(a, min(n, a + seg)))
-        r = gem("You are a " + expert + ". Propose fixes: English medical terms the ASR wrote in Arabic letters or garbled, in these lines (line numbers are global). Span copied EXACTLY from the line (1-3 words), exact standard English term, never add unsaid content. Return JSON {\"edits\":[{\"line\":int,\"span\":str,\"english\":str}]}.", sb, 9000)
+        r = gem("You are a " + expert + ". Propose fixes: English medical terms the ASR wrote in Arabic letters or garbled, in these lines (line numbers are global). Span copied EXACTLY from the line (1-3 words), exact standard English term, never add unsaid content. Return JSON {\"edits\":[{\"line\":int,\"span\":str,\"english\":str}]}.", sb, 9000, think="medium")
         eds += [e for e in (r.get("edits") or []) if isinstance(e, dict) and "span" in e and "english" in e and "line" in e]
     items = []
     for k, e in enumerate(eds):
