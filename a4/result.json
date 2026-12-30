@@ -1,0 +1,38 @@
+{
+ "lecture": "Renal_8d. Anatomy of the urethra (16 pages, 6 chunks, transcript_dfn3.txt)",
+ "model": "gemini-flash-lite-latest",
+ "temperature": 0,
+ "measured": "2026-12-30",
+ "arms": {
+  "raw_engine": {"coverage_155": 111, "inventions": 32},
+  "A1_delivered_layer": {"coverage_155": 127, "inventions": 35, "substitutions_applied": 224},
+  "A4_selection_layer": {"coverage_155": 128, "inventions": 35, "substitutions_applied": 238,
+                         "substitutions_distinct": 228}
+ },
+ "A4_vs_A1": {
+  "coverage_gained": ["clitoris"],
+  "coverage_lost": [],
+  "inventions_added": [],
+  "inventions_removed": [],
+  "substitutions_A1_did_not_make": 16,
+  "substitutions_that_override_an_A1_choice": 0,
+  "decisions_answered_none": 11,
+  "answers_rejected_as_unlisted": 0,
+  "list": ["perineal x3", "glans x2", "dilatation", "clitoris", "microbiology", "membranous x2",
+           "membrane", "narrowest", "bladder", "pelvic", "drainage", "vaginal", "vestibule",
+           "lymphatic"]
+ },
+ "known_limits": [
+  "The 155-term measure cannot see a correction that stays inside the list (ejaculate/ejaculatory, bladder), so pair it with the edit footprint.",
+  "The measure gives credit for wrong terms the reference also wrote (saphenous, reductive, rupture, tendon). Flow is not a correctness reference.",
+  "A4 inherits reductive for ريدكت, which is medically wrong (it is the detrusor/reducing factor wording the lecturer mangled); the model call keeps it because the candidate list only offers reductive.",
+  "The judge is not perfectly stable between runs at temperature 0: a repeated run moved الفينوس from venous to penis and dropped one coverage term. One run is not a trend; re-run before trusting a one-point difference.",
+  "6 of 188 spans come from A1's pairs spelled differently from the transcript tokens and are judged with an empty context; they are kept so nothing A1 proposed is dropped."
+ ],
+ "fix_in_this_commit": {
+  "case": "برينوس -> perineal (wrong), should be membranous",
+  "cause": "the tokeniser split one word into الميم + برينوس, and the judge read the tail as a separate word",
+  "fix": "merge_split_spans: a span that is the tail of a longer single-token span takes that token's decision",
+  "effect": "برينوس -> membranous; every other decision identical to the run before the fix"
+ }
+}
