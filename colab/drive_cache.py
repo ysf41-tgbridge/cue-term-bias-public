@@ -27,8 +27,11 @@ download_and_load = round(time.time() - t, 1)
 log("HF download + load %.1fs (cache %s)" % (download_and_load, du(HUB)))
 
 # ---- 2. mount Drive as the signed-in account and copy the weights once ----
-from google.colab import drive
-drive.mount("/content/drive")
+if not os.path.isdir("/content/drive/MyDrive"):
+    from google.colab import drive
+    drive.mount("/content/drive")
+else:
+    log("drive already mounted by the notebook")
 who = subprocess.run(["bash", "-lc", "ls /content/drive/MyDrive 2>/dev/null | head -5"], capture_output=True, text=True).stdout.strip().splitlines()
 log("drive mounted: %s | free: %s" % (who, subprocess.run(["df", "-h", "/content/drive/MyDrive"], capture_output=True, text=True).stdout.strip().splitlines()[-1]))
 
