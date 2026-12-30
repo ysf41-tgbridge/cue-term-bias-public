@@ -19,6 +19,9 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: seg-ab
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -42,10 +45,18 @@ jobs:
           CHUNKS: '6'
           BUDGET_SECONDS: '1500'
         run: /tmp/bigenv/bin/python seg_ab.py
+      - name: keep the output even if the commit fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seg-ab-output
+          path: seg_ab/**
+          if-no-files-found: warn
       - name: commit results
         run: |
           git config user.name "cue-runner"
           git config user.email "cue-runner@users.noreply.github.com"
+          git checkout seg-ab
           git add -A seg_ab
           git commit -m "seg-ab: results [skip ci]" || echo "nothing to commit"
-          git push
+          git push origin HEAD:seg-ab
