@@ -145,3 +145,25 @@ Wired on branch `termgate` in tg-drive-bridge: `termgate.py` runs after `termfix
 `pipeline.json {"gate": false}`, so production behaviour is unchanged until it is switched on. The one
 thing left before calling it production-ready is one real bot run with the flag on against the same
 lecture with it off, and then a second lecture.
+
+## 2026-12-30 10:50: the gate is live in the bot, and the held-out lectures
+
+tg-drive-bridge main now runs `termfix` -> `termgate` (repair table + unknown-English report).
+`pipeline.json {"gate": true}`; `false` reverts to the old path exactly.
+
+| text | coverage | inventions |
+| --- | --- | --- |
+| Renal_8d production transcript, old path | 130/155 | 34 |
+| Renal_8d production transcript, new path | 132/155 | 30 |
+
+Held-out check, two other real production transcripts from Drive (not Renal_8d):
+
+| lecture | distinct English terms | unknown before | unknown after | repairs |
+| --- | --- | --- | --- | --- |
+| Renal Anatomy (102 min) | 554 | 89 | 89 | 0 |
+| Renal Embryology (43 min) | 291 | 59 | 59 | 0 |
+
+The table is engine-and-lecture specific: it fires zero times on a lecture it was not built from. The
+gate's value on a fresh lecture is the report (every English term that is in neither the lexicon nor a
+general dictionary), not a repair. The lexicon also needed a 33-word reviewed supplement, because TA2
+does not carry catheterization (a MeSH descriptor), which had silently dropped one table entry.
