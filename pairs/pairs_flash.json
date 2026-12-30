@@ -1,0 +1,2558 @@
+{
+ "model": "gemini-flash-lite-latest",
+ "prompt": "gemma_rerun.term_prompt",
+ "failed_chunks": 0,
+ "chunks": [
+  {
+   "chunk": 0,
+   "chars": 3244,
+   "pairs": [
+    {
+     "arabic": "Meliorithra",
+     "english": "male urethra"
+    },
+    {
+     "arabic": "site",
+     "english": "site"
+    },
+    {
+     "arabic": "connect",
+     "english": "connect"
+    },
+    {
+     "arabic": "neck",
+     "english": "neck"
+    },
+    {
+     "arabic": "urinary",
+     "english": "urinary"
+    },
+    {
+     "arabic": "bladder",
+     "english": "bladder"
+    },
+    {
+     "arabic": "outside",
+     "english": "outside"
+    },
+    {
+     "arabic": "body",
+     "english": "body"
+    },
+    {
+     "arabic": "السايت",
+     "english": "site"
+    },
+    {
+     "arabic": "male",
+     "english": "male"
+    },
+    {
+     "arabic": "urethra",
+     "english": "urethra"
+    },
+    {
+     "arabic": "connects",
+     "english": "connects"
+    },
+    {
+     "arabic": "between",
+     "english": "between"
+    },
+    {
+     "arabic": "the",
+     "english": "the"
+    },
+    {
+     "arabic": "neck",
+     "english": "neck"
+    },
+    {
+     "arabic": "of",
+     "english": "of"
+    },
+    {
+     "arabic": "urinary",
+     "english": "urinary"
+    },
+    {
+     "arabic": "bladder",
+     "english": "bladder"
+    },
+    {
+     "arabic": "and",
+     "english": "and"
+    },
+    {
+     "arabic": "outside",
+     "english": "outside"
+    },
+    {
+     "arabic": "body",
+     "english": "body"
+    },
+    {
+     "arabic": "thin",
+     "english": "thin"
+    },
+    {
+     "arabic": "hollow",
+     "english": "hollow"
+    },
+    {
+     "arabic": "muscular",
+     "english": "muscular"
+    },
+    {
+     "arabic": "tube",
+     "english": "tube"
+    },
+    {
+     "arabic": "البينس",
+     "english": "penis"
+    },
+    {
+     "arabic": "البينس",
+     "english": "penis"
+    },
+    {
+     "arabic": "الفانكشن",
+     "english": "function"
+    },
+    {
+     "arabic": "passage",
+     "english": "passage"
+    },
+    {
+     "arabic": "for",
+     "english": "for"
+    },
+    {
+     "arabic": "urine",
+     "english": "urine"
+    },
+    {
+     "arabic": "passage",
+     "english": "passage"
+    },
+    {
+     "arabic": "for",
+     "english": "for"
+    },
+    {
+     "arabic": "semen",
+     "english": "semen"
+    },
+    {
+     "arabic": "الميليوريثرا",
+     "english": "male urethra"
+    },
+    {
+     "arabic": "السايد",
+     "english": "site"
+    },
+    {
+     "arabic": "بتكونكت",
+     "english": "connects"
+    },
+    {
+     "arabic": "neck",
+     "english": "neck"
+    },
+    {
+     "arabic": "of",
+     "english": "of"
+    },
+    {
+     "arabic": "the",
+     "english": "the"
+    },
+    {
+     "arabic": "urinary",
+     "english": "urinary"
+    },
+    {
+     "arabic": "bladder",
+     "english": "bladder"
+    },
+    {
+     "arabic": "and",
+     "english": "and"
+    },
+    {
+     "arabic": "outside",
+     "english": "outside"
+    },
+    {
+     "arabic": "of",
+     "english": "of"
+    },
+    {
+     "arabic": "the",
+     "english": "the"
+    },
+    {
+     "arabic": "body",
+     "english": "body"
+    },
+    {
+     "arabic": "الشيب",
+     "english": "shape"
+    },
+    {
+     "arabic": "thin",
+     "english": "thin"
+    },
+    {
+     "arabic": "hollow",
+     "english": "hollow"
+    },
+    {
+     "arabic": "muscular",
+     "english": "muscular"
+    },
+    {
+     "arabic": "tube",
+     "english": "tube"
+    },
+    {
+     "arabic": "internal",
+     "english": "internal"
+    },
+    {
+     "arabic": "urethral",
+     "english": "urethral"
+    },
+    {
+     "arabic": "opening",
+     "english": "opening"
+    },
+    {
+     "arabic": "external",
+     "english": "external"
+    },
+    {
+     "arabic": "urethral",
+     "english": "urethral"
+    },
+    {
+     "arabic": "opening",
+     "english": "opening"
+    },
+    {
+     "arabic": "function",
+     "english": "function"
+    },
+    {
+     "arabic": "passage",
+     "english": "passage"
+    },
+    {
+     "arabic": "for",
+     "english": "for"
+    },
+    {
+     "arabic": "urine",
+     "english": "urine"
+    },
+    {
+     "arabic": "passage",
+     "english": "passage"
+    },
+    {
+     "arabic": "for",
+     "english": "for"
+    },
+    {
+     "arabic": "semen",
+     "english": "semen"
+    },
+    {
+     "arabic": "prostatic",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "part",
+     "english": "part"
+    },
+    {
+     "arabic": "البروستاتا",
+     "english": "prostate"
+    },
+    {
+     "arabic": "ejaculatory",
+     "english": "ejaculatory"
+    },
+    {
+     "arabic": "duct",
+     "english": "duct"
+    },
+    {
+     "arabic": "السمستر",
+     "english": "semester"
+    },
+    {
+     "arabic": "الباس",
+     "english": "vas"
+    },
+    {
+     "arabic": "ديفرنس",
+     "english": "deferens"
+    },
+    {
+     "arabic": "الإبديدمس",
+     "english": "epididymis"
+    },
+    {
+     "arabic": "الخصية",
+     "english": "testis"
+    },
+    {
+     "arabic": "السيمينال",
+     "english": "seminal"
+    },
+    {
+     "arabic": "فيزيكال",
+     "english": "vesicle"
+    },
+    {
+     "arabic": "ejaculate",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "reduct",
+     "english": "duct"
+    },
+    {
+     "arabic": "الإيجاكيلات",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "ريدكت",
+     "english": "duct"
+    },
+    {
+     "arabic": "prostatic",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "part",
+     "english": "part"
+    },
+    {
+     "arabic": "male",
+     "english": "male"
+    },
+    {
+     "arabic": "uterus",
+     "english": "urethra"
+    },
+    {
+     "arabic": "prostatic",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "part",
+     "english": "part"
+    },
+    {
+     "arabic": "embedded",
+     "english": "embedded"
+    },
+    {
+     "arabic": "البروستات",
+     "english": "prostate"
+    },
+    {
+     "arabic": "most",
+     "english": "most"
+    },
+    {
+     "arabic": "dilated",
+     "english": "dilated"
+    },
+    {
+     "arabic": "part",
+     "english": "part"
+    },
+    {
+     "arabic": "البروستات",
+     "english": "prostate"
+    },
+    {
+     "arabic": "الإيجاكيلات",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "ريدكت",
+     "english": "duct"
+    },
+    {
+     "arabic": "البروستات",
+     "english": "prostate"
+    },
+    {
+     "arabic": "الإيجاكيلات",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "ejaculate",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "reduct",
+     "english": "duct"
+    },
+    {
+     "arabic": "ejaculate",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "reduct",
+     "english": "duct"
+    },
+    {
+     "arabic": "ejaculate",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "ejaculation",
+     "english": "ejaculation"
+    },
+    {
+     "arabic": "ejaculation",
+     "english": "ejaculation"
+    },
+    {
+     "arabic": "vas",
+     "english": "vas"
+    },
+    {
+     "arabic": "difference",
+     "english": "deferens"
+    },
+    {
+     "arabic": "alkaline",
+     "english": "alkaline"
+    },
+    {
+     "arabic": "fluid",
+     "english": "fluid"
+    },
+    {
+     "arabic": "السيمينال",
+     "english": "seminal"
+    },
+    {
+     "arabic": "فيزيكل",
+     "english": "vesicle"
+    },
+    {
+     "arabic": "ejaculate",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "reduct",
+     "english": "duct"
+    },
+    {
+     "arabic": "ejaculate",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "reduct",
+     "english": "duct"
+    },
+    {
+     "arabic": "السيمينال",
+     "english": "seminal"
+    },
+    {
+     "arabic": "فيزيكل",
+     "english": "vesicle"
+    },
+    {
+     "arabic": "vas",
+     "english": "vas"
+    },
+    {
+     "arabic": "difference",
+     "english": "deferens"
+    },
+    {
+     "arabic": "ejaculate",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "reduct",
+     "english": "duct"
+    },
+    {
+     "arabic": "السيمينال",
+     "english": "seminal"
+    },
+    {
+     "arabic": "فيزيكل",
+     "english": "vesicle"
+    },
+    {
+     "arabic": "vas",
+     "english": "vas"
+    },
+    {
+     "arabic": "difference",
+     "english": "deferens"
+    },
+    {
+     "arabic": "ejaculate",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "reduct",
+     "english": "duct"
+    },
+    {
+     "arabic": "ejaculate",
+     "english": "ejaculate"
+    },
+    {
+     "arabic": "reduct",
+     "english": "duct"
+    },
+    {
+     "arabic": "prostatic",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "part",
+     "english": "part"
+    },
+    {
+     "arabic": "urethra",
+     "english": "urethra"
+    }
+   ],
+   "raw_chars": 8641
+  },
+  {
+   "chunk": 1,
+   "chars": 3346,
+   "pairs": [
+    {
+     "arabic": "membranous part",
+     "english": "membranous part"
+    },
+    {
+     "arabic": "longest part",
+     "english": "longest part"
+    },
+    {
+     "arabic": "penile part",
+     "english": "penile part"
+    },
+    {
+     "arabic": "corpus spongiosum",
+     "english": "corpus spongiosum"
+    },
+    {
+     "arabic": "الإريكشن",
+     "english": "erection"
+    },
+    {
+     "arabic": "السمستر",
+     "english": "semester"
+    },
+    {
+     "arabic": "الاناتوميوغوس",
+     "english": "anatomy of"
+    },
+    {
+     "arabic": "البنايل بارت",
+     "english": "penile part"
+    },
+    {
+     "arabic": "البينوس",
+     "english": "penis"
+    },
+    {
+     "arabic": "الجلانزي بينوس",
+     "english": "glans penis"
+    },
+    {
+     "arabic": "external urethral opening",
+     "english": "external urethral opening"
+    },
+    {
+     "arabic": "external urethral mitochondria",
+     "english": "external urethral meatus"
+    },
+    {
+     "arabic": "opening",
+     "english": "opening"
+    },
+    {
+     "arabic": "orifice",
+     "english": "orifice"
+    },
+    {
+     "arabic": "dilatation",
+     "english": "dilatation"
+    },
+    {
+     "arabic": "navicular",
+     "english": "navicular fossa"
+    },
+    {
+     "arabic": "فاصه",
+     "english": "fossa"
+    },
+    {
+     "arabic": "بروستاتيك بارت",
+     "english": "prostatic part"
+    },
+    {
+     "arabic": "فينايل بارت",
+     "english": "penile part"
+    },
+    {
+     "arabic": "ممبريناس بارت",
+     "english": "membranous part"
+    },
+    {
+     "arabic": "البلفس",
+     "english": "pelvis"
+    },
+    {
+     "arabic": "اوتسايد",
+     "english": "outside"
+    },
+    {
+     "arabic": "بلفك فلو",
+     "english": "pelvic floor"
+    },
+    {
+     "arabic": "pelvic diaphragm",
+     "english": "pelvic diaphragm"
+    },
+    {
+     "arabic": "perineal membrane",
+     "english": "perineal membrane"
+    },
+    {
+     "arabic": "البرينيوم",
+     "english": "perineum"
+    },
+    {
+     "arabic": "muscles",
+     "english": "muscles"
+    },
+    {
+     "arabic": "floor of the pelvis",
+     "english": "floor of the pelvis"
+    },
+    {
+     "arabic": "الميمبرينس بارت",
+     "english": "membranous part"
+    },
+    {
+     "arabic": "البرينيال ميمبرين",
+     "english": "perineal membrane"
+    },
+    {
+     "arabic": "الناروست بارت",
+     "english": "narrowest part"
+    },
+    {
+     "arabic": "anatomy of male urethra",
+     "english": "anatomy of male urethra"
+    },
+    {
+     "arabic": "be_connected",
+     "english": "be connected"
+    },
+    {
+     "arabic": "of the urinary bladder",
+     "english": "of the urinary bladder"
+    },
+    {
+     "arabic": "outside of the body",
+     "english": "outside of the body"
+    },
+    {
+     "arabic": "hollow",
+     "english": "hollow"
+    },
+    {
+     "arabic": "muscular tube",
+     "english": "muscular tube"
+    },
+    {
+     "arabic": "نارو",
+     "english": "narrow"
+    },
+    {
+     "arabic": "ثن",
+     "english": "thin"
+    },
+    {
+     "arabic": "الفانكشن",
+     "english": "function"
+    },
+    {
+     "arabic": "passage",
+     "english": "passage"
+    },
+    {
+     "arabic": "لليورين",
+     "english": "for urine"
+    },
+    {
+     "arabic": "للإيجاكوليت",
+     "english": "for ejaculate"
+    },
+    {
+     "arabic": "للسيمن",
+     "english": "for semen"
+    },
+    {
+     "arabic": "internal urethral opening",
+     "english": "internal urethral opening"
+    },
+    {
+     "arabic": "urinary bladder",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "neck of the urinary bladder",
+     "english": "neck of the urinary bladder"
+    },
+    {
+     "arabic": "external urethral mucosa",
+     "english": "external urethral mucosa"
+    },
+    {
+     "arabic": "prostatic",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "ejaculatory duct",
+     "english": "ejaculatory duct"
+    },
+    {
+     "arabic": "ducts",
+     "english": "ducts"
+    },
+    {
+     "arabic": "النار وست بارت",
+     "english": "narrowest part"
+    },
+    {
+     "arabic": "البنايل بارت",
+     "english": "penile part"
+    },
+    {
+     "arabic": "الكوربسس وينفيوزر",
+     "english": "corpus spongiosum"
+    },
+    {
+     "arabic": "النافيكولار فصة",
+     "english": "navicular fossa"
+    },
+    {
+     "arabic": "دايليتد",
+     "english": "dilated"
+    },
+    {
+     "arabic": "دايليتيشن",
+     "english": "dilatation"
+    },
+    {
+     "arabic": "سيستك سولينج",
+     "english": "cystic swelling"
+    },
+    {
+     "arabic": "الاكسترنال يوريس",
+     "english": "external urethra"
+    },
+    {
+     "arabic": "بري بروستاتيك",
+     "english": "preprostatic"
+    },
+    {
+     "arabic": "بري بروستاتيك بارت",
+     "english": "preprostatic part"
+    },
+    {
+     "arabic": "الول",
+     "english": "wall"
+    },
+    {
+     "arabic": "اليورينال بلدر",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "النك",
+     "english": "neck"
+    },
+    {
+     "arabic": "امبدد",
+     "english": "embedded"
+    },
+    {
+     "arabic": "النرف سبلاي",
+     "english": "nerve supply"
+    }
+   ],
+   "raw_chars": 5169
+  },
+  {
+   "chunk": 2,
+   "chars": 3479,
+   "pairs": [
+    {
+     "arabic": "الميل",
+     "english": "male"
+    },
+    {
+     "arabic": "يوريثرا",
+     "english": "urethra"
+    },
+    {
+     "arabic": "الول",
+     "english": "wall"
+    },
+    {
+     "arabic": "smooth muscles",
+     "english": "smooth muscles"
+    },
+    {
+     "arabic": "ال smooth muscles",
+     "english": "smooth muscles"
+    },
+    {
+     "arabic": "internal urethral sphincter",
+     "english": "internal urethral sphincter"
+    },
+    {
+     "arabic": "external urethral sphincter",
+     "english": "external urethral sphincter"
+    },
+    {
+     "arabic": "sphincter",
+     "english": "sphincter"
+    },
+    {
+     "arabic": "ميتوس",
+     "english": "meatus"
+    },
+    {
+     "arabic": "sphincter",
+     "english": "sphincter"
+    },
+    {
+     "arabic": "ميتوس",
+     "english": "meatus"
+    },
+    {
+     "arabic": "opening",
+     "english": "opening"
+    },
+    {
+     "arabic": "sphincters",
+     "english": "sphincters"
+    },
+    {
+     "arabic": "smooth muscles",
+     "english": "smooth muscles"
+    },
+    {
+     "arabic": "internal",
+     "english": "internal"
+    },
+    {
+     "arabic": "smooth muscle",
+     "english": "smooth muscle"
+    },
+    {
+     "arabic": "external",
+     "english": "external"
+    },
+    {
+     "arabic": "skeletal muscle",
+     "english": "skeletal muscle"
+    },
+    {
+     "arabic": "muscles",
+     "english": "muscles"
+    },
+    {
+     "arabic": "floor of the pelvis",
+     "english": "floor of the pelvis"
+    },
+    {
+     "arabic": "muscles",
+     "english": "muscles"
+    },
+    {
+     "arabic": "floor of the pelvis",
+     "english": "floor of the pelvis"
+    },
+    {
+     "arabic": "thickening",
+     "english": "thickening"
+    },
+    {
+     "arabic": "external urethral sphincter",
+     "english": "external urethral sphincter"
+    },
+    {
+     "arabic": "internal urethral sphincter",
+     "english": "internal urethral sphincter"
+    },
+    {
+     "arabic": "external urethral sphincter",
+     "english": "external urethral sphincter"
+    },
+    {
+     "arabic": "internal",
+     "english": "internal"
+    },
+    {
+     "arabic": "external",
+     "english": "external"
+    },
+    {
+     "arabic": "Internal Urethral Sphincter",
+     "english": "internal urethral sphincter"
+    },
+    {
+     "arabic": "Pre-Prosthetic Part",
+     "english": "pre-prostatic part"
+    },
+    {
+     "arabic": "Melioristhra",
+     "english": "male urethra"
+    },
+    {
+     "arabic": "External Urethral Sphincter",
+     "english": "external urethral sphincter"
+    },
+    {
+     "arabic": "Membranous Part",
+     "english": "membranous part"
+    },
+    {
+     "arabic": "Melioristhra",
+     "english": "male urethra"
+    },
+    {
+     "arabic": "Internal",
+     "english": "internal"
+    },
+    {
+     "arabic": "Involuntary",
+     "english": "involuntary"
+    },
+    {
+     "arabic": "External",
+     "english": "external"
+    },
+    {
+     "arabic": "Voluntary",
+     "english": "voluntary"
+    },
+    {
+     "arabic": "Internal",
+     "english": "internal"
+    },
+    {
+     "arabic": "Sympathetic",
+     "english": "sympathetic"
+    },
+    {
+     "arabic": "Parasympathetic",
+     "english": "parasympathetic"
+    },
+    {
+     "arabic": "External",
+     "english": "external"
+    },
+    {
+     "arabic": "Voluntary",
+     "english": "voluntary"
+    },
+    {
+     "arabic": "Somatic",
+     "english": "somatic"
+    },
+    {
+     "arabic": "Somatic",
+     "english": "somatic"
+    },
+    {
+     "arabic": "البدوندال نيرف",
+     "english": "pudendal nerve"
+    },
+    {
+     "arabic": "Nerve Supply",
+     "english": "nerve supply"
+    },
+    {
+     "arabic": "Lymphatic Deranged",
+     "english": "lymphatic drainage"
+    },
+    {
+     "arabic": "internal iliac",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "ingual lymph nodes",
+     "english": "inguinal lymph nodes"
+    },
+    {
+     "arabic": "internal iliac",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "viscera",
+     "english": "viscera"
+    },
+    {
+     "arabic": "البلفس",
+     "english": "pelvis"
+    },
+    {
+     "arabic": "البروستاتيك بارت",
+     "english": "prostatic part"
+    },
+    {
+     "arabic": "الممبرينس بارت",
+     "english": "membranous part"
+    },
+    {
+     "arabic": "internal iliac lymph node",
+     "english": "internal iliac lymph node"
+    },
+    {
+     "arabic": "obterior lymph node",
+     "english": "obturator lymph node"
+    },
+    {
+     "arabic": "internal iliac",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "pinal",
+     "english": "penile"
+    },
+    {
+     "arabic": "الإنجوينال",
+     "english": "inguinal"
+    },
+    {
+     "arabic": "الفينوس",
+     "english": "venous"
+    },
+    {
+     "arabic": "اللمفاتيك",
+     "english": "lymphatic"
+    },
+    {
+     "arabic": "البينايل ويرس",
+     "english": "penile urethra"
+    },
+    {
+     "arabic": "اللمفاتيك",
+     "english": "lymphatic"
+    },
+    {
+     "arabic": "الإنجوينال",
+     "english": "inguinal"
+    },
+    {
+     "arabic": "للمفنودز",
+     "english": "lymph nodes"
+    },
+    {
+     "arabic": "superficial",
+     "english": "superficial"
+    },
+    {
+     "arabic": "deep inguinal lymph nodes",
+     "english": "deep inguinal lymph nodes"
+    },
+    {
+     "arabic": "اللمفاتيك",
+     "english": "lymphatic"
+    },
+    {
+     "arabic": "blood supply",
+     "english": "blood supply"
+    },
+    {
+     "arabic": "arterial",
+     "english": "arterial"
+    },
+    {
+     "arabic": "الفينوس",
+     "english": "venous"
+    },
+    {
+     "arabic": "prostatic part",
+     "english": "prostatic part"
+    },
+    {
+     "arabic": "pre-prostatic",
+     "english": "pre-prostatic"
+    },
+    {
+     "arabic": "pre-prostatic",
+     "english": "pre-prostatic"
+    },
+    {
+     "arabic": "prostatic",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "pre-prostatic",
+     "english": "pre-prostatic"
+    },
+    {
+     "arabic": "نك",
+     "english": "neck"
+    },
+    {
+     "arabic": "urinal bladder",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "الديوران بلدر",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "البروستاتا",
+     "english": "prostate"
+    },
+    {
+     "arabic": "سنتي",
+     "english": "centimeter"
+    },
+    {
+     "arabic": "سنتي",
+     "english": "centimeter"
+    },
+    {
+     "arabic": "سنتي",
+     "english": "centimeter"
+    },
+    {
+     "arabic": "الميمبرينوس",
+     "english": "membranous"
+    },
+    {
+     "arabic": "سنتي",
+     "english": "centimeter"
+    },
+    {
+     "arabic": "سنتي",
+     "english": "centimeter"
+    },
+    {
+     "arabic": "البناي",
+     "english": "penile"
+    },
+    {
+     "arabic": "البروستاتيك",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "سبلاي",
+     "english": "supply"
+    },
+    {
+     "arabic": "الانفيرو فيزيكال",
+     "english": "inferior vesical"
+    },
+    {
+     "arabic": "الانفيرو فيزيكال",
+     "english": "inferior vesical"
+    },
+    {
+     "arabic": "الانترنال اليك",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "الفيميل",
+     "english": "female"
+    },
+    {
+     "arabic": "الڤاجينال",
+     "english": "vaginal"
+    },
+    {
+     "arabic": "واليوتراي",
+     "english": "uterine"
+    },
+    {
+     "arabic": "برينوس",
+     "english": "membranous"
+    },
+    {
+     "arabic": "بلبو يوريثرا",
+     "english": "bulbourethral"
+    },
+    {
+     "arabic": "internal إليك",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "البنايل",
+     "english": "penile"
+    },
+    {
+     "arabic": "internal",
+     "english": "internal"
+    },
+    {
+     "arabic": "بودنتال",
+     "english": "pudendal"
+    },
+    {
+     "arabic": "السبلاي",
+     "english": "supply"
+    },
+    {
+     "arabic": "الميل يوريثرا",
+     "english": "male urethra"
+    },
+    {
+     "arabic": "الفيميل يوريثرا",
+     "english": "female urethra"
+    },
+    {
+     "arabic": "السايت",
+     "english": "site"
+    },
+    {
+     "arabic": "internal يوريثرا opening",
+     "english": "internal urethral opening"
+    },
+    {
+     "arabic": "external يوريثرا opening",
+     "english": "external urethral opening"
+    },
+    {
+     "arabic": "internal يوريثرا opening",
+     "english": "internal urethral opening"
+    },
+    {
+     "arabic": "orifice",
+     "english": "orifice"
+    },
+    {
+     "arabic": "ميتا",
+     "english": "meatus"
+    },
+    {
+     "arabic": "النیک",
+     "english": "neck"
+    },
+    {
+     "arabic": "الرينر بلدر",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "الاكسترنال",
+     "english": "external"
+    },
+    {
+     "arabic": "الجلانز بينز",
+     "english": "glans penis"
+    },
+    {
+     "arabic": "الاوتسايد",
+     "english": "outside"
+    },
+    {
+     "arabic": "السايد",
+     "english": "site"
+    },
+    {
+     "arabic": "ثين ماسكولار تيوب",
+     "english": "thin muscular tube"
+    },
+    {
+     "arabic": "اللونجست",
+     "english": "longest"
+    },
+    {
+     "arabic": "البروستاتيك",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "الميمبرينز",
+     "english": "membranous"
+    },
+    {
+     "arabic": "الفانكشن",
+     "english": "function"
+    },
+    {
+     "arabic": "باسج",
+     "english": "passage"
+    },
+    {
+     "arabic": "لليورين",
+     "english": "urine"
+    },
+    {
+     "arabic": "باسج",
+     "english": "passage"
+    },
+    {
+     "arabic": "للسيمين",
+     "english": "semen"
+    },
+    {
+     "arabic": "بري بروستاتيك",
+     "english": "pre-prostatic"
+    }
+   ],
+   "raw_chars": 9696
+  },
+  {
+   "chunk": 3,
+   "chars": 3577,
+   "pairs": [
+    {
+     "arabic": "بروستاتيك",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "برينوس",
+     "english": "perineus"
+    },
+    {
+     "arabic": "ناي",
+     "english": "nee"
+    },
+    {
+     "arabic": "برينو",
+     "english": "perino"
+    },
+    {
+     "arabic": "بروستاتيك",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "النك",
+     "english": "neck"
+    },
+    {
+     "arabic": "internal urethral sphincter",
+     "english": "internal urethral sphincter"
+    },
+    {
+     "arabic": "internal sphincter",
+     "english": "internal sphincter"
+    },
+    {
+     "arabic": "prostatic part",
+     "english": "prostatic part"
+    },
+    {
+     "arabic": "دايليتي",
+     "english": "dilated"
+    },
+    {
+     "arabic": "ejaculatory duct",
+     "english": "ejaculatory duct"
+    },
+    {
+     "arabic": "membranous",
+     "english": "membranous"
+    },
+    {
+     "arabic": "narrowest part",
+     "english": "narrowest part"
+    },
+    {
+     "arabic": "external sphincter",
+     "english": "external sphincter"
+    },
+    {
+     "arabic": "skeletal muscle",
+     "english": "skeletal muscle"
+    },
+    {
+     "arabic": "penile part",
+     "english": "penile part"
+    },
+    {
+     "arabic": "navicular fossa",
+     "english": "navicular fossa"
+    },
+    {
+     "arabic": "corpus spongiosum",
+     "english": "corpus spongiosum"
+    },
+    {
+     "arabic": "corpus spongiosum",
+     "english": "corpus spongiosum"
+    },
+    {
+     "arabic": "corpus spongiosum",
+     "english": "corpus spongiosum"
+    },
+    {
+     "arabic": "expansion",
+     "english": "expansion"
+    },
+    {
+     "arabic": "expansion",
+     "english": "expansion"
+    },
+    {
+     "arabic": "فينو",
+     "english": "veno"
+    },
+    {
+     "arabic": "dilatation",
+     "english": "dilatation"
+    },
+    {
+     "arabic": "الفينز",
+     "english": "veins"
+    },
+    {
+     "arabic": "congested",
+     "english": "congested"
+    },
+    {
+     "arabic": "mechanics of erection",
+     "english": "mechanics of erection"
+    },
+    {
+     "arabic": "السمستر",
+     "english": "semester"
+    },
+    {
+     "arabic": "sickening",
+     "english": "thickening"
+    },
+    {
+     "arabic": "dilatation",
+     "english": "dilatation"
+    },
+    {
+     "arabic": "veicular fossa",
+     "english": "navicular fossa"
+    },
+    {
+     "arabic": "الجلانزي بينس",
+     "english": "glans penis"
+    },
+    {
+     "arabic": "external urethral opening",
+     "english": "external urethral opening"
+    },
+    {
+     "arabic": "external urethral",
+     "english": "external urethral"
+    },
+    {
+     "arabic": "opening",
+     "english": "opening"
+    },
+    {
+     "arabic": "ميتس",
+     "english": "meatus"
+    },
+    {
+     "arabic": "benight part",
+     "english": "penile part"
+    },
+    {
+     "arabic": "external urethral sphincter",
+     "english": "external urethral sphincter"
+    },
+    {
+     "arabic": "membranous part",
+     "english": "membranous part"
+    },
+    {
+     "arabic": "membranous part",
+     "english": "membranous part"
+    },
+    {
+     "arabic": "muscle",
+     "english": "muscle"
+    },
+    {
+     "arabic": "perineal membrane",
+     "english": "perineal membrane"
+    },
+    {
+     "arabic": "membranous part",
+     "english": "membranous part"
+    },
+    {
+     "arabic": "membrane",
+     "english": "membrane"
+    },
+    {
+     "arabic": "pelvis",
+     "english": "pelvis"
+    },
+    {
+     "arabic": "بلفس",
+     "english": "pelvis"
+    },
+    {
+     "arabic": "تسبورت",
+     "english": "support"
+    },
+    {
+     "arabic": "organs",
+     "english": "organs"
+    },
+    {
+     "arabic": "pelvis",
+     "english": "pelvis"
+    },
+    {
+     "arabic": "MASLZ",
+     "english": "muscles"
+    },
+    {
+     "arabic": "skeletal muscle",
+     "english": "skeletal muscle"
+    },
+    {
+     "arabic": "visceral urethral muscle",
+     "english": "visceral urethral muscle"
+    },
+    {
+     "arabic": "MASLZ",
+     "english": "muscles"
+    },
+    {
+     "arabic": "visceral urethral",
+     "english": "visceral urethral"
+    },
+    {
+     "arabic": "MASLZ",
+     "english": "muscles"
+    },
+    {
+     "arabic": "إسفنكتر",
+     "english": "sphincter"
+    },
+    {
+     "arabic": "seconding",
+     "english": "thickening"
+    },
+    {
+     "arabic": "skeletal muscle",
+     "english": "skeletal muscle"
+    },
+    {
+     "arabic": "seconding",
+     "english": "thickening"
+    },
+    {
+     "arabic": "membranous part of urethra",
+     "english": "membranous part of urethra"
+    },
+    {
+     "arabic": "external urethral sphincter",
+     "english": "external urethral sphincter"
+    },
+    {
+     "arabic": "البلات سبلاي",
+     "english": "blood supply"
+    },
+    {
+     "arabic": "prostatic",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "inferior physical",
+     "english": "inferior vesical"
+    },
+    {
+     "arabic": "الممbranous",
+     "english": "membranous"
+    },
+    {
+     "arabic": "bulb urethral",
+     "english": "bulbourethral"
+    },
+    {
+     "arabic": "internal iliac",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "branch",
+     "english": "branch"
+    },
+    {
+     "arabic": "internal iliac",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "benial part",
+     "english": "penile part"
+    },
+    {
+     "arabic": "internal blood",
+     "english": "internal pudendal"
+    },
+    {
+     "arabic": "blood supply",
+     "english": "blood supply"
+    },
+    {
+     "arabic": "lymphatic drainage",
+     "english": "lymphatic drainage"
+    },
+    {
+     "arabic": "prostatic membranes",
+     "english": "prostatic & membranous"
+    },
+    {
+     "arabic": "lymphatic drainage",
+     "english": "lymphatic drainage"
+    },
+    {
+     "arabic": "internal iliac",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "obturator",
+     "english": "obturator"
+    },
+    {
+     "arabic": "inguinal",
+     "english": "inguinal"
+    },
+    {
+     "arabic": "venal part",
+     "english": "penile part"
+    },
+    {
+     "arabic": "nervous supply",
+     "english": "nerve supply"
+    },
+    {
+     "arabic": "sympathetic",
+     "english": "sympathetic"
+    },
+    {
+     "arabic": "parasympathetic",
+     "english": "parasympathetic"
+    },
+    {
+     "arabic": "somatic",
+     "english": "somatic"
+    },
+    {
+     "arabic": "sympathetic",
+     "english": "sympathetic"
+    },
+    {
+     "arabic": "parasympathetic",
+     "english": "parasympathetic"
+    },
+    {
+     "arabic": "internal urethral sphincter",
+     "english": "internal urethral sphincter"
+    },
+    {
+     "arabic": "somatic",
+     "english": "somatic"
+    },
+    {
+     "arabic": "external urethral sphincter",
+     "english": "external urethral sphincter"
+    },
+    {
+     "arabic": "sympathetic",
+     "english": "sympathetic"
+    },
+    {
+     "arabic": "parasympathetic",
+     "english": "parasympathetic"
+    },
+    {
+     "arabic": "سوماتيك",
+     "english": "somatic"
+    },
+    {
+     "arabic": "النيرف سبلاي",
+     "english": "nerve supply"
+    },
+    {
+     "arabic": "يورينري بلدر",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "فيميل يوريثرا",
+     "english": "female urethra"
+    },
+    {
+     "arabic": "يورينري بلدر",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "فاجينال فيستيبيول",
+     "english": "vaginal vestibule"
+    },
+    {
+     "arabic": "فاجينال فيستيبيول",
+     "english": "vaginal vestibule"
+    },
+    {
+     "arabic": "فاجينال فيستيبيول",
+     "english": "vaginal vestibule"
+    },
+    {
+     "arabic": "فاجينا",
+     "english": "vagina"
+    },
+    {
+     "arabic": "الفالفا",
+     "english": "vulva"
+    },
+    {
+     "arabic": "اليوريثرا",
+     "english": "urethra"
+    },
+    {
+     "arabic": "الكليترس",
+     "english": "clitoris"
+    },
+    {
+     "arabic": "الكليترس",
+     "english": "clitoris"
+    },
+    {
+     "arabic": "الانالوج",
+     "english": "analogue"
+    },
+    {
+     "arabic": "البينوس",
+     "english": "penis"
+    },
+    {
+     "arabic": "بينوس",
+     "english": "penis"
+    },
+    {
+     "arabic": "كليترس",
+     "english": "clitoris"
+    },
+    {
+     "arabic": "البزر",
+     "english": "clitoris"
+    },
+    {
+     "arabic": "الڤاجينا الاوبننج",
+     "english": "vaginal opening"
+    },
+    {
+     "arabic": "الانس",
+     "english": "anus"
+    },
+    {
+     "arabic": "اليوريسترا",
+     "english": "urethra"
+    },
+    {
+     "arabic": "اليوريسترا",
+     "english": "urethra"
+    },
+    {
+     "arabic": "فيميل",
+     "english": "female"
+    },
+    {
+     "arabic": "اليوريسترا",
+     "english": "urethra"
+    },
+    {
+     "arabic": "فيميل",
+     "english": "female"
+    },
+    {
+     "arabic": "ستريت",
+     "english": "straight"
+    },
+    {
+     "arabic": "more reliable",
+     "english": "more vulnerable"
+    },
+    {
+     "arabic": "urinary tract infection",
+     "english": "urinary tract infection"
+    },
+    {
+     "arabic": "المايكروبيولوجي",
+     "english": "microbiology"
+    },
+    {
+     "arabic": "يورين",
+     "english": "urine"
+    }
+   ],
+   "raw_chars": 9251
+  },
+  {
+   "chunk": 4,
+   "chars": 3293,
+   "pairs": [
+    {
+     "arabic": "ال openings",
+     "english": "openings"
+    },
+    {
+     "arabic": "urinary bladder",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "vaginal vestibule",
+     "english": "vaginal vestibule"
+    },
+    {
+     "arabic": "ال blood supply",
+     "english": "blood supply"
+    },
+    {
+     "arabic": "الانالوج",
+     "english": "analogue"
+    },
+    {
+     "arabic": "inferior vesicle",
+     "english": "inferior vesical"
+    },
+    {
+     "arabic": "branches",
+     "english": "branches"
+    },
+    {
+     "arabic": "vaginal",
+     "english": "vaginal"
+    },
+    {
+     "arabic": "اليوترين",
+     "english": "uterine"
+    },
+    {
+     "arabic": "internal bonyndal",
+     "english": "internal pudendal"
+    },
+    {
+     "arabic": "vaginal",
+     "english": "vaginal"
+    },
+    {
+     "arabic": "internal pudendal",
+     "english": "internal pudendal"
+    },
+    {
+     "arabic": "ال nervous supply",
+     "english": "nerve supply"
+    },
+    {
+     "arabic": "urinary bladder",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "internal sphincter",
+     "english": "internal sphincter"
+    },
+    {
+     "arabic": "external sphincter",
+     "english": "external sphincter"
+    },
+    {
+     "arabic": "sphincter",
+     "english": "sphincter"
+    },
+    {
+     "arabic": "opening",
+     "english": "opening"
+    },
+    {
+     "arabic": "somatic pudendal",
+     "english": "somatic pudendal"
+    },
+    {
+     "arabic": "sympathetic",
+     "english": "sympathetic"
+    },
+    {
+     "arabic": "بار sympathetic",
+     "english": "parasympathetic"
+    },
+    {
+     "arabic": "physical plexus",
+     "english": "pelvic plexus"
+    },
+    {
+     "arabic": "lateral plexus",
+     "english": "pelvic plexus"
+    },
+    {
+     "arabic": "اللمفاتيك درينج",
+     "english": "lymphatic drainage"
+    },
+    {
+     "arabic": "اللمفاتيك درينج",
+     "english": "lymphatic drainage"
+    },
+    {
+     "arabic": "internal iliac",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "superficial inguinal",
+     "english": "superficial inguinal"
+    },
+    {
+     "arabic": "للمفاتيك",
+     "english": "lymphatics"
+    },
+    {
+     "arabic": "female urethra",
+     "english": "female urethra"
+    },
+    {
+     "arabic": "السايت",
+     "english": "site"
+    },
+    {
+     "arabic": "بتكونكت",
+     "english": "connect"
+    },
+    {
+     "arabic": "النك",
+     "english": "neck"
+    },
+    {
+     "arabic": "urinary bladder",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "vaginal vestibule",
+     "english": "vaginal vestibule"
+    },
+    {
+     "arabic": "vaginal vestibule",
+     "english": "vaginal vestibule"
+    },
+    {
+     "arabic": "الفالفا",
+     "english": "vulva"
+    },
+    {
+     "arabic": "الشيب",
+     "english": "shape"
+    },
+    {
+     "arabic": "hولو muscular tube",
+     "english": "hollow muscular tube"
+    },
+    {
+     "arabic": "urinary bladder",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "internal urethral mucosis",
+     "english": "internal urethral mucosa"
+    },
+    {
+     "arabic": "opening",
+     "english": "opening"
+    },
+    {
+     "arabic": "vaginal vestibule",
+     "english": "vaginal vestibule"
+    },
+    {
+     "arabic": "external urethral opening",
+     "english": "external urethral opening"
+    },
+    {
+     "arabic": "sphincter",
+     "english": "sphincter"
+    },
+    {
+     "arabic": "mucus",
+     "english": "mucosa"
+    },
+    {
+     "arabic": "sphincter",
+     "english": "sphincter"
+    },
+    {
+     "arabic": "sphincter",
+     "english": "sphincter"
+    },
+    {
+     "arabic": "البلاد سبلاي",
+     "english": "blood supply"
+    },
+    {
+     "arabic": "inferior physical",
+     "english": "inferior vesical"
+    },
+    {
+     "arabic": "vaginal",
+     "english": "vaginal"
+    },
+    {
+     "arabic": "vaginal",
+     "english": "vaginal"
+    },
+    {
+     "arabic": "internal botanical",
+     "english": "internal pudendal"
+    },
+    {
+     "arabic": "بنايل يوريسترا",
+     "english": "penile urethra"
+    },
+    {
+     "arabic": "اللمفاتيك درينج",
+     "english": "lymphatic drainage"
+    },
+    {
+     "arabic": "الانترنال اليك",
+     "english": "internal iliac"
+    },
+    {
+     "arabic": "الانجوينال",
+     "english": "inguinal"
+    },
+    {
+     "arabic": "lymph nodes",
+     "english": "lymph nodes"
+    },
+    {
+     "arabic": "النافر سبلاي",
+     "english": "nerve supply"
+    },
+    {
+     "arabic": "الميل يوريسترا",
+     "english": "male urethra"
+    },
+    {
+     "arabic": "التوتوريال",
+     "english": "tutorial"
+    },
+    {
+     "arabic": "توتوريال",
+     "english": "tutorial"
+    },
+    {
+     "arabic": "محاضرة",
+     "english": "lecture"
+    },
+    {
+     "arabic": "يوريسترا",
+     "english": "urethra"
+    },
+    {
+     "arabic": "بتكونكت",
+     "english": "connect"
+    },
+    {
+     "arabic": "النك",
+     "english": "neck"
+    },
+    {
+     "arabic": "اليورينا دوتر",
+     "english": "urinary bladder"
+    },
+    {
+     "arabic": "الاوتسايد",
+     "english": "outside"
+    },
+    {
+     "arabic": "head of penis",
+     "english": "head of penis"
+    },
+    {
+     "arabic": "اليورين",
+     "english": "urine"
+    },
+    {
+     "arabic": "السمن",
+     "english": "semen"
+    },
+    {
+     "arabic": "الفيميل",
+     "english": "female"
+    },
+    {
+     "arabic": "الفيميل",
+     "english": "female"
+    },
+    {
+     "arabic": "more susceptible to urinary tract infection",
+     "english": "more susceptible to urinary tract infection"
+    },
+    {
+     "arabic": "الميل",
+     "english": "male"
+    },
+    {
+     "arabic": "pre-prostatic",
+     "english": "pre-prostatic"
+    },
+    {
+     "arabic": "prostatic",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "membranous",
+     "english": "membranous"
+    },
+    {
+     "arabic": "penile",
+     "english": "penile"
+    },
+    {
+     "arabic": "bulbous",
+     "english": "bulbous"
+    },
+    {
+     "arabic": "البري-prostatic",
+     "english": "pre-prostatic"
+    },
+    {
+     "arabic": "bladder neck",
+     "english": "bladder neck"
+    },
+    {
+     "arabic": "internal urethral sphincter",
+     "english": "internal urethral sphincter"
+    },
+    {
+     "arabic": "involuntary",
+     "english": "involuntary"
+    },
+    {
+     "arabic": "prostatic part",
+     "english": "prostatic part"
+    },
+    {
+     "arabic": "البروستاتا",
+     "english": "prostate"
+    },
+    {
+     "arabic": "ejaculatory duct",
+     "english": "ejaculatory duct"
+    },
+    {
+     "arabic": "membranous urethra",
+     "english": "membranous urethra"
+    },
+    {
+     "arabic": "pelvic floor",
+     "english": "pelvic floor"
+    },
+    {
+     "arabic": "deep perineal pouch",
+     "english": "deep perineal pouch"
+    },
+    {
+     "arabic": "perineal membrane",
+     "english": "perineal membrane"
+    },
+    {
+     "arabic": "superficial perineal pouch",
+     "english": "superficial perineal pouch"
+    },
+    {
+     "arabic": "الanatomy",
+     "english": "anatomy"
+    },
+    {
+     "arabic": "pelvis",
+     "english": "pelvis"
+    },
+    {
+     "arabic": "external urethral sphincter",
+     "english": "external urethral sphincter"
+    },
+    {
+     "arabic": "entry control of micturition",
+     "english": "voluntary control of micturition"
+    },
+    {
+     "arabic": "benign part",
+     "english": "penile part"
+    },
+    {
+     "arabic": "neck of",
+     "english": "neck of bladder"
+    }
+   ],
+   "raw_chars": 7633
+  },
+  {
+   "chunk": 5,
+   "chars": 3169,
+   "pairs": [
+    {
+     "arabic": "البروستات",
+     "english": "prostate"
+    },
+    {
+     "arabic": "نيكو",
+     "english": "neck"
+    },
+    {
+     "arabic": "بلدر",
+     "english": "bladder"
+    },
+    {
+     "arabic": "بري",
+     "english": "pre"
+    },
+    {
+     "arabic": "بروستاتيك",
+     "english": "prostatic"
+    },
+    {
+     "arabic": "داكتز",
+     "english": "ducts"
+    },
+    {
+     "arabic": "كوربوس",
+     "english": "corpus"
+    },
+    {
+     "arabic": "سبنجيوزم",
+     "english": "spongiosum"
+    },
+    {
+     "arabic": "سبينس",
+     "english": "spongy"
+    },
+    {
+     "arabic": "البلد",
+     "english": "bulb"
+    },
+    {
+     "arabic": "الاكسترنالي",
+     "english": "external"
+    },
+    {
+     "arabic": "ريسترال",
+     "english": "urethral"
+    },
+    {
+     "arabic": "ارفيس",
+     "english": "orifice"
+    },
+    {
+     "arabic": "ميتوس",
+     "english": "meatus"
+    },
+    {
+     "arabic": "اوبننج",
+     "english": "opening"
+    },
+    {
+     "arabic": "السفنكتر",
+     "english": "sphincter"
+    },
+    {
+     "arabic": "سكيلتال",
+     "english": "skeletal"
+    },
+    {
+     "arabic": "ماسل",
+     "english": "muscle"
+    },
+    {
+     "arabic": "البارت",
+     "english": "part"
+    },
+    {
+     "arabic": "اليوريثرا",
+     "english": "urethra"
+    },
+    {
+     "arabic": "فكك",
+     "english": "bulbar"
+    },
+    {
+     "arabic": "البلبل",
+     "english": "bulbar"
+    },
+    {
+     "arabic": "يوريثرا",
+     "english": "urethra"
+    },
+    {
+     "arabic": "جلانز",
+     "english": "glans"
+    },
+    {
+     "arabic": "نافيكولار",
+     "english": "navicular"
+    },
+    {
+     "arabic": "فصة",
+     "english": "fossa"
+    },
+    {
+     "arabic": "الجلانز",
+     "english": "glans"
+    },
+    {
+     "arabic": "بينس",
+     "english": "penis"
+    },
+    {
+     "arabic": "الميل",
+     "english": "male"
+    },
+    {
+     "arabic": "ريتن",
+     "english": "written"
+    },
+    {
+     "arabic": "الامتحان",
+     "english": "exam"
+    },
+    {
+     "arabic": "arterial",
+     "english": "arterial"
+    },
+    {
+     "arabic": "supply",
+     "english": "supply"
+    },
+    {
+     "arabic": "to",
+     "english": "to"
+    },
+    {
+     "arabic": "male",
+     "english": "male"
+    },
+    {
+     "arabic": "urethra",
+     "english": "urethra"
+    },
+    {
+     "arabic": "inferior",
+     "english": "inferior"
+    },
+    {
+     "arabic": "physical",
+     "english": "vesical"
+    },
+    {
+     "arabic": "artery",
+     "english": "artery"
+    },
+    {
+     "arabic": "branch",
+     "english": "branch"
+    },
+    {
+     "arabic": "internal",
+     "english": "internal"
+    },
+    {
+     "arabic": "iliac",
+     "english": "iliac"
+    },
+    {
+     "arabic": "الممبرينس",
+     "english": "membranous"
+    },
+    {
+     "arabic": "pulp",
+     "english": "penile"
+    },
+    {
+     "arabic": "pudendal",
+     "english": "pudendal"
+    },
+    {
+     "arabic": "ام",
+     "english": "MCQ"
+    },
+    {
+     "arabic": "سي",
+     "english": "MCQ"
+    },
+    {
+     "arabic": "كيو",
+     "english": "MCQ"
+    },
+    {
+     "arabic": "بينيل",
+     "english": "penile"
+    },
+    {
+     "arabic": "nervous",
+     "english": "nervous"
+    },
+    {
+     "arabic": "lymphatic",
+     "english": "lymphatic"
+    },
+    {
+     "arabic": "drainage",
+     "english": "drainage"
+    },
+    {
+     "arabic": "obturator",
+     "english": "obturator"
+    },
+    {
+     "arabic": "الفينيل",
+     "english": "penile"
+    },
+    {
+     "arabic": "inguinal",
+     "english": "inguinal"
+    },
+    {
+     "arabic": "lymph",
+     "english": "lymph"
+    },
+    {
+     "arabic": "nodes",
+     "english": "nodes"
+    },
+    {
+     "arabic": "castration",
+     "english": "catheterization"
+    },
+    {
+     "arabic": "باكتيريا",
+     "english": "bacteria"
+    },
+    {
+     "arabic": "ستريت",
+     "english": "straight"
+    },
+    {
+     "arabic": "اناتوميكال",
+     "english": "anatomical"
+    },
+    {
+     "arabic": "بوزيشن",
+     "english": "position"
+    },
+    {
+     "arabic": "القسطرة",
+     "english": "catheter"
+    },
+    {
+     "arabic": "البينوس",
+     "english": "penis"
+    },
+    {
+     "arabic": "أسطر",
+     "english": "catheter"
+    },
+    {
+     "arabic": "attracted",
+     "english": "attracted"
+    },
+    {
+     "arabic": "forward",
+     "english": "forward"
+    },
+    {
+     "arabic": "straight",
+     "english": "straight"
+    },
+    {
+     "arabic": "الفيميل",
+     "english": "female"
+    },
+    {
+     "arabic": "neck",
+     "english": "neck"
+    },
+    {
+     "arabic": "of",
+     "english": "of"
+    },
+    {
+     "arabic": "the",
+     "english": "the"
+    },
+    {
+     "arabic": "bladder",
+     "english": "bladder"
+    },
+    {
+     "arabic": "vaginal",
+     "english": "vaginal"
+    },
+    {
+     "arabic": "vestibule",
+     "english": "vestibule"
+    },
+    {
+     "arabic": "blood",
+     "english": "pudendal"
+    },
+    {
+     "arabic": "and",
+     "english": "and"
+    },
+    {
+     "arabic": "arteries",
+     "english": "arteries"
+    },
+    {
+     "arabic": "urinary",
+     "english": "urinary"
+    },
+    {
+     "arabic": "blood",
+     "english": "bladder"
+    },
+    {
+     "arabic": "superficial",
+     "english": "superficial"
+    },
+    {
+     "arabic": "inflammation",
+     "english": "infections"
+    },
+    {
+     "arabic": "tract",
+     "english": "tract"
+    },
+    {
+     "arabic": "infection",
+     "english": "infection"
+    },
+    {
+     "arabic": "microbiology",
+     "english": "microbiology"
+    },
+    {
+     "arabic": "الباثولوجي",
+     "english": "pathology"
+    }
+   ],
+   "raw_chars": 5721
+  }
+ ],
+ "pairs_total": 627
+}
