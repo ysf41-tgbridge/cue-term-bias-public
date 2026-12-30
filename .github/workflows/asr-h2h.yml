@@ -1,0 +1,119 @@
+name: asr-h2h
+# Drone Transcripter 4 (whisper.cpp q5_0, CPU) vs Cohere Transcribe 2.0, same Renal_8d audio,
+# same canonical 155-term measure (imported from gemma_rerun.py, not copied).
+# Results are committed back to the branch so they can be read without artifact access.
+on:
+  push:
+    branches: [asr-h2h]
+    paths-ignore:
+      - 'asr_h2h/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  h2h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg + 16 kHz mono lecture
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          mkdir -p work/drone work/cohere
+          ffmpeg -hide_banner -loglevel error -y -i renal8d_full.m4a -ac 1 -ar 16000 -c:a pcm_s16le work/lecture16k.wav
+          ffprobe -hide_banner -loglevel error -show_entries format=duration -of default=nw=1:nk=1 work/lecture16k.wav
+          nproc; free -m | head -2
+
+      # ---------- arm 1: Drone Transcripter 4, whisper.cpp q5_0 ----------
+      - name: build whisper.cpp
+        run: |
+          git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp
+          cmake -S whisper.cpp -B whisper.cpp/build -DCMAKE_BUILD_TYPE=Release -DWHISPER_BUILD_TESTS=OFF
+          cmake --build whisper.cpp/build -j 4 --target whisper-cli
+          ls -la whisper.cpp/build/bin/
+      - name: drone model (q5_0, 574 MB)
+        run: |
+          curl -L --retry 3 -m 900 -o work/ggml-drone-transcripter-v4-q5_0.bin \
+            https://huggingface.co/AbdelrhmanX2/drone-transcripter-4/resolve/main/ggml-drone-transcripter-v4-q5_0.bin
+          ls -l work/ggml-drone-transcripter-v4-q5_0.bin
+          sha256sum work/ggml-drone-transcripter-v4-q5_0.bin
+      - name: drone transcription (whole lecture, one pass)
+        run: |
+          start=$(date +%s)
+          ./whisper.cpp/build/bin/whisper-cli -m work/ggml-drone-transcripter-v4-q5_0.bin \
+            -f work/lecture16k.wav -l ar -t 4 -nt -otxt -of work/drone/transcript \
+            > work/drone/run.log 2>&1 || true
+          end=$(date +%s)
+          echo "DRONE_SECONDS $((end - start))" | tee work/drone/seconds.txt
+          grep -i -E 'total time|error' work/drone/run.log | tail -5 || true
+          wc -c work/drone/transcript.txt || true
+          head -c 600 work/drone/transcript.txt || true
+
+      # ---------- arm 2: Cohere Transcribe 2.0 (the engine we use now) ----------
+      - name: install cohere env
+        run: |
+          python -m venv /tmp/bigenv
+          /tmp/bigenv/bin/pip install -q --upgrade pip
+          /tmp/bigenv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          /tmp/bigenv/bin/pip install -q "transformers>=5.27" accelerate soundfile librosa
+          /tmp/bigenv/bin/python -c "import transformers, torch; print('BIGENV', transformers.__version__, torch.__version__)"
+      - name: cohere transcription (whole lecture, 30 s windows)
+        run: |
+          start=$(date +%s)
+          /tmp/bigenv/bin/python full_lecture.py renal8d_full.m4a work/cohere 30 > work/cohere/run.log 2>&1 || true
+          end=$(date +%s)
+          echo "COHERE_SECONDS $((end - start))" | tee work/cohere/seconds.txt
+          tail -5 work/cohere/run.log || true
+          wc -c work/cohere/transcript_full.txt || true
+
+      # ---------- scoring ----------
+      - name: score both arms with the canonical measure
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess, sys
+          def secs(p):
+              f = pathlib.Path(p)
+              if not f.exists():
+                  return None
+              m = re.search(r'(\d+)', f.read_text())
+              return float(m.group(1)) if m else None
+          arms = [
+              ("drone-whispercpp-q5_0", "work/drone/transcript.txt", secs("work/drone/seconds.txt"), None),
+              ("cohere-transcribe-2.0", "work/cohere/transcript_full.txt", secs("work/cohere/seconds.txt"), "work/cohere/full_lecture.json"),
+          ]
+          for name, txt, s, meta in arms:
+              if not pathlib.Path(txt).exists():
+                  print("MISSING ARM OUTPUT", name, txt, flush=True)
+                  continue
+              cmd = [sys.executable, "asr_h2h.py", "--arm", name, "--txt", txt]
+              if s is not None:
+                  cmd += ["--seconds", str(s)]
+              if meta:
+                  cmd += ["--json", meta]
+              print("$", " ".join(cmd), flush=True)
+              subprocess.run(cmd, check=False)
+          subprocess.run([sys.executable, "asr_h2h.py", "--report"], check=False)
+          PY
+      - name: commit results
+        if: always()
+        run: |
+          git config user.name "cue-runner"
+          git config user.email "cue-runner@users.noreply.github.com"
+          mkdir -p asr_h2h/raw
+          cp work/drone/transcript.txt asr_h2h/raw/drone_transcript.txt 2>/dev/null || true
+          cp work/cohere/transcript_full.txt asr_h2h/raw/cohere_transcript.txt 2>/dev/null || true
+          cp work/drone/run.log asr_h2h/raw/drone_run.log 2>/dev/null || true
+          cp work/cohere/run.log asr_h2h/raw/cohere_run.log 2>/dev/null || true
+          git add -A asr_h2h
+          git commit -m "asr-h2h: results [skip ci]" || echo "nothing to commit"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asr-h2h
+          path: |
+            asr_h2h/**
+            work/drone/**
+            work/cohere/**
+          if-no-files-found: warn
