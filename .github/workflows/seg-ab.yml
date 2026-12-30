@@ -1,0 +1,51 @@
+name: seg-ab
+# Two levers on Renal_8d, each alone and then together, one job.
+#   guard_fixed   the fixed-window transcript, same model pairs, phonetic guard on
+#   vad_raw       silence-cut segmentation with a 2 s overlap and dedupe, no layer
+#   vad_noguard   the same transcript through the layer, curated, no guard
+#   vad_guard     the same transcript through the layer, curated, guard on
+# Same locked audio chain, same engine, same call. Results are committed back to the branch.
+on:
+  push:
+    branches: [seg-ab]
+    paths-ignore:
+      - 'seg_ab/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: ffmpeg and the english lexicon
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg hunspell-en-us
+      - name: install the engine
+        run: |
+          python -m venv /tmp/bigenv
+          /tmp/bigenv/bin/pip install -q --upgrade pip
+          /tmp/bigenv/bin/pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          /tmp/bigenv/bin/pip install -q "transformers>=5.27" accelerate soundfile librosa numpy
+          /tmp/bigenv/bin/python -c "import torch, transformers; print('BIGENV', transformers.__version__, torch.__version__)"
+      - name: tests
+        run: python -m unittest discover -s tests -v
+      - name: two levers on the lecture
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODEL: gemini-flash-lite-latest
+          CHUNKS: '6'
+          BUDGET_SECONDS: '1500'
+        run: /tmp/bigenv/bin/python seg_ab.py
+      - name: commit results
+        run: |
+          git config user.name "cue-runner"
+          git config user.email "cue-runner@users.noreply.github.com"
+          git add -A seg_ab
+          git commit -m "seg-ab: results [skip ci]" || echo "nothing to commit"
+          git push
