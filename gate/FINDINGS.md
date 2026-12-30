@@ -246,3 +246,28 @@ not a lexicon term).
 
 The loop took a few minutes and needs a human eye on each entry: of the eight candidates, six were
 mishearings, one was a lexicon gap and one was a fragment of a longer word.
+
+## 2026-12-30 11:02: the five unmeasured sections, measured on real transcripts
+
+Transcripts came from the bot's own Drive output (Flow's recovered verbatim PDFs, mixed Arabic + English),
+not from notes: Renal_P1 Histology, Renal_P2a Physiology, Renal_P3 Pharmacology, Renal_P5a and P5b
+Biochemistry. Pathology and microbiology have no Arabic verbatim in Drive (only English notes), so they
+are still unmeasured.
+
+| lecture | sections used | flat lexicon | sectioned |
+| --- | --- | --- | --- |
+| Renal_8d | anatomy | 21 | 21 |
+| Renal Anatomy | anatomy | 30 | 30 |
+| Renal Embryology | embryology + anatomy + pathology | 27 | 20 |
+| Renal_P1 Histology | histology + anatomy | 18 | 18 |
+| Renal_P2a Physiology | physiology + anatomy | 116 | 113 |
+| Renal_P3 Pharmacology | pharmacology + anatomy | 110 | 88 |
+| Renal_P5a Biochemistry | biochemistry + anatomy | 48 | 40 |
+| Renal_P5b Biochemistry | biochemistry + anatomy | 43 | 39 |
+
+Section sizes after the fix: anatomy 26,233; physiology 14,028; biochemistry 13,369; pharmacology 12,961;
+pathology 8,513; embryology 3,473; microbiology 2,233; histology 434.
+
+The pharmacology gap was the section's fault, not the lecture's: MeSH D27 holds chemical *actions*, and
+the drug names the lecture says (praziquantel, prednisolone, cyclophosphamide, oxamniquine) live in D.
+Adding D to pharmacology, biochemistry and physiology is what moved those numbers.
