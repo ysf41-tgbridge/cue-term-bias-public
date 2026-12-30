@@ -1,0 +1,9 @@
+{
+ "flash": {
+  "model": "gemini-flash-lite-latest",
+  "pairs_total": 544,
+  "failed_chunks": 0
+ },
+ "qwen": "failed, see qwen_error.json",
+ "chunks": 6
+}
