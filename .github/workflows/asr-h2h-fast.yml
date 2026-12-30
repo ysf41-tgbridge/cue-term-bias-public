@@ -1,0 +1,62 @@
+name: asr-h2h-fast
+# Same Drone arm, cheapest decode config (best_of=1), to separate "the model is slow on CPU"
+# from "we asked whisper.cpp to try five candidates per window".
+on:
+  push:
+    branches: [asr-h2h-fast]
+    paths-ignore:
+      - 'asr_h2h_fast/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg + 16 kHz mono lecture
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          mkdir -p work/fast
+          ffmpeg -hide_banner -loglevel error -y -i renal8d_full.m4a -ac 1 -ar 16000 -c:a pcm_s16le work/lecture16k.wav
+          ffprobe -hide_banner -loglevel error -show_entries format=duration -of default=nw=1:nk=1 work/lecture16k.wav
+      - name: build whisper.cpp
+        run: |
+          git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp
+          cmake -S whisper.cpp -B whisper.cpp/build -DCMAKE_BUILD_TYPE=Release -DWHISPER_BUILD_TESTS=OFF
+          cmake --build whisper.cpp/build -j 4 --target whisper-cli
+      - name: model
+        run: |
+          curl -L --retry 3 -m 900 -o work/ggml-drone-transcripter-v4-q5_0.bin \
+            https://huggingface.co/AbdelrhmanX2/drone-transcripter-4/resolve/main/ggml-drone-transcripter-v4-q5_0.bin
+          ls -l work/ggml-drone-transcripter-v4-q5_0.bin
+      - name: drone, best_of 1
+        run: |
+          start=$(date +%s)
+          ./whisper.cpp/build/bin/whisper-cli -m work/ggml-drone-transcripter-v4-q5_0.bin \
+            -f work/lecture16k.wav -l ar -t 4 -bo 1 -nt -otxt -of work/fast/transcript \
+            > work/fast/run.log 2>&1 || true
+          end=$(date +%s)
+          echo "FAST_SECONDS $((end - start))" | tee work/fast/seconds.txt
+          grep -i -E 'total time|error' work/fast/run.log | tail -5 || true
+          wc -c work/fast/transcript.txt || true
+      - name: score
+        run: |
+          S=$(grep -o '[0-9]*' work/fast/seconds.txt | head -1)
+          python3 asr_h2h.py --arm drone-bestof1 --txt work/fast/transcript.txt --seconds "$S" || true
+          python3 asr_h2h.py --report || true
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "cue-runner"
+          git config user.email "cue-runner@users.noreply.github.com"
+          mkdir -p asr_h2h_fast
+          cp work/fast/transcript.txt asr_h2h_fast/transcript.txt 2>/dev/null || true
+          cp work/fast/run.log asr_h2h_fast/run.log 2>/dev/null || true
+          cp asr_h2h/*.json asr_h2h_fast/ 2>/dev/null || true
+          cp asr_h2h/summary.md asr_h2h_fast/summary.md 2>/dev/null || true
+          git add -A asr_h2h_fast
+          git commit -m "asr-h2h-fast: results [skip ci]" || echo "nothing to commit"
+          git push
