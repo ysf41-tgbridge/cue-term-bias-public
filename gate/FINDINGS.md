@@ -122,3 +122,26 @@ normalisation can only attenuate it.
 Answer to the question: when the audio is already clean, a peak-normalise step changes nothing, because
 there is no gain left to add. Testing "does gain matter" would need an arm that starts from a quiet
 source, which this lecture is not.
+
+## 2026-12-30 10:44: the production path (tg-drive-bridge) and what transfers
+
+The production bot has its own term stages: `restore.py` (glossary + phonetic skeleton + Arabic and
+English stop lists + 1-3 token spans) and an LLM `termfix` pass. Nothing from this repository was
+wired into it.
+
+On the production transcript of the same lecture (`lab_v3final.txt`, Whisper/Groq):
+
+| text | coverage | inventions |
+| --- | --- | --- |
+| production v3final | 130/155 | 34 |
+| + this repo's Cohere table (8 entries) | 130/155 | 34 (0 entries fire) |
+| + a 4-entry Whisper table (bulindal, castorization, semestatic, baro-semestatic) | 132/155 | 30 |
+
+So the mechanism transfers but the table does not: the entries are per engine. The production engine's
+mishearings are a different set (bulindal, button, bundle, castorization, semestatic, baro-semestatic,
+asthmatic, analog, preprostatic, hulomuscular, dornal, infinite).
+
+Wired on branch `termgate` in tg-drive-bridge: `termgate.py` runs after `termfix`, guarded by
+`pipeline.json {"gate": false}`, so production behaviour is unchanged until it is switched on. The one
+thing left before calling it production-ready is one real bot run with the flag on against the same
+lecture with it off, and then a second lecture.
