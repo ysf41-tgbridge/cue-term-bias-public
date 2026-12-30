@@ -312,7 +312,7 @@ log("glossary prebuild started (overlaps the ASR)")
 STAGES = {}
 t = time.time()
 rc = stream([sys.executable, "-u", "lecture.py", "/tmp/lecture.m4a", OUT, "--mode", "verbatim",
-             "--title", "Renal 8d"], cwd="/tmp/bot", env=env, tag="v:")
+             "--title", "Renal 8d", "--nofigs"], cwd="/tmp/bot", env=env, tag="v:")
 STAGES["verbatim"] = round(time.time() - t, 1)
 log("STAGE verbatim %.1fs rc=%d" % (STAGES["verbatim"], rc))
 try:
@@ -328,7 +328,7 @@ log("reusing transcript for notes/questions: %s" % have_t)
 
 for mode in ("notes", "questions"):
     t = time.time()
-    cmd = [sys.executable, "-u", "lecture.py", "/tmp/lecture.m4a", OUT, "--mode", mode, "--title", "Renal 8d"]
+    cmd = [sys.executable, "-u", "lecture.py", "/tmp/lecture.m4a", OUT, "--mode", mode, "--title", "Renal 8d", "--nofigs"]
     if have_t:
         cmd += ["--transcript", transcript]
     rc = stream(cmd, cwd="/tmp/bot", env=env, tag=mode + ":")
