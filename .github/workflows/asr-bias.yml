@@ -1,0 +1,27 @@
+name: asr-bias
+on:
+  workflow_dispatch:
+jobs:
+  bias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python -m venv /tmp/wh
+          /tmp/wh/bin/pip install -q --upgrade pip
+          /tmp/wh/bin/pip install -q faster-whisper
+      - name: renal 8e (embryology) no prompt then prompted
+        run: /tmp/wh/bin/python asr_bias.py renal8e_full.m4a embryology,anatomy,pathology work/8e
+      - name: renal 8d (anatomy) no prompt then prompted
+        run: /tmp/wh/bin/python asr_bias.py renal8d_full.m4a anatomy work/8d
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asr-bias
+          path: work/**
+          if-no-files-found: warn
