@@ -201,3 +201,32 @@ lecture's real vocabulary, which is a lexicon-widening job (FMA words), not a re
 Renal_8d repairs still fire: 130/34 -> 132/30. What is left per lecture is ~30 lines of ordinary English
 words and word fragments (otomy, cysto, epi, s-) plus one or two real mishearings (tri-cone -> trigone),
 so a hand review of 5-10 minutes per lecture is realistic.
+
+## 2026-12-30 10:58: the sectioned term library, eight sections
+
+Built from MeSH trees (public SPARQL endpoint), FMA and TA2; one file per section under `sections/` in
+tg-drive-bridge, every term and synonym kept, words of multiword terms written as their own lines.
+
+| section | source | terms |
+| --- | --- | --- |
+| anatomy | TA2 + FMA words + MeSH A + reviewed supplement | 26,232 |
+| embryology | MeSH A16 + FMA embryo vocabulary | 3,472 |
+| physiology | MeSH G07 + G08 | 1,356 |
+| pathology | MeSH C | 8,512 |
+| histology | MeSH A10 | 433 |
+| microbiology | MeSH B03 + B04 | 2,232 |
+| pharmacology | MeSH D27 | 1,363 |
+| biochemistry | MeSH G02 | 881 |
+
+The gate picks sections from the lecture title (`T1_TOPIC`) and a section brings its base with it.
+Measured on the three lectures, unknown English before (flat 24,624-term lexicon) and after (sectioned):
+
+| lecture | sections used | before | after |
+| --- | --- | --- | --- |
+| Renal_8d | anatomy | 22 | 22 |
+| Renal Anatomy (102 min) | anatomy | 30 | 30 |
+| Renal Embryology (43 min) | embryology + anatomy + pathology | 27 | 20 |
+
+Sectioning on its own made the embryology lecture worse (55 unknown with embryonic structures alone):
+a lecture on renal embryology still says kidney, ureter, bladder, and its congenital terms
+(epispadias, hypospadias, oligohydramnios, polycystic) live in MeSH C, not A. The base chain fixed both.
