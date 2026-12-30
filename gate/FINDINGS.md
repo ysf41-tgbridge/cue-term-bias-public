@@ -167,3 +167,22 @@ The table is engine-and-lecture specific: it fires zero times on a lecture it wa
 gate's value on a fresh lecture is the report (every English term that is in neither the lexicon nor a
 general dictionary), not a repair. The lexicon also needed a 33-word reviewed supplement, because TA2
 does not carry catheterization (a MeSH descriptor), which had silently dropped one table entry.
+
+## 2026-12-30 10:53: what a lecture's own unknown-list actually contains
+
+The gate's log on two held-out lectures, after the stem fix (hunspell holds stems, not plurals):
+
+| lecture | unknown before stem fix | after | of those, real terms FMA already holds |
+| --- | --- | --- | --- |
+| Renal Anatomy (102 min) | 89 | 53 | 23 |
+| Renal Embryology (43 min) | 59 | 45 | 18 |
+
+Reading the list by hand on Renal Anatomy: one true mishearing (tri-cone -> trigone) and a handful of
+spelling variants (preprostatic -> pre-prostatic), against ~30 real anatomical terms the lexicon does
+not carry (Gerota, Denonvilliers, navicularis, verumontanum, pelviureteric, iliocolic, uterovesical,
+rectovesical, suprapubic, bulbourethral, ilioinguinal, intrabulbar). Renal Embryology is the same shape
+(pronephric, mesonephric, metanephric, urachal, oligohydramnios, epispadias).
+
+So the automatic part of the loop is the report, not the table: a table built from a lecture's own log
+would fix about one item per lecture. The table only earns its keep when the lexicon already covers the
+lecture's real vocabulary, which is a lexicon-widening job (FMA words), not a repair job.
