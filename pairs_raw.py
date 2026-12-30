@@ -63,18 +63,19 @@ def groq_call(prompt: str, key: str, model: str) -> str:
     return (data.get("choices") or [{}])[0].get("message", {}).get("content", "") or ""
 
 
-def pick_qwen(key: str) -> str:
-    if MODEL_QWEN:
-        return MODEL_QWEN
-    req = urllib.request.Request(f"{GROQ_URL}/models",
-                                 headers={"Authorization": f"Bearer {key}"})
+def list_models(key: str) -> list[str]:
+    req = urllib.request.Request(f"{GROQ_URL}/models", headers={"Authorization": f"Bearer {key}"})
     with urllib.request.urlopen(req, timeout=60) as r:
         models = json.loads(r.read().decode()).get("data", [])
-    ids = sorted(m.get("id", "") for m in models)
-    print("GROQ MODELS " + json.dumps(ids), flush=True)
+    return sorted(m.get("id", "") for m in models)
+
+
+def pick_qwen(ids: list[str]) -> str:
+    if MODEL_QWEN:
+        return MODEL_QWEN
     qwen = [i for i in ids if "qwen" in i.lower()]
     if not qwen:
-        raise SystemExit("no qwen model offered by Groq")
+        raise RuntimeError("no qwen model offered by Groq")
     return qwen[0]
 
 
@@ -109,17 +110,29 @@ def main() -> int:
     gkey = os.environ.get("GEMINI_API_KEY", "").strip()
     flash = run("flash", lambda p, k: gemini_call(p, k), "gemini-flash-lite-latest", chunks, gkey)
     (OUTDIR / "pairs_flash.json").write_text(json.dumps(flash, ensure_ascii=False, indent=1), encoding="utf-8")
+    qwen = None
     if not GROQ_KEY:
-        print("no GROQ_API_KEY: qwen not run", flush=True)
-        return 0
-    model = pick_qwen(GROQ_KEY)
-    print(f"qwen model {model}", flush=True)
-    qwen = run("qwen", lambda p, k: groq_call(p, k, model), model, chunks, GROQ_KEY)
-    (OUTDIR / "pairs_qwen.json").write_text(json.dumps(qwen, ensure_ascii=False, indent=1), encoding="utf-8")
+        (OUTDIR / "qwen_error.json").write_text(json.dumps({"error": "no GROQ_API_KEY in the job"},
+                                                           indent=1), encoding="utf-8")
+    else:
+        try:
+            ids = list_models(GROQ_KEY)
+            (OUTDIR / "groq_models.json").write_text(json.dumps(ids, indent=1), encoding="utf-8")
+            print("GROQ MODELS " + json.dumps(ids), flush=True)
+            model = pick_qwen(ids)
+            print(f"qwen model {model}", flush=True)
+            qwen = run("qwen", lambda p, k: groq_call(p, k, model), model, chunks, GROQ_KEY)
+            (OUTDIR / "pairs_qwen.json").write_text(json.dumps(qwen, ensure_ascii=False, indent=1),
+                                                    encoding="utf-8")
+        except Exception as e:  # noqa: BLE001 - the reason has to land in the repo, not only the log
+            print(f"QWEN FAILED {type(e).__name__}: {e}", flush=True)
+            (OUTDIR / "qwen_error.json").write_text(
+                json.dumps({"error": f"{type(e).__name__}: {e}"}, ensure_ascii=False, indent=1),
+                encoding="utf-8")
     summary = {"flash": {"model": flash["model"], "pairs_total": flash["pairs_total"],
                          "failed_chunks": flash["failed_chunks"]},
-               "qwen": {"model": qwen["model"], "pairs_total": qwen["pairs_total"],
-                        "failed_chunks": qwen["failed_chunks"]},
+               "qwen": ({"model": qwen["model"], "pairs_total": qwen["pairs_total"],
+                         "failed_chunks": qwen["failed_chunks"]} if qwen else "failed, see qwen_error.json"),
                "chunks": len(chunks)}
     (OUTDIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print("SUMMARY " + json.dumps(summary), flush=True)
