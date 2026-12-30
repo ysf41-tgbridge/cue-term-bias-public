@@ -1,6 +1,19 @@
 name: gemma-layer
 on:
   workflow_dispatch:
+    inputs:
+      model:
+        description: model id
+        default: gemini-3.5-flash
+      max_out:
+        description: maxOutputTokens
+        default: "4096"
+      chunks:
+        description: number of chunks
+        default: "6"
+      tag:
+        description: output tag
+        default: run
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -9,16 +22,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: english dictionary for the reviewer flags
         run: sudo apt-get update -qq && sudo apt-get install -y -qq hunspell-en-us
-      - name: locked term layer with gemma
+      - name: locked term layer
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          MODEL: gemma-4-31b-it
+          MODEL: ${{ inputs.model }}
+          MAX_OUT: ${{ inputs.max_out }}
+          CHUNKS: ${{ inputs.chunks }}
           BUDGET_SECONDS: "2700"
           CALL_TIMEOUT: "300"
-          OUTDIR: out
+          OUTDIR: out-${{ inputs.tag }}
         run: python3 gemma_rerun.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: gemma-layer-out
-          path: out/**
+          name: layer-${{ inputs.tag }}
+          path: out-${{ inputs.tag }}/**
