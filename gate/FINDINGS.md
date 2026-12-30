@@ -79,3 +79,25 @@ it proposes, with the full lexicon behind it.
 gemma-3-27b-it is not on this API key's model list (only gemma-4-26b-a4b-it and gemma-4-31b-it are);
 gemma-4-31b-it answered 503 Service Unavailable on every attempt (chunk 0 and chunk 1), so the Gemma
 comparison is not measured yet.
+
+## 2026-12-30 10:22: the curated English repair table (first arm that beats the baseline)
+
+`english_repairs.json` holds eight entries seen in this lecture's engine output, each with the term
+the lecturer actually said. Every target is validated against TA2 + FMA at load time; an entry whose
+target is not in the lexicon is dropped, so the table cannot write English the lexicon does not hold.
+Matching is case-insensitive and word-bounded; nothing else changes.
+
+| arm | coverage | inventions |
+| --- | --- | --- |
+| base (delivered layer + curated short table) | 131/155 | 35 |
+| + English repair table (8 entries, all validated) | 131/155 | **29** |
+
+Six inventions become real words: benight->penile, bonyndal->pudendal, mucosis->meatus,
+meliorithra->male urethra, reduct->duct, veicular->navicular, seconding->sphincter,
+pre-prosthetic->pre-prostatic. Coverage does not move because those terms were already in the text
+elsewhere; what moves is the invention count.
+
+What did not work: the same repair driven by the skeleton matcher instead of a table (130/155, 38).
+At 17k-18k lexicon terms a four-consonant skeleton has too many neighbours (benial collides with
+penile, pineal, penal; bonyndal with bundle), so "exactly one candidate" is not a safe rule and the
+topic active set as a disambiguator is not enough either.
