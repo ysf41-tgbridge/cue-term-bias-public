@@ -1,0 +1,30 @@
+{
+ "model": "gemini-flash-lite-latest",
+ "chunk": 2,
+ "status": "ok",
+ "seconds": 1.4,
+ "proposed": 5,
+ "pairs": [
+  {
+   "arabic": "male urethra",
+   "english": "male urethra"
+  },
+  {
+   "arabic": "internal urethral sphincter",
+   "english": "male internal urethral sphincter"
+  },
+  {
+   "arabic": "external urethral sphincter",
+   "english": "male external urethral sphincter"
+  },
+  {
+   "arabic": "membranous part",
+   "english": "membranous part of male urethra"
+  },
+  {
+   "arabic": "internal iliac",
+   "english": "internal iliac vein"
+  }
+ ],
+ "raw": "```json\n{\n  \"terms\": [\n    {\n      \"arabic\": \"male urethra\",\n      \"english\": \"male urethra\"\n    },\n    {\n      \"arabic\": \"internal urethral sphincter\",\n      \"english\": \"male internal urethral sphincter\"\n    },\n    {\n      \"arabic\": \"external urethral sphincter\",\n      \"english\": \"male external urethral sphincter\"\n    },\n    {\n      \"arabic\": \"membranous part\",\n      \"english\": \"membranous part of male urethra\"\n    },\n    {\n      \"arabic\": \"internal iliac\",\n      \"english\": \"internal iliac vein\"\n    }\n  ]\n}\n```"
+}

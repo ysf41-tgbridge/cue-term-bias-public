@@ -1,0 +1,61 @@
+# Lexicon gate + phonetic matcher, measured on Renal_8d (2026-12-30)
+
+Transcript: `audio_chain/transcript_dfn3.txt` (Cohere on dfn3 audio, 24 min).
+Measure: `gemma_rerun.canon_score` (155 canonical terms, inventions = English words outside the list).
+Baseline: the delivered layer + curated short table, reproduced exactly from `term_ab/chunk*.raw`.
+
+| arm | coverage | inventions |
+| --- | --- | --- |
+| base (delivered layer, reproduced) | 131/155 | 35 |
+| base + chunk 3 recovered (tolerant parse) | 130/155 | 36 |
+| gate L only (TA2 lexicon) | 123/155 | 28 |
+| gate L + gate A (common Arabic) | 123/155 | 28 |
+| matcher alone (TA2 lexicon, gates, tie rule) | 117/155 | 42 |
+| base + both gates + matcher | 125/155 | 36 |
+| base + both gates + matcher on the active set (300 terms) | 123/155 | 28 |
+| gate L with TA2 + general English dictionary | 130/155 | 33 |
+| gate L with TA2 + FMA + general English | 130/155 | 33 |
+
+## What the numbers say
+
+1. **The TA2 lexicon is too narrow to gate with.** It drops 109 of the 307 model pairs. Nine canonical
+   terms go with them: analogue, bacteria, catheter, catheterization, cystic, deferens, narrow,
+   pathology, seminal. Coverage 131 -> 123 while inventions only fall 35 -> 28.
+2. **A general English dictionary widens the gate enough to keep coverage** (130/155) and still drops
+   the twelve pairs whose English is not a word at all. The single canonical term it still loses is
+   `catheterization` (not in hunspell en_US; it is a MeSH descriptor).
+3. **Gate A (common Arabic) changes nothing on this lecture.** It drops 8 pairs, all of them already
+   covered by gate L or by a duplicate span; coverage and inventions are identical.
+4. **The matcher alone finds real terms** (111 -> 117: anatomical, cystic, deferens, glans, meatus,
+   nerves, perineum, position, seminal, skeleton, vagina, vein, veins) **but adds ten inventions.**
+5. **On top of the delivered layer the matcher adds nothing** (131 -> 131) and costs 1-3 inventions:
+   after A1's pass the Arabic terms it could still reach are already resolved or are ordinary Arabic.
+6. **The remaining 24 missing terms are mostly not in the transcript at all.** For 18 of them no
+   Arabic token is within one edit of the term's skeleton (cavernosum, ligament, septum, skeleton,
+   glands, implants, inflammation, difference, stricture, corpora...). The ceiling is the engine's
+   hearing, not the layer. A lexicon layer cannot recover a word the transcriber never wrote.
+
+## Where the headroom actually is (next arms)
+
+The 35 inventions split into two kinds:
+
+* engine mishearings that are in the raw transcript and only a repair pass can fix: benial, benight,
+  bonyndal, branous, mucosis, ymph, pinal, venal, botanical, deranged, meliorithra;
+* English the layer itself adds: site, organs, entry, shape, connects, tract, visceral, vulva, bulbar,
+  benign, semester, tutorial, lecture, written, mcq, swelling, thickening, mucus, membranes,
+  sphincters, castration, pre-prosthetic, reduct, reliable.
+
+An English-side skeleton repair, gated by the lexicon and applied only when exactly one term matches,
+turns several of the first kind into canonical terms: benial->penile, branous->membranous,
+venal->venous, bonyndal->pudendal (one edit), deranged->drainage, meliorithra->male urethra. That is
+the arm with real headroom on this lecture and it has not been measured yet.
+
+## Limits of this measurement
+
+* One lecture. The 155-term list is itself derived from Flow's Latin tokens, so it gives credit for
+  words Flow wrote wrongly (saphenous, reductive, rupture, tendon) and counts a correct word Flow did
+  not write as an invention.
+* Flow's full verbatim is not in this repo, so the alignment against Flow is by way of the canonical
+  list and the known Flow mishearings, not a fresh diff.
+* The chunk-3 answer stored in `term_ab/chunk3.raw` was cut off by maxOutputTokens; recovering it
+  (130/155, 36) does not beat the baseline, so the truncation is not where the gain is.

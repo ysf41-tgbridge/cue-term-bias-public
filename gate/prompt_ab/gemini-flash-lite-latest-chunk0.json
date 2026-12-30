@@ -1,0 +1,46 @@
+{
+ "model": "gemini-flash-lite-latest",
+ "chunk": 0,
+ "status": "ok",
+ "seconds": 1.5,
+ "proposed": 9,
+ "pairs": [
+  {
+   "arabic": "urinary bladder",
+   "english": "urinary bladder"
+  },
+  {
+   "arabic": "neck of the urinary bladder",
+   "english": "neck of bladder"
+  },
+  {
+   "arabic": "internal urethral opening",
+   "english": "internal urethral orifice"
+  },
+  {
+   "arabic": "external urethral opening",
+   "english": "external orifice of male urethra"
+  },
+  {
+   "arabic": "ejaculatory duct",
+   "english": "ejaculatory duct"
+  },
+  {
+   "arabic": "ejaculatory duct",
+   "english": "ejaculatory duct"
+  },
+  {
+   "arabic": "ejaculatory duct",
+   "english": "ejaculatory duct"
+  },
+  {
+   "arabic": "ejaculatory duct",
+   "english": "ejaculatory duct"
+  },
+  {
+   "arabic": "ejaculatory duct",
+   "english": "ejaculatory duct"
+  }
+ ],
+ "raw": "```json\n{\"terms\":[{\"arabic\":\"urinary bladder\",\"english\":\"urinary bladder\"},{\"arabic\":\"neck of the urinary bladder\",\"english\":\"neck of bladder\"},{\"arabic\":\"internal urethral opening\",\"english\":\"internal urethral orifice\"},{\"arabic\":\"external urethral opening\",\"english\":\"external orifice of male urethra\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"}]}\n```"
+}

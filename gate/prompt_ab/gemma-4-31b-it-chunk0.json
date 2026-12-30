@@ -1,0 +1,9 @@
+{
+ "model": "gemma-4-31b-it",
+ "chunk": 0,
+ "status": "HTTPError: HTTP Error 503: Service Unavailable",
+ "seconds": 23.4,
+ "proposed": 0,
+ "pairs": [],
+ "raw": ""
+}

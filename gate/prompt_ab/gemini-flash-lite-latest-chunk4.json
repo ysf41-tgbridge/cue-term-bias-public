@@ -1,0 +1,26 @@
+{
+ "model": "gemini-flash-lite-latest",
+ "chunk": 4,
+ "status": "ok",
+ "seconds": 1.2,
+ "proposed": 4,
+ "pairs": [
+  {
+   "arabic": "urinary bladder",
+   "english": "urinary bladder"
+  },
+  {
+   "arabic": "urinary bladder",
+   "english": "urinary bladder"
+  },
+  {
+   "arabic": "urinary bladder",
+   "english": "urinary bladder"
+  },
+  {
+   "arabic": "urinary bladder",
+   "english": "urinary bladder"
+  }
+ ],
+ "raw": "```json\n{\n  \"terms\": [\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    },\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    },\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    },\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    }\n  ]\n}\n```"
+}

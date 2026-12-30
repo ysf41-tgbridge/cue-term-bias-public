@@ -1,0 +1,22 @@
+{
+ "model": "gemini-flash-lite-latest",
+ "chunk": 1,
+ "status": "ok",
+ "seconds": 1.1,
+ "proposed": 3,
+ "pairs": [
+  {
+   "arabic": "membranous part",
+   "english": "membranous part of male urethra"
+  },
+  {
+   "arabic": "corpus spongiosum",
+   "english": "corpus spongiosum of penis"
+  },
+  {
+   "arabic": "urinary bladder",
+   "english": "urinary bladder"
+  }
+ ],
+ "raw": "```json\n{\n  \"terms\": [\n    {\n      \"arabic\": \"membranous part\",\n      \"english\": \"membranous part of male urethra\"\n    },\n    {\n      \"arabic\": \"corpus spongiosum\",\n      \"english\": \"corpus spongiosum of penis\"\n    },\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    }\n  ]\n}\n```"
+}

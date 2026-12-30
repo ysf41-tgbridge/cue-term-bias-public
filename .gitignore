@@ -1,0 +1,8 @@
+data/FMA.csv
+data/lexicon_fma.tsv
+data/mesh_A.tsv
+data/mesh_C.tsv
+data/mesh_all.log
+.secrets/
+__pycache__/
+*.pyc

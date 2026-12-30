@@ -1,0 +1,30 @@
+{
+ "model": "gemini-flash-lite-latest",
+ "chunk": 5,
+ "status": "ok",
+ "seconds": 1.2,
+ "proposed": 5,
+ "pairs": [
+  {
+   "arabic": "كوربوس سبنجيوزم",
+   "english": "corpus spongiosum of penis"
+  },
+  {
+   "arabic": "جلانز بينس",
+   "english": "glans penis"
+  },
+  {
+   "arabic": "internal urethral sphincter",
+   "english": "male internal urethral sphincter"
+  },
+  {
+   "arabic": "external urethral sphincter",
+   "english": "male external urethral sphincter"
+  },
+  {
+   "arabic": "neck of the bladder",
+   "english": "neck of bladder"
+  }
+ ],
+ "raw": "```json\n{\n  \"terms\": [\n    {\n      \"arabic\": \"كوربوس سبنجيوزم\",\n      \"english\": \"corpus spongiosum of penis\"\n    },\n    {\n      \"arabic\": \"جلانز بينس\",\n      \"english\": \"glans penis\"\n    },\n    {\n      \"arabic\": \"internal urethral sphincter\",\n      \"english\": \"male internal urethral sphincter\"\n    },\n    {\n      \"arabic\": \"external urethral sphincter\",\n      \"english\": \"male external urethral sphincter\"\n    },\n    {\n      \"arabic\": \"neck of the bladder\",\n      \"english\": \"neck of bladder\"\n    }\n  ]\n}\n```"
+}

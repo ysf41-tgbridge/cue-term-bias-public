@@ -1,0 +1,30 @@
+{
+ "model": "gemini-flash-lite-latest",
+ "chunk": 3,
+ "status": "ok",
+ "seconds": 14.4,
+ "proposed": 5,
+ "pairs": [
+  {
+   "arabic": "urinary bladder",
+   "english": "urinary bladder"
+  },
+  {
+   "arabic": "ejaculatory duct",
+   "english": "ejaculatory duct"
+  },
+  {
+   "arabic": "corpus spongiosum",
+   "english": "corpus spongiosum"
+  },
+  {
+   "arabic": "corpus spongiosum",
+   "english": "corpus spongiosum"
+  },
+  {
+   "arabic": "corpus spongiosum",
+   "english": "corpus spongiosum"
+  }
+ ],
+ "raw": "```json\n{\"terms\":[{\"arabic\":\"urinary bladder\",\"english\":\"urinary bladder\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"},{\"arabic\":\"corpus spongiosum\",\"english\":\"corpus spongiosum\"},{\"arabic\":\"corpus spongiosum\",\"english\":\"corpus spongiosum\"},{\"arabic\":\"corpus spongiosum\",\"english\":\"corpus spongiosum\"}]}\n```"
+}

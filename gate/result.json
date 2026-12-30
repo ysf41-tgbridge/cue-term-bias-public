@@ -1,0 +1,1796 @@
+{
+ "transcript": "audio_chain/transcript_dfn3.txt",
+ "baseline_claim": "131/155, 35 inventions",
+ "arms": {
+  "base": {
+   "coverage": "131/155",
+   "matched": 131,
+   "inventions": 35,
+   "invented": [
+    "benial",
+    "benight",
+    "benign",
+    "bonyndal",
+    "botanical",
+    "branous",
+    "bulbar",
+    "bulbourethral",
+    "connects",
+    "entry",
+    "lecture",
+    "mcq",
+    "meliorithra",
+    "membranes",
+    "mucosis",
+    "mucus",
+    "organs",
+    "pinal",
+    "pre-prosthetic",
+    "preprostatic",
+    "reduct",
+    "reliable",
+    "semester",
+    "shape",
+    "site",
+    "sphincters",
+    "swelling",
+    "thickening",
+    "tract",
+    "tutorial",
+    "venal",
+    "visceral",
+    "vulva",
+    "written",
+    "ymph"
+   ],
+   "missing": [
+    "cavernosum",
+    "connected",
+    "corpora",
+    "difference",
+    "fascia",
+    "gland",
+    "glands",
+    "implants",
+    "inflammation",
+    "ligament",
+    "nerves",
+    "oblique",
+    "parts",
+    "range",
+    "reductive",
+    "rupture",
+    "saphenous",
+    "septum",
+    "skeleton",
+    "stricture",
+    "tendon",
+    "trauma",
+    "uterus",
+    "vein"
+   ]
+  },
+  "base_chunk3": {
+   "coverage": "130/155",
+   "matched": 130,
+   "inventions": 36,
+   "invented": [
+    "benign",
+    "bonyndal",
+    "botanical",
+    "bulbar",
+    "bulbourethral",
+    "connects",
+    "entry",
+    "lecture",
+    "mcq",
+    "meliorithra",
+    "membranes",
+    "mucosis",
+    "mucus",
+    "nee",
+    "organs",
+    "perineo",
+    "perineus",
+    "pinal",
+    "pre-prosthetic",
+    "preprostatic",
+    "reduct",
+    "reliable",
+    "semester",
+    "shape",
+    "site",
+    "sphincters",
+    "support",
+    "swelling",
+    "thickening",
+    "tract",
+    "tutorial",
+    "veno",
+    "visceral",
+    "vulva",
+    "written",
+    "ymph"
+   ],
+   "missing": [
+    "bulb",
+    "cavernosum",
+    "connected",
+    "corpora",
+    "difference",
+    "fascia",
+    "gland",
+    "glands",
+    "implants",
+    "inflammation",
+    "ligament",
+    "nerves",
+    "oblique",
+    "parts",
+    "range",
+    "reductive",
+    "rupture",
+    "saphenous",
+    "septum",
+    "skeleton",
+    "stricture",
+    "tendon",
+    "trauma",
+    "uterus",
+    "vein"
+   ]
+  },
+  "gate_L": {
+   "coverage": "123/155",
+   "matched": 123,
+   "inventions": 28,
+   "invented": [
+    "benial",
+    "benight",
+    "benign",
+    "bonyndal",
+    "botanical",
+    "branous",
+    "bulbar",
+    "castration",
+    "connects",
+    "deranged",
+    "entry",
+    "meliorithra",
+    "membranes",
+    "mucosis",
+    "mucus",
+    "organs",
+    "pinal",
+    "pre-prosthetic",
+    "reduct",
+    "reliable",
+    "site",
+    "sphincters",
+    "thickening",
+    "tract",
+    "venal",
+    "visceral",
+    "vulva",
+    "ymph"
+   ],
+   "missing": [
+    "analogue",
+    "bacteria",
+    "catheter",
+    "catheterization",
+    "cavernosum",
+    "connected",
+    "corpora",
+    "cystic",
+    "deferens",
+    "fascia",
+    "gland",
+    "glands",
+    "implants",
+    "inflammation",
+    "ligament",
+    "narrow",
+    "nerves",
+    "oblique",
+    "parts",
+    "pathology",
+    "range",
+    "reductive",
+    "rupture",
+    "saphenous",
+    "seminal",
+    "septum",
+    "skeleton",
+    "stricture",
+    "tendon",
+    "trauma",
+    "uterus",
+    "vein"
+   ]
+  },
+  "gate_LA": {
+   "coverage": "123/155",
+   "matched": 123,
+   "inventions": 28,
+   "invented": [
+    "benial",
+    "benight",
+    "benign",
+    "bonyndal",
+    "botanical",
+    "branous",
+    "bulbar",
+    "castration",
+    "connects",
+    "deranged",
+    "entry",
+    "meliorithra",
+    "membranes",
+    "mucosis",
+    "mucus",
+    "organs",
+    "pinal",
+    "pre-prosthetic",
+    "reduct",
+    "reliable",
+    "site",
+    "sphincters",
+    "thickening",
+    "tract",
+    "venal",
+    "visceral",
+    "vulva",
+    "ymph"
+   ],
+   "missing": [
+    "analogue",
+    "bacteria",
+    "catheter",
+    "catheterization",
+    "cavernosum",
+    "connected",
+    "corpora",
+    "cystic",
+    "deferens",
+    "fascia",
+    "gland",
+    "glands",
+    "implants",
+    "inflammation",
+    "ligament",
+    "narrow",
+    "nerves",
+    "oblique",
+    "parts",
+    "pathology",
+    "range",
+    "reductive",
+    "rupture",
+    "saphenous",
+    "seminal",
+    "septum",
+    "skeleton",
+    "stricture",
+    "tendon",
+    "trauma",
+    "uterus",
+    "vein"
+   ]
+  },
+  "matcher": {
+   "coverage": "117/155",
+   "matched": 117,
+   "inventions": 42,
+   "invented": [
+    "alveolar",
+    "benial",
+    "benight",
+    "benign",
+    "bonyndal",
+    "botanical",
+    "branous",
+    "castration",
+    "connects",
+    "deltoid",
+    "dental",
+    "deranged",
+    "entry",
+    "ingual",
+    "intimas",
+    "limitan",
+    "melioristhra",
+    "meliorithra",
+    "membranes",
+    "mitochondria",
+    "mucosis",
+    "mucus",
+    "obterior",
+    "oculomotor",
+    "organs",
+    "pinal",
+    "pre-prosthetic",
+    "pulmonary",
+    "pulp",
+    "reduct",
+    "reliable",
+    "rostral",
+    "site",
+    "sphincters",
+    "splenic",
+    "tegmen",
+    "thickening",
+    "tract",
+    "urinal",
+    "venal",
+    "visceral",
+    "ymph"
+   ],
+   "missing": [
+    "analogue",
+    "anus",
+    "bacteria",
+    "catheter",
+    "catheterization",
+    "cavernosum",
+    "connected",
+    "corpora",
+    "cystic",
+    "fascia",
+    "gland",
+    "glands",
+    "glans",
+    "implants",
+    "ligament",
+    "meatus",
+    "narrow",
+    "nerves",
+    "oblique",
+    "parts",
+    "pathology",
+    "position",
+    "prostate",
+    "range",
+    "reductive",
+    "rupture",
+    "saphenous",
+    "septum",
+    "skeleton",
+    "stricture",
+    "tendon",
+    "trauma",
+    "uterine",
+    "vagina",
+    "vein",
+    "veins",
+    "venous",
+    "wall"
+   ]
+  },
+  "full": {
+   "coverage": "125/155",
+   "matched": 125,
+   "inventions": 36,
+   "invented": [
+    "alveolar",
+    "benial",
+    "benight",
+    "benign",
+    "bonyndal",
+    "botanical",
+    "branous",
+    "bulbar",
+    "castration",
+    "connects",
+    "deltoid",
+    "deranged",
+    "entry",
+    "intimas",
+    "limitan",
+    "meliorithra",
+    "membranes",
+    "mucosis",
+    "mucus",
+    "oculomotor",
+    "organs",
+    "pinal",
+    "pre-prosthetic",
+    "pulmonary",
+    "reduct",
+    "reliable",
+    "site",
+    "sphincters",
+    "splenic",
+    "tegmen",
+    "thickening",
+    "tract",
+    "venal",
+    "visceral",
+    "vulva",
+    "ymph"
+   ],
+   "missing": [
+    "analogue",
+    "bacteria",
+    "catheter",
+    "catheterization",
+    "cavernosum",
+    "connected",
+    "corpora",
+    "cystic",
+    "fascia",
+    "gland",
+    "glands",
+    "implants",
+    "inflammation",
+    "ligament",
+    "narrow",
+    "nerves",
+    "oblique",
+    "parts",
+    "pathology",
+    "range",
+    "reductive",
+    "rupture",
+    "saphenous",
+    "septum",
+    "skeleton",
+    "stricture",
+    "tendon",
+    "trauma",
+    "uterus",
+    "vein"
+   ]
+  },
+  "full_topic": {
+   "coverage": "123/155",
+   "matched": 123,
+   "inventions": 28,
+   "invented": [
+    "benial",
+    "benight",
+    "benign",
+    "bonyndal",
+    "botanical",
+    "branous",
+    "bulbar",
+    "castration",
+    "connects",
+    "deranged",
+    "entry",
+    "meliorithra",
+    "membranes",
+    "mucosis",
+    "mucus",
+    "organs",
+    "pinal",
+    "pre-prosthetic",
+    "reduct",
+    "reliable",
+    "site",
+    "sphincters",
+    "thickening",
+    "tract",
+    "venal",
+    "visceral",
+    "vulva",
+    "ymph"
+   ],
+   "missing": [
+    "analogue",
+    "bacteria",
+    "catheter",
+    "catheterization",
+    "cavernosum",
+    "connected",
+    "corpora",
+    "cystic",
+    "deferens",
+    "fascia",
+    "gland",
+    "glands",
+    "implants",
+    "inflammation",
+    "ligament",
+    "narrow",
+    "nerves",
+    "oblique",
+    "parts",
+    "pathology",
+    "range",
+    "reductive",
+    "rupture",
+    "saphenous",
+    "seminal",
+    "septum",
+    "skeleton",
+    "stricture",
+    "tendon",
+    "trauma",
+    "uterus",
+    "vein"
+   ]
+  }
+ },
+ "detail": {
+  "pairs": {
+   "proposed": 307,
+   "kept_gate_L": 198,
+   "kept_gate_LA": 190,
+   "dropped_lexicon": [
+    {
+     "arabic": "Anatomy",
+     "english": "Anatomy",
+     "why": "anatomy"
+    },
+    {
+     "arabic": "site",
+     "english": "site",
+     "why": "site"
+    },
+    {
+     "arabic": "connect",
+     "english": "connect",
+     "why": "connect"
+    },
+    {
+     "arabic": "outside of the body",
+     "english": "outside of the body",
+     "why": "outside"
+    },
+    {
+     "arabic": "السايت",
+     "english": "site",
+     "why": "site"
+    },
+    {
+     "arabic": "male urethra connects between the neck of the urinary bladder and the outside of the body",
+     "english": "male urethra connects between the neck of the urinary bladder and the outside of the body",
+     "why": "connects"
+    },
+    {
+     "arabic": "thin hollow muscular tube",
+     "english": "thin hollow muscular tube",
+     "why": "thin"
+    },
+    {
+     "arabic": "الفانكشن",
+     "english": "function",
+     "why": "function"
+    },
+    {
+     "arabic": "passage for urine",
+     "english": "passage for urine",
+     "why": "passage"
+    },
+    {
+     "arabic": "passage for semen",
+     "english": "passage for semen",
+     "why": "passage"
+    },
+    {
+     "arabic": "السايد",
+     "english": "site",
+     "why": "site"
+    },
+    {
+     "arabic": "neck of the urinary bladder and the outside of the body",
+     "english": "neck of the urinary bladder and the outside of the body",
+     "why": "outside"
+    },
+    {
+     "arabic": "الشيب",
+     "english": "shape",
+     "why": "shape"
+    },
+    {
+     "arabic": "thin hollow muscular tube",
+     "english": "thin hollow muscular tube",
+     "why": "thin"
+    },
+    {
+     "arabic": "function",
+     "english": "function",
+     "why": "function"
+    },
+    {
+     "arabic": "passage for urine",
+     "english": "passage for urine",
+     "why": "passage"
+    },
+    {
+     "arabic": "passage for semen",
+     "english": "passage for semen",
+     "why": "passage"
+    },
+    {
+     "arabic": "السمستر",
+     "english": "semester",
+     "why": "semester"
+    },
+    {
+     "arabic": "الباس ديفرنس",
+     "english": "vas deferens",
+     "why": "vas"
+    },
+    {
+     "arabic": "السيمينال فيزيكال",
+     "english": "seminal vesicle",
+     "why": "vesicle"
+    },
+    {
+     "arabic": "embedded",
+     "english": "embedded",
+     "why": "embedded"
+    },
+    {
+     "arabic": "most dilated part",
+     "english": "most dilated part",
+     "why": "dilated"
+    },
+    {
+     "arabic": "ejacuation",
+     "english": "ejaculation",
+     "why": "ejaculation"
+    },
+    {
+     "arabic": "ejacuation",
+     "english": "ejaculation",
+     "why": "ejaculation"
+    },
+    {
+     "arabic": "vas difference",
+     "english": "vas deferens",
+     "why": "vas"
+    },
+    {
+     "arabic": "alkaline fluid",
+     "english": "alkaline fluid",
+     "why": "alkaline"
+    },
+    {
+     "arabic": "السيمينال فيزيكل",
+     "english": "seminal vesicle",
+     "why": "vesicle"
+    },
+    {
+     "arabic": "سيمينال فيزيكل",
+     "english": "seminal vesicle",
+     "why": "vesicle"
+    },
+    {
+     "arabic": "vas difference",
+     "english": "vas deferens",
+     "why": "vas"
+    },
+    {
+     "arabic": "longest part",
+     "english": "longest part",
+     "why": "longest"
+    },
+    {
+     "arabic": "penile part",
+     "english": "penile part",
+     "why": "penile"
+    },
+    {
+     "arabic": "الإريكشن",
+     "english": "erection",
+     "why": "erection"
+    },
+    {
+     "arabic": "السمستر",
+     "english": "semester",
+     "why": "semester"
+    },
+    {
+     "arabic": "الاناتوميوغوس",
+     "english": "anatomy of",
+     "why": "anatomy"
+    },
+    {
+     "arabic": "dilatation",
+     "english": "dilatation",
+     "why": "dilatation"
+    },
+    {
+     "arabic": "فينايل بارت",
+     "english": "penile part",
+     "why": "penile"
+    },
+    {
+     "arabic": "اوتسايد",
+     "english": "outside",
+     "why": "outside"
+    },
+    {
+     "arabic": "anatomy of male urethra",
+     "english": "anatomy of male urethra",
+     "why": "anatomy"
+    },
+    {
+     "arabic": "conﬁned",
+     "english": "connect",
+     "why": "connect"
+    },
+    {
+     "arabic": "hollow",
+     "english": "hollow",
+     "why": "hollow"
+    },
+    {
+     "arabic": "نارو",
+     "english": "narrow",
+     "why": "narrow"
+    },
+    {
+     "arabic": "ثن",
+     "english": "thin",
+     "why": "thin"
+    },
+    {
+     "arabic": "passage",
+     "english": "passage",
+     "why": "passage"
+    },
+    {
+     "arabic": "لليورين",
+     "english": "for urine",
+     "why": "urine"
+    },
+    {
+     "arabic": "للإيجاكوليت",
+     "english": "for ejaculate",
+     "why": "ejaculate"
+    },
+    {
+     "arabic": "للسيمن",
+     "english": "for semen",
+     "why": "semen"
+    },
+    {
+     "arabic": "دايليتد",
+     "english": "dilated",
+     "why": "dilated"
+    },
+    {
+     "arabic": "دايليتيشن",
+     "english": "dilatation",
+     "why": "dilatation"
+    },
+    {
+     "arabic": "سيستك سولينج",
+     "english": "cystic swelling",
+     "why": "swelling"
+    },
+    {
+     "arabic": "بري بروستاتيك",
+     "english": "preprostatic",
+     "why": "preprostatic"
+    },
+    {
+     "arabic": "بري بروستاتيك بارت",
+     "english": "preprostatic part",
+     "why": "preprostatic"
+    },
+    {
+     "arabic": "امبدد",
+     "english": "embedded",
+     "why": "embedded"
+    },
+    {
+     "arabic": "النرف سبلاي",
+     "english": "nerve supply",
+     "why": "supply"
+    },
+    {
+     "arabic": "thickening",
+     "english": "thickening",
+     "why": "thickening"
+    },
+    {
+     "arabic": "Involuntary",
+     "english": "involuntary",
+     "why": "involuntary"
+    },
+    {
+     "arabic": "Voluntary",
+     "english": "voluntary",
+     "why": "voluntary"
+    },
+    {
+     "arabic": "Voluntary",
+     "english": "voluntary",
+     "why": "voluntary"
+    },
+    {
+     "arabic": "Somatic",
+     "english": "somatic",
+     "why": "somatic"
+    },
+    {
+     "arabic": "Somatic",
+     "english": "somatic",
+     "why": "somatic"
+    },
+    {
+     "arabic": "Nerve Supply",
+     "english": "Nerve Supply",
+     "why": "supply"
+    },
+    {
+     "arabic": "Lymphatic Deranged",
+     "english": "Lymphatic drainage",
+     "why": "drainage"
+    },
+    {
+     "arabic": "viscera",
+     "english": "viscera",
+     "why": "viscera"
+    },
+    {
+     "arabic": "pinal",
+     "english": "penile",
+     "why": "penile"
+    },
+    {
+     "arabic": "اللمفاتيك درينج",
+     "english": "lymphatic drainage",
+     "why": "drainage"
+    },
+    {
+     "arabic": "البينايل ويرس",
+     "english": "penile urethra",
+     "why": "penile"
+    },
+    {
+     "arabic": "اللمفاتيك درينج",
+     "english": "lymphatic drainage",
+     "why": "drainage"
+    },
+    {
+     "arabic": "اللمفاتيك درينج",
+     "english": "lymphatic drainage",
+     "why": "drainage"
+    },
+    {
+     "arabic": "blood supply",
+     "english": "blood supply",
+     "why": "supply"
+    },
+    {
+     "arabic": "البناي",
+     "english": "penile",
+     "why": "penile"
+    },
+    {
+     "arabic": "بلبو يوريثرا",
+     "english": "bulbourethral",
+     "why": "bulbourethral"
+    },
+    {
+     "arabic": "البنايل",
+     "english": "penile",
+     "why": "penile"
+    },
+    {
+     "arabic": "السبلاي",
+     "english": "supply",
+     "why": "supply"
+    },
+    {
+     "arabic": "السايت",
+     "english": "site",
+     "why": "site"
+    },
+    {
+     "arabic": "الاوتسايد",
+     "english": "outside",
+     "why": "outside"
+    },
+    {
+     "arabic": "السايد",
+     "english": "site",
+     "why": "site"
+    },
+    {
+     "arabic": "ثين ماسكولار تيوب",
+     "english": "thin muscular tube",
+     "why": "thin"
+    },
+    {
+     "arabic": "البيني",
+     "english": "penile",
+     "why": "penile"
+    },
+    {
+     "arabic": "اللونجست",
+     "english": "longest",
+     "why": "longest"
+    },
+    {
+     "arabic": "الفانكشن",
+     "english": "function",
+     "why": "function"
+    },
+    {
+     "arabic": "باسج",
+     "english": "passage",
+     "why": "passage"
+    },
+    {
+     "arabic": "لليورين",
+     "english": "for urine",
+     "why": "urine"
+    },
+    {
+     "arabic": "باسج",
+     "english": "passage",
+     "why": "passage"
+    },
+    {
+     "arabic": "للسيمين",
+     "english": "for semen",
+     "why": "semen"
+    },
+    {
+     "arabic": "بلاد سبلاي",
+     "english": "blood supply",
+     "why": "supply"
+    },
+    {
+     "arabic": "الانالوج",
+     "english": "analogue",
+     "why": "analogue"
+    },
+    {
+     "arabic": "نرفس سبلاي",
+     "english": "nerve supply",
+     "why": "supply"
+    },
+    {
+     "arabic": "سوماتيك",
+     "english": "somatic",
+     "why": "somatic"
+    },
+    {
+     "arabic": "اللمفاتيك درينج",
+     "english": "lymphatic drainage",
+     "why": "drainage"
+    },
+    {
+     "arabic": "السايت",
+     "english": "site",
+     "why": "site"
+    },
+    {
+     "arabic": "الشيب",
+     "english": "shape",
+     "why": "shape"
+    },
+    {
+     "arabic": "توتوريال",
+     "english": "tutorial",
+     "why": "tutorial"
+    },
+    {
+     "arabic": "محاضرة",
+     "english": "lecture",
+     "why": "lecture"
+    },
+    {
+     "arabic": "السمن",
+     "english": "semen",
+     "why": "semen"
+    },
+    {
+     "arabic": "بري بروستاتيك",
+     "english": "preprostatic",
+     "why": "preprostatic"
+    },
+    {
+     "arabic": "سبينس",
+     "english": "penile",
+     "why": "penile"
+    },
+    {
+     "arabic": "ريتن",
+     "english": "written",
+     "why": "written"
+    },
+    {
+     "arabic": "arterial supply",
+     "english": "arterial supply",
+     "why": "supply"
+    },
+    {
+     "arabic": "ام سي كيو",
+     "english": "MCQ",
+     "why": "mcq"
+    },
+    {
+     "arabic": "بينيل urethra",
+     "english": "penile urethra",
+     "why": "penile"
+    },
+    {
+     "arabic": "nervous supply",
+     "english": "nervous supply",
+     "why": "supply"
+    },
+    {
+     "arabic": "lymphatic drainage",
+     "english": "lymphatic drainage",
+     "why": "drainage"
+    },
+    {
+     "arabic": "الفينيل يوريثرا",
+     "english": "penile urethra",
+     "why": "penile"
+    },
+    {
+     "arabic": "male castration",
+     "english": "male catheterization",
+     "why": "catheterization"
+    },
+    {
+     "arabic": "باكتيريا",
+     "english": "bacteria",
+     "why": "bacteria"
+    },
+    {
+     "arabic": "القسطرة",
+     "english": "catheter",
+     "why": "catheter"
+    },
+    {
+     "arabic": "attracted forward",
+     "english": "attracted forward",
+     "why": "attracted"
+    },
+    {
+     "arabic": "urinary tract infection",
+     "english": "urinary tract infection",
+     "why": "infection"
+    },
+    {
+     "arabic": "microbiology",
+     "english": "microbiology",
+     "why": "microbiology"
+    },
+    {
+     "arabic": "الباثولوجي",
+     "english": "pathology",
+     "why": "pathology"
+    }
+   ],
+   "dropped_common": [
+    {
+     "arabic": "الميل",
+     "english": "male"
+    },
+    {
+     "arabic": "ال smooth muscles",
+     "english": "smooth muscles"
+    },
+    {
+     "arabic": "الميل يوريثرا",
+     "english": "male urethra"
+    },
+    {
+     "arabic": "ميتا",
+     "english": "meatus"
+    },
+    {
+     "arabic": "النيك اوف ذا الرينر بلدر",
+     "english": "neck of the urinary bladder"
+    },
+    {
+     "arabic": "النيك",
+     "english": "neck"
+    },
+    {
+     "arabic": "البلد",
+     "english": "bladder"
+    },
+    {
+     "arabic": "الميل يوريثرا",
+     "english": "male urethra"
+    }
+   ]
+  },
+  "matcher_subs": [
+   {
+    "arabic": "بلدر",
+    "english": "bladder",
+    "count": 6,
+    "how": "exact"
+   },
+   {
+    "arabic": "اللمفاتيك",
+    "english": "lymphatic",
+    "count": 5,
+    "how": "exact"
+   },
+   {
+    "arabic": "البرينيال ميمبرين",
+    "english": "perineal membrane",
+    "count": 3,
+    "how": "exact"
+   },
+   {
+    "arabic": "البلفس",
+    "english": "pelvis",
+    "count": 3,
+    "how": "exact"
+   },
+   {
+    "arabic": "السيمينال",
+    "english": "seminal",
+    "count": 3,
+    "how": "exact"
+   },
+   {
+    "arabic": "نافيكولار",
+    "english": "navicular",
+    "count": 3,
+    "how": "exact"
+   },
+   {
+    "arabic": "الإنجوينال",
+    "english": "inguinal",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "الإيجاكيلات ريدكت",
+    "english": "ejaculatory duct",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "الاكسترنالي",
+    "english": "external",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "الفيميل يوريثرا",
+    "english": "female urethra",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "الكليترس",
+    "english": "clitoris",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "اليورينري بلدر",
+    "english": "urinary bladder",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "ريسترال",
+    "english": "rostral",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "سكيلتال",
+    "english": "skeletal",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "والفلور",
+    "english": "alveolar",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "الأناتوميوغوس",
+    "english": "intimas",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "الإبديدمس",
+    "english": "epididymis",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "الاكسترنال",
+    "english": "external",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "الاناتوميكال",
+    "english": "anatomical",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "الانجوينال",
+    "english": "inguinal",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "البدوندال نيرف",
+    "english": "pudendal nerve",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "البرينيوم",
+    "english": "perineum",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "الرينر بلدر",
+    "english": "urinary bladder",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "الميليوريثرا",
+    "english": "male urethra",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "النافيكولار",
+    "english": "navicular",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "بالمنظر",
+    "english": "pulmonary",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "بتيجي منين",
+    "english": "tegmen",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "بلفك",
+    "english": "pelvic",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "بودنتال",
+    "english": "dental",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "دايليتد",
+    "english": "deltoid",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "ديفرنس",
+    "english": "deferens",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "سبحانك",
+    "english": "splenic",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "سبنجيوزم",
+    "english": "spongiosum",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "سفنكتر",
+    "english": "sphincter",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "سيمينال",
+    "english": "seminal",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "علمتنا",
+    "english": "limitan",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "كلمتك",
+    "english": "oculomotor",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "كليترس",
+    "english": "clitoris",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "للبلفس",
+    "english": "pelvis",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "للمفاتيك",
+    "english": "lymphatic",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "ماسكولار",
+    "english": "muscular",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "والاكسترنال",
+    "english": "external",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "والسفنكتر",
+    "english": "sphincter",
+    "count": 1,
+    "how": "exact"
+   }
+  ],
+  "full_subs": [
+   {
+    "arabic": "اللمفاتيك",
+    "english": "lymphatic",
+    "count": 5,
+    "how": "exact"
+   },
+   {
+    "arabic": "بلدر",
+    "english": "bladder",
+    "count": 4,
+    "how": "exact"
+   },
+   {
+    "arabic": "البرينيال ميمبرين",
+    "english": "perineal membrane",
+    "count": 3,
+    "how": "exact"
+   },
+   {
+    "arabic": "السيمينال",
+    "english": "seminal",
+    "count": 3,
+    "how": "exact"
+   },
+   {
+    "arabic": "اليورينري بلدر",
+    "english": "urinary bladder",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "والفلور",
+    "english": "alveolar",
+    "count": 2,
+    "how": "exact"
+   },
+   {
+    "arabic": "الأناتوميوغوس",
+    "english": "intimas",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "الاكسترنال",
+    "english": "external",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "الرينر بلدر وexternal",
+    "english": "urinary bladder",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "بالمنظر",
+    "english": "pulmonary",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "بتيجي منين",
+    "english": "tegmen",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "بلفك",
+    "english": "pelvic",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "دايليتد",
+    "english": "deltoid",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "ديفرنس",
+    "english": "deferens",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "سبحانك",
+    "english": "splenic",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "سيمينال",
+    "english": "seminal",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "علمتنا",
+    "english": "limitan",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "كلمتك",
+    "english": "oculomotor",
+    "count": 1,
+    "how": "one_edit"
+   },
+   {
+    "arabic": "للبلفس",
+    "english": "pelvis",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "للمفاتيك",
+    "english": "lymphatic",
+    "count": 1,
+    "how": "exact"
+   },
+   {
+    "arabic": "ماسكولار",
+    "english": "muscular",
+    "count": 1,
+    "how": "exact"
+   }
+  ],
+  "topic_subs": [],
+  "active_set_size": 300,
+  "active_set": [
+   "abdominal part of pectoralis major muscle",
+   "abductor of fifth metatarsal",
+   "aberrant artery",
+   "aberrant obturator artery",
+   "accessory cephalic vein",
+   "accessory intercostobrachial nerve",
+   "accessory lacrimal glands",
+   "accessory obturator artery",
+   "accessory obturator nerve",
+   "accessory obturator vein",
+   "accessory pancreas",
+   "accessory parotid gland",
+   "accessory phrenic nerves",
+   "accessory renal artery",
+   "accessory spleen",
+   "accessory suprarenal gland",
+   "accessory thymic lobules",
+   "accessory thyroid gland",
+   "adductor minimus",
+   "ampullary renal pelvis",
+   "anteromedial basal segment of left lung",
+   "anteromedial basal segmental bronchus of left lung",
+   "aortic isthmus",
+   "appendix of epididymis",
+   "ascending mesocolon",
+   "atrioventricular nodal branch of circumflex artery of heart",
+   "azygos artery of vagina",
+   "bronchial branches of internal thoracic artery",
+   "ceratocricoid muscle",
+   "cisterna chyli",
+   "coccygeal body",
+   "communicating branch of median nerve with ulnar nerve",
+   "coracobrachial bursa",
+   "deep branch of transverse cervical artery",
+   "descending mesocolon",
+   "ductus arteriosus",
+   "foramen ovale of heart",
+   "furcal nerve",
+   "gastro omental fold",
+   "hepatocolic ligament",
+   "hyaloid artery",
+   "ileal diverticulum",
+   "iliopectineal bursa",
+   "incisive duct",
+   "inf intervent branch of circumf art of heart",
+   "inferior aberrant ductule",
+   "inferior cervical ganglion",
+   "inferior intercavernous sinus",
+   "interosseous cubital bursa",
+   "intratendinous olecranon bursa",
+   "lateral costal branch of internal thoracic artery",
+   "lateral internal thoracic artery",
+   "lateral root of ulnar nerve",
+   "levator glandulae thyroideae",
+   "linguofacial trunk",
+   "meningeal branch of occipital artery",
+   "middle ethmoidal artery",
+   "middle lobe of prostate",
+   "muscle of terminal notch",
+   "node of arch of azygos vein",
+   "node of ligamentum arteriosum",
+   "nodes around cardia",
+   "opponens digiti minimi muscle of foot",
+   "pancreatic impression of spleen",
+   "paradidymis",
+   "pharyngeal bursa",
+   "pollical palmar interosseus muscle",
+   "precaecocolic fascia",
+   "pterygoideus proprius muscle",
+   "pupillary membrane",
+   "pyramidal lobe",
+   "retropyloric nodes",
+   "right inferior thyroid vein",
+   "rotatores colli",
+   "rotatores lumborum",
+   "scalenus minimus muscle",
+   "semilunar fold",
+   "sinu atrial nodal branch of circumflex artery of heart",
+   "smallest left ventricular veins",
+   "stapedial branch of posterior tympanic artery",
+   "sternalis muscle",
+   "subcutaneous acromial bursa",
+   "sublingual ganglion",
+   "subpyloric nodes",
+   "superficial branch of transverse cervical artery",
+   "superior aberrant ductule",
+   "supraduodenal artery",
+   "suprapyloric node",
+   "sympathetic root of sublingual ganglion",
+   "third head of rectus femoris",
+   "thyroglossal duct",
+   "tracheal branches of internal thoracic artery",
+   "transversus nuchae muscle",
+   "triangular fold",
+   "valve of navicular fossa",
+   "vertebral ganglion",
+   "vestige of ductus deferens",
+   "vestige of processus vaginalis",
+   "abdominal aorta",
+   "abdominal aortic plexus",
+   "abdominal lymph nodes",
+   "abdominal ostium of uterine tube",
+   "abdominal part of muscular system",
+   "abdominal part of oesophagus",
+   "abdominal part of thoracic duct",
+   "abdominal part of ureter",
+   "abdominal plexuses",
+   "abdominal recesses of peritoneal cavity",
+   "abdominal visceral fasciae",
+   "abdominopelvic cavity",
+   "abductor digiti minimi of foot",
+   "abductor digiti minimi of hand",
+   "abductor hallucis",
+   "abductor pollicis brevis",
+   "abductor pollicis longus",
+   "aberrant ductules",
+   "accessory branch of middle meningeal artery",
+   "accessory nerve xi",
+   "accessory pancreatic duct",
+   "accessory parathyroid gland",
+   "accessory saphenous vein",
+   "accessory visual structures",
+   "acetabular branch of obturator artery",
+   "acetabular labrum",
+   "acromial branch of suprascapular artery",
+   "acromial part of deltoid muscle",
+   "acromioclavicular joint",
+   "acromioclavicular ligament",
+   "adductor brevis",
+   "adductor canal",
+   "adductor hallucis",
+   "adductor hiatus",
+   "adductor longus",
+   "adductor magnus",
+   "adductor part of adductor magnus",
+   "adductor pollicis",
+   "adenohypophysis",
+   "aditus to mastoid antrum",
+   "adventitia of ductus deferens",
+   "adventitia of oesophagus",
+   "adventitia of renal pelvis",
+   "adventitia of seminal gland",
+   "adventitia of ureter",
+   "agger nasi",
+   "aggregated lymphoid nodules of ileum",
+   "aggregated lymphoid nodules of vermiform appendix",
+   "alar fascia",
+   "alar folds",
+   "alar part of nasalis muscle",
+   "ampulla of ductus deferens",
+   "ampulla of lacrimal canaliculus",
+   "ampulla of uterine tube",
+   "ampullary bony limbs",
+   "ampullary membranous limbs",
+   "anal canal",
+   "anal columns",
+   "anal pecten",
+   "anal sinuses",
+   "anal valves",
+   "anastomotic branch of middle meningeal artery with lacrimal",
+   "anastomotic vessel",
+   "anconeus muscle",
+   "angular artery",
+   "angular incisure",
+   "angular vein",
+   "ankle joint",
+   "annular ligament of radius",
+   "annular ligaments of trachea",
+   "annular part of fibrous sheath",
+   "annular part of fibrous sheath of digit of foot",
+   "anococcygeal ligament",
+   "anococcygeal nerve",
+   "anocutaneous line",
+   "anoperinealis muscle",
+   "anorectal flexure",
+   "anorectal hiatus",
+   "anorectal junction",
+   "anorectal venous plexus",
+   "ansa cervicalis",
+   "ansa pectoralis",
+   "ansa subclavia",
+   "anserine bursa",
+   "antebrachial fascia",
+   "anterior abdominal cutaneous branch of intercostal nerve",
+   "anterior ampullary crest",
+   "anterior ampullary nerve",
+   "anterior auricular branches of superficial temporal artery",
+   "anterior auricular veins",
+   "anterior axillary nodes",
+   "anterior basal segment of left lung sviii",
+   "anterior basal segment of right lung sviii",
+   "anterior basal segmental artery of left lung",
+   "anterior basal segmental artery of right lung",
+   "anterior basal segmental bronchus of left lung bviii",
+   "anterior basal segmental bronchus of right lung bviii",
+   "anterior belly of digastric muscle",
+   "anterior bony ampulla",
+   "anterior border of lung",
+   "anterior border of pancreas",
+   "anterior border of testis",
+   "anterior branch of great auricular nerve",
+   "anterior branch of lingual nerve to submandibular ganglion",
+   "anterior branch of medial antebrachial cutaneous nerve",
+   "anterior branch of obturator artery",
+   "anterior branch of obturator nerve",
+   "anterior branch of renal artery",
+   "anterior branch of right hepatic duct",
+   "anterior branches of thoracic nerves",
+   "anterior caecal artery",
+   "anterior cardiac veins",
+   "anterior cerebral artery",
+   "anterior cerebral vein",
+   "anterior cervical nodes",
+   "anterior chamber of eyeball",
+   "anterior choroidal artery",
+   "anterior ciliary arteries",
+   "anterior ciliary veins",
+   "anterior circumflex humeral vein",
+   "anterior commissure of labia",
+   "anterior commissure of prostate",
+   "anterior communicating artery",
+   "anterior compartment of arm",
+   "anterior compartment of forearm",
+   "anterior compartment of leg",
+   "anterior compartment of thigh",
+   "anterior cruciate ligament",
+   "anterior cutaneous branch of iliohypogastric nerve",
+   "anterior cutaneous branch of intercostal nerve",
+   "anterior cutaneous branch of subcostal nerve",
+   "anterior cutaneous branches of femoral nerve",
+   "anterior deep temporal artery",
+   "anterior division of inferior trunk of brachial plexus",
+   "anterior division of internal iliac artery",
+   "anterior division of lumbosacral trunk",
+   "anterior division of middle trunk of brachial plexus",
+   "anterior division of retromandibular vein",
+   "anterior division of superior trunk of brachial plexus",
+   "anterior divisions of anterior rami of lumbar nerves",
+   "anterior divisions of anterior rami of sacral nerves",
+   "anterior ethmoidal artery",
+   "anterior ethmoidal cells",
+   "anterior ethmoidal vein",
+   "anterior external vertebral venous plexus",
+   "anterior extremity of spleen",
+   "anterior fascicle of palatopharyngeus muscle",
+   "anterior fold of malleus",
+   "anterior gastric branches of anterior vagal trunk",
+   "anterior glandular branch of superior thyroid artery",
+   "anterior inferior cerebellar artery",
+   "anterior inferior jugular nodes",
+   "anterior inferior pancreaticoduodenal artery",
+   "anterior inferior segment of kidney",
+   "anterior inferior segmental artery of kidney",
+   "anterior intercavernous sinus",
+   "anterior intercostal branches of internal thoracic artery",
+   "anterior intercostal veins",
+   "anterior intermuscular septum of leg",
+   "anterior internal vertebral venous plexus",
+   "anterior interosseous nerve of forearm",
+   "anterior interosseous veins",
+   "anterior intertransversarii colli muscles",
+   "anterior interventricular artery",
+   "anterior interventricular sulcus",
+   "anterior interventricular vein",
+   "anterior jugular vein",
+   "anterior labial nerves",
+   "anterior labial veins",
+   "anterior lateral nasal branches of anterior ethmoidal artery",
+   "anterior lateral segment of liver vi",
+   "anterior layer of rectus sheath",
+   "anterior layer of renal fascia",
+   "anterior layer of thoracolumbar fascia",
+   "anterior leaflet of left atrioventricular valve",
+   "anterior ligament of fibular head",
+   "anterior limb of septomarginal trabecula",
+   "anterior lip of external os of uterus",
+   "anterior medial segment of liver v",
+   "anterior mediastinum",
+   "anterior membranous ampulla",
+   "anterior meningeal branch of anterior ethmoidal artery",
+   "anterior meniscofemoral ligament",
+   "anterior muscular branches of obturator nerve",
+   "anterior nerve of lesser curvature",
+   "anterior palpebral margin",
+   "anterior papillary muscle of right ventricle",
+   "anterior parietal peritoneal structures",
+   "anterior parotid veins",
+   "anterior part of coronary ligament",
+   "anterior part of lumbar plexus",
+   "anterior part of sacral plexus",
+   "anterior part of tongue",
+   "anterior part of vaginal fornix",
+   "anterior pectoral cutaneous branch of intercostal nerve",
+   "anterior pole of eyeball",
+   "anterior pole of lens",
+   "anterior radicular artery",
+   "anterior rami of cervical nerves",
+   "anterior rami of lumbar nerves",
+   "anterior rami of sacral nerves",
+   "anterior ramus of coccygeal nerve"
+  ],
+  "lexicon_size": 17812
+ }
+}
