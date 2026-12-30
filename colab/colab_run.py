@@ -152,12 +152,27 @@ print("patched cohere_local", flush=True)
 V3_TAIL = r'''
 
 # ---------------- fast term layer (added for the GPU run) ----------------
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
-def _par(fns, workers=4):
-    """Run independent proposers/verdict batches side by side; a failed step yields {}."""
+# The free Gemini tier punishes bursts: every call goes through this gate so at most two are in
+# flight, and thinking is set to low so the output budget is spent on the answer, not on reasoning
+# (a medium-thinking call on a 12k budget was being cut off mid-JSON, which is what forced the
+# truncation retries in the first place).
+_GEM_SEM = threading.Semaphore(2)
+
+def gem(prompt, body, mo=30000):
+    with _GEM_SEM:
+        try:
+            return lecture.gemini_json(prompt, body, max_out=mo, think="low")
+        except Exception as e:
+            print("v3 gemini call failed:", str(e)[:120], flush=True)
+            return {}
+
+def _par2(fns):
+    """Two independent proposers side by side; a failed step yields {}."""
     out = []
-    with ThreadPoolExecutor(max_workers=workers) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         futs = [ex.submit(f) for f in fns]
         for f in futs:
             try:
@@ -168,13 +183,14 @@ def _par(fns, workers=4):
     return out
 
 def build_glossary_topic(topic_hint):
-    """The glossary needs the TOPIC, not the transcript: build it from the topic alone, in parallel."""
+    """The glossary needs the TOPIC, not the transcript: build it from the topic alone, two calls at a time."""
     def one(f):
         r = groq("List up to 110 exact English medical terms in standard textbook spelling (lowercase unless proper noun) that a medical lecture on %r could use. Focus: %s. Only terms you are sure exist in standard textbooks; no explanations. Return JSON {\"terms\":[str]}." % (topic_hint, f))
         return [x.strip().lower() for x in (r.get("terms") or []) if isinstance(x, str) and 3 <= len(x) <= 45]
     terms = []
-    for lst in _par([lambda f=f: one(f) for f in FOC], workers=6):
-        terms += lst
+    for i in range(0, len(FOC), 2):
+        for lst in _par2([lambda f=f: one(f) for f in FOC[i:i + 2]]):
+            terms += lst
     terms = list(dict.fromkeys(terms))
     r = groq("These English terms were already listed for a lecture on %r: %s. List up to 150 MORE exact textbook terms a lecturer on this topic could say that are NOT in that list. Return JSON {\"terms\":[str]}." % (topic_hint, "; ".join(terms[:300])))
     terms += [x.strip().lower() for x in (r.get("terms") or []) if isinstance(x, str) and 3 <= len(x) <= 45]
@@ -196,31 +212,30 @@ def build_glossary(text, topic_hint, prior):
     return _orig_build_glossary(text, topic_hint, prior)
 
 def _verdicts(items):
-    """Skeptic pass, batched: 80 proposals per call and a few integers back, so nothing truncates."""
+    """Skeptic pass: 80 proposals per call, a few integers back, one call at a time."""
     if not items:
         return set()
-    batches = [items[i:i + 80] for i in range(0, len(items), 80)]
-    def one(batch):
+    drops = set()
+    for i in range(0, len(items), 80):
+        batch = items[i:i + 80]
         payload = [{"id": it["id"], "span": it["span"], "english": it["english"], "ctx": (it["context"] or "")[:150]} for it in batch]
         r = gem("Reject any proposal where the span is not really a rendering of that English term in its line, or that invents words the lecturer did not say. Be strict. Return JSON {\"drop\":[id,...]} listing ONLY the ids to reject. Proposals:\n" + json.dumps(payload, ensure_ascii=False), "(medical lecture)", 4000)
-        return {int(x) for x in (r.get("drop") or []) if str(x).lstrip("-").isdigit()}
-    drops = set()
-    for d in _par([lambda b=b: one(b) for b in batches], workers=4):
-        drops |= d
+        if not r:
+            print("verdict batch failed, keeping its", len(batch), "proposals", flush=True)
+            continue
+        drops |= {int(x) for x in (r.get("drop") or []) if str(x).lstrip("-").isdigit()}
     return {it["id"] for it in items} - drops
 
 def debate(text, topic):
     lines = text.split("\n"); n = len(lines); seg = (n + 2) // 3
     expert = str(topic.get("expert") or "medical educator")
-    tp = gem("Read this ASR transcript of a medical lecture. Return JSON {\"topic\":str,\"expert\":str} where expert is the specific specialist who would teach it (e.g. 'renal physiologist').", "\n".join(lines[:60]), 2000)
+    tp = gem("Read this ASR transcript of a medical lecture. Return JSON {\"topic\":str,\"expert\":str} where expert is the specific specialist who would teach it (e.g. 'renal physiologist').", "\n".join(lines[:60]), 1500)
     expert = str(tp.get("expert") or expert)[:60]
-    def one(a):
-        sb = "\n".join("%d|%s" % (i, TS.sub("", lines[i])) for i in range(a, min(n, a + seg)))
-        r = gem("You are a " + expert + ". Propose fixes: English medical terms the ASR wrote in Arabic letters or garbled, in these lines (line numbers are global). Span copied EXACTLY from the line (1-3 words), exact standard English term, never add unsaid content. Return JSON {\"edits\":[{\"line\":int,\"span\":str,\"english\":str}]}.", sb, 12000)
-        return [e for e in (r.get("edits") or []) if isinstance(e, dict) and "span" in e and "english" in e and "line" in e]
     eds = []
-    for lst in _par([lambda a=a: one(a) for a in range(0, n, seg)], workers=3):
-        eds += lst
+    for a in range(0, n, seg):
+        sb = "\n".join("%d|%s" % (i, TS.sub("", lines[i])) for i in range(a, min(n, a + seg)))
+        r = gem("You are a " + expert + ". Propose fixes: English medical terms the ASR wrote in Arabic letters or garbled, in these lines (line numbers are global). Span copied EXACTLY from the line (1-3 words), exact standard English term, never add unsaid content. Return JSON {\"edits\":[{\"line\":int,\"span\":str,\"english\":str}]}.", sb, 9000)
+        eds += [e for e in (r.get("edits") or []) if isinstance(e, dict) and "span" in e and "english" in e and "line" in e]
     items = []
     for k, e in enumerate(eds):
         try:
@@ -237,7 +252,7 @@ PATCH_V3 = (
     "p = pathlib.Path('/tmp/bot/v3.py')\n"
     "src = p.read_text()\n"
     "old = '        props = detector(t1) + fullctx(t1, gl) + debate(t1, topic)'\n"
-    "new = '        props = sum(_par([lambda: detector(t1), lambda: fullctx(t1, gl), lambda: debate(t1, topic)], workers=3), [])'\n"
+    "new = '        props = sum(_par2([lambda: detector(t1), lambda: fullctx(t1, gl), lambda: debate(t1, topic)]), [])'\n"
     "assert old in src, 'proposer line not found'\n"
     "src = src.replace(old, new)\n"
     "src += r'''" + V3_TAIL + "'''\n"
