@@ -1,0 +1,24 @@
+name: gemma-layer
+on:
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: english dictionary for the reviewer flags
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq hunspell-en-us
+      - name: locked term layer with gemma
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODEL: gemma-4-31b-it
+          BUDGET_SECONDS: "2700"
+          CALL_TIMEOUT: "300"
+          OUTDIR: out
+        run: python3 gemma_rerun.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gemma-layer-out
+          path: out/**
