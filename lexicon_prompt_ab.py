@@ -27,7 +27,8 @@ KEY = pathlib.Path("/workspace/.secrets/gemini42.key").read_text().strip()
 OUT = pathlib.Path("gate/prompt_ab")
 CHUNKS = 6
 SEEDS = ["urethra", "urinary bladder", "prostate", "penis", "sphincter", "ejaculatory"]
-MODELS = ["gemini-flash-lite-latest", "gemma-4-31b-it"]
+MODELS = os.environ.get("MODELS", "gemini-flash-lite-latest,gemma-4-31b-it").split(",")
+PROMPT_MODE = os.environ.get("PROMPT_MODE", "lexicon")
 BUDGET = float(os.environ.get("BUDGET_SECONDS", "100"))
 START = time.time()
 
@@ -39,6 +40,8 @@ def chunks_of(text: str) -> list[str]:
 
 
 def prompt(chunk: str, allowed: list[str]) -> str:
+    if PROMPT_MODE == "plain":
+        return G.term_prompt(chunk)
     return (
         "This is an Egyptian-Arabic medical lecture transcript. The lecturer says English medical "
         "terms aloud and the transcriber writes them in Arabic letters (بلادر = bladder).\n"
@@ -67,10 +70,10 @@ def main() -> int:
     text = pathlib.Path("audio_chain/transcript_dfn3.txt").read_text(encoding="utf-8").strip()
     chunks = chunks_of(text)
     active = lg.active_set(SEEDS, radius=250, cap=300)
-    (OUT / "active_set.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT / f"active_set.json").write_text(json.dumps(active, ensure_ascii=False, indent=1), encoding="utf-8")
     for model in MODELS:
         for i, chunk in enumerate(chunks):
-            f = OUT / f"{model}-chunk{i}.json"
+            f = OUT / f"{model}-{PROMPT_MODE}-chunk{i}.json"
             if f.exists():
                 continue
             if time.time() - START > BUDGET:

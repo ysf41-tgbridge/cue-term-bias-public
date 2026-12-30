@@ -1,0 +1,60 @@
+{
+ "anatomy": {
+  "roots": [
+   "A"
+  ],
+  "terms": 3236,
+  "bytes": 43498
+ },
+ "embryology": {
+  "roots": [
+   "A16"
+  ],
+  "terms": 135,
+  "bytes": 1472
+ },
+ "physiology": {
+  "roots": [
+   "G07",
+   "G08"
+  ],
+  "terms": 1329,
+  "bytes": 18604
+ },
+ "pathology": {
+  "roots": [
+   "C"
+  ],
+  "terms": 8496,
+  "bytes": 140760
+ },
+ "histology": {
+  "roots": [
+   "A10"
+  ],
+  "terms": 401,
+  "bytes": 5044
+ },
+ "microbiology": {
+  "roots": [
+   "B03",
+   "B04"
+  ],
+  "terms": 2201,
+  "bytes": 34848
+ },
+ "pharmacology": {
+  "roots": [
+   "D"
+  ],
+  "terms": 12934,
+  "bytes": 221005
+ },
+ "biochemistry": {
+  "roots": [
+   "D"
+  ],
+  "terms": 13342,
+  "bytes": 227308
+ }
+}

@@ -271,3 +271,50 @@ pathology 8,513; embryology 3,473; microbiology 2,233; histology 434.
 The pharmacology gap was the section's fault, not the lecture's: MeSH D27 holds chemical *actions*, and
 the drug names the lecture says (praziquantel, prednisolone, cyclophosphamide, oxamniquine) live in D.
 Adding D to pharmacology, biochemistry and physiology is what moved those numbers.
+
+## Flow's own vocabulary as the answer key (30/12)
+
+Flow keeps two verbatim transcripts in the Drive: Renal Anatomy (102m48s) and Renal Embryology
+(43m56s). Counted their distinct English tokens (function words excluded): **541** and **288**.
+
+Where those tokens live, measured with the gate's own functions rather than a hand list:
+
+| lecture | in term lexicon | in a general English list | in neither | covered by the gate's allowlist |
+| --- | --- | --- | --- | --- |
+| Renal Anatomy | 301 | 213 | 27 | 514/541 = 95% |
+| Renal Embryology | 136 | 136 | 16 | 272/288 = 94% |
+
+The 27 and 16 that were in neither are the real lexicon gap, and they are what went into
+`termlex_supplement.txt` in the production repo (commit 328994f, then 9369363 for the rest).
+
+The English side was the bigger hole: the image's hunspell dictionary has kidney and ureter but not
+after, only, per, distended, palpable or prolonged, so a large part of every unknown list was plain
+English, not jargon. `english_words.txt` (370,105 words, dwyl `words_alpha`) is now the fallback the
+gate unions with hunspell, and `_stems` also tries the -ed/-ing forms that need the final e
+(elevated -> elevate). Neither change can hide a real term: they only widen what counts as known.
+
+Unknown-English per lecture, before -> after (Flow's own transcripts, sectioned as production does):
+
+| lecture | before | after |
+| --- | --- | --- |
+| Flow Anatomy | 30 | 8 |
+| Flow Embryology | 20 | 4 |
+| Flow Histology | 18 | 5 |
+| Flow Physiology | 113 | 74 |
+| Flow Pharmacology | 88 | 7 |
+| Flow Biochem I | 40 | 3 |
+| Flow Biochem II | 39 | 2 |
+
+What is left in Physiology is mostly not English at all (Flow's transcript carries Portuguese tokens
+such as motosserra, pinheiro, trator), so that list is a ceiling, not a to-do.
+
+No regression: Renal_8d on our own audio transcript is still **132/155 with 29 inventions**, the same
+11 repairs fire, and its unknown list went 10 -> 9 (ventriculum, fmal, infero-vesicle, veno, ous,
+hulomuscular, mcq, sublight, subli - all genuine inventions).
+
+**Still open:** the before/after on a lecture Flow also transcribed, measured on that lecture's own
+audio. The audio for both Flow-verbatim lectures is not in the Drive; it sits in his @flowaubot chat
+as his own uploads (Renal_8e. Embryogenesis I.m4a 9.3 MB 52:36, Renal_8f 4.5 MB 25:22, Renal_8a
+8.8 MB 49:57, 8b 4.5 MB, 8c 5.8 MB, 8d 4.2 MB, plus the 102:48 video behind the Anatomy transcript).
+Downloading it from the Telegram web session does not hand the bytes over, and a forwarded message
+did not go through, so this waits on the file being forwarded to the bridge bot by hand.
