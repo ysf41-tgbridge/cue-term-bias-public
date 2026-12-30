@@ -1,0 +1,78 @@
+```json
+{
+  "terms": [
+    {
+      "arabic": "الفتحة",
+      "english": "opening"
+    },
+    {
+      "arabic": "النيك",
+      "english": "neck"
+    },
+    {
+      "arabic": "بلاد سبلاي",
+      "english": "blood supply"
+    },
+    {
+      "arabic": "الانالوج",
+      "english": "analogue"
+    },
+    {
+      "arabic": "البرانشات",
+      "english": "branches"
+    },
+    {
+      "arabic": "اليوترين",
+      "english": "uterine"
+    },
+    {
+      "arabic": "نرفس سبلاي",
+      "english": "nerve supply"
+    },
+    {
+      "arabic": "سوماتيك",
+      "english": "somatic"
+    },
+    {
+      "arabic": "سمباساتيك",
+      "english": "sympathetic"
+    },
+    {
+      "arabic": "اللمفاتيك درينج",
+      "english": "lymphatic drainage"
+    },
+    {
+      "arabic": "السايت",
+      "english": "site"
+    },
+    {
+      "arabic": "الفالفا",
+      "english": "vulva"
+    },
+    {
+      "arabic": "الشيب",
+      "english": "shape"
+    },
+    {
+      "arabic": "توتوريال",
+      "english": "tutorial"
+    },
+    {
+      "arabic": "محاضرة",
+      "english": "lecture"
+    },
+    {
+      "arabic": "السمن",
+      "english": "semen"
+    },
+    {
+      "arabic": "انجوينال",
+      "english": "inguinal"
+    },
+    {
+      "arabic": "لنق نودز",
+      "english": "lymph nodes"
+    }
+  ]
+}
+```
