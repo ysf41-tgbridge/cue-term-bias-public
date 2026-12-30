@@ -2,25 +2,157 @@
  "model": "gemini-flash-lite-latest",
  "chunk": 4,
  "status": "ok",
- "seconds": 1.2,
- "proposed": 4,
+ "seconds": 1.4,
+ "proposed": 37,
  "pairs": [
   {
-   "arabic": "urinary bladder",
-   "english": "urinary bladder"
+   "arabic": "openings",
+   "english": "openings"
   },
   {
-   "arabic": "urinary bladder",
-   "english": "urinary bladder"
+   "arabic": "نيك",
+   "english": "neck"
   },
   {
-   "arabic": "urinary bladder",
-   "english": "urinary bladder"
+   "arabic": "urinary",
+   "english": "urinary"
   },
   {
-   "arabic": "urinary bladder",
-   "english": "urinary bladder"
+   "arabic": "bladder",
+   "english": "bladder"
+  },
+  {
+   "arabic": "vaginal",
+   "english": "vaginal"
+  },
+  {
+   "arabic": "vestibule",
+   "english": "vestibule"
+  },
+  {
+   "arabic": "inferior",
+   "english": "inferior"
+  },
+  {
+   "arabic": "branches",
+   "english": "branches"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "sphincter",
+   "english": "sphincter"
+  },
+  {
+   "arabic": "external",
+   "english": "external"
+  },
+  {
+   "arabic": "opening",
+   "english": "opening"
+  },
+  {
+   "arabic": "pudendal",
+   "english": "pudendal"
+  },
+  {
+   "arabic": "lateral",
+   "english": "lateral"
+  },
+  {
+   "arabic": "superficial",
+   "english": "superficial"
+  },
+  {
+   "arabic": "inguinal",
+   "english": "inguinal"
+  },
+  {
+   "arabic": "female",
+   "english": "female"
+  },
+  {
+   "arabic": "urethra",
+   "english": "urethra"
+  },
+  {
+   "arabic": "neck",
+   "english": "neck"
+  },
+  {
+   "arabic": "muscular",
+   "english": "muscular"
+  },
+  {
+   "arabic": "tube",
+   "english": "tube"
+  },
+  {
+   "arabic": "mucosis",
+   "english": "mucosis"
+  },
+  {
+   "arabic": "mucus",
+   "english": "mucus"
+  },
+  {
+   "arabic": "head",
+   "english": "head"
+  },
+  {
+   "arabic": "penis",
+   "english": "penis"
+  },
+  {
+   "arabic": "male",
+   "english": "male"
+  },
+  {
+   "arabic": "pre",
+   "english": "pre"
+  },
+  {
+   "arabic": "prostatic",
+   "english": "prostatic"
+  },
+  {
+   "arabic": "membranous",
+   "english": "membranous"
+  },
+  {
+   "arabic": "penile",
+   "english": "penile"
+  },
+  {
+   "arabic": "bulbous",
+   "english": "bulbous"
+  },
+  {
+   "arabic": "part",
+   "english": "part"
+  },
+  {
+   "arabic": "pelvic",
+   "english": "pelvic"
+  },
+  {
+   "arabic": "floor",
+   "english": "floor"
+  },
+  {
+   "arabic": "deep",
+   "english": "deep"
+  },
+  {
+   "arabic": "perineal",
+   "english": "perineal"
+  },
+  {
+   "arabic": "membrane",
+   "english": "membrane"
   }
  ],
- "raw": "```json\n{\n  \"terms\": [\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    },\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    },\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    },\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    }\n  ]\n}\n```"
+ "raw": "```json\n{\"terms\":[{\"arabic\":\"openings\",\"english\":\"openings\"},{\"arabic\":\"نيك\",\"english\":\"neck\"},{\"arabic\":\"urinary\",\"english\":\"urinary\"},{\"arabic\":\"bladder\",\"english\":\"bladder\"},{\"arabic\":\"vaginal\",\"english\":\"vaginal\"},{\"arabic\":\"vestibule\",\"english\":\"vestibule\"},{\"arabic\":\"inferior\",\"english\":\"inferior\"},{\"arabic\":\"branches\",\"english\":\"branches\"},{\"arabic\":\"internal\",\"english\":\"internal\"},{\"arabic\":\"sphincter\",\"english\":\"sphincter\"},{\"arabic\":\"external\",\"english\":\"external\"},{\"arabic\":\"opening\",\"english\":\"opening\"},{\"arabic\":\"pudendal\",\"english\":\"pudendal\"},{\"arabic\":\"lateral\",\"english\":\"lateral\"},{\"arabic\":\"superficial\",\"english\":\"superficial\"},{\"arabic\":\"inguinal\",\"english\":\"inguinal\"},{\"arabic\":\"female\",\"english\":\"female\"},{\"arabic\":\"urethra\",\"english\":\"urethra\"},{\"arabic\":\"neck\",\"english\":\"neck\"},{\"arabic\":\"muscular\",\"english\":\"muscular\"},{\"arabic\":\"tube\",\"english\":\"tube\"},{\"arabic\":\"mucosis\",\"english\":\"mucosis\"},{\"arabic\":\"mucus\",\"english\":\"mucus\"},{\"arabic\":\"head\",\"english\":\"head\"},{\"arabic\":\"penis\",\"english\":\"penis\"},{\"arabic\":\"male\",\"english\":\"male\"},{\"arabic\":\"pre\",\"english\":\"pre\"},{\"arabic\":\"prostatic\",\"english\":\"prostatic\"},{\"arabic\":\"membranous\",\"english\":\"membranous\"},{\"arabic\":\"penile\",\"english\":\"penile\"},{\"arabic\":\"bulbous\",\"english\":\"bulbous\"},{\"arabic\":\"part\",\"english\":\"part\"},{\"arabic\":\"pelvic\",\"english\":\"pelvic\"},{\"arabic\":\"floor\",\"english\":\"floor\"},{\"arabic\":\"deep\",\"english\":\"deep\"},{\"arabic\":\"perineal\",\"english\":\"perineal\"},{\"arabic\":\"membrane\",\"english\":\"membrane\"}],\"summary\":true}\n```"
 }

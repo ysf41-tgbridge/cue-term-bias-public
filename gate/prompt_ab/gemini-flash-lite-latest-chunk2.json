@@ -2,29 +2,253 @@
  "model": "gemini-flash-lite-latest",
  "chunk": 2,
  "status": "ok",
- "seconds": 1.4,
- "proposed": 5,
+ "seconds": 11.5,
+ "proposed": 61,
  "pairs": [
   {
-   "arabic": "male urethra",
-   "english": "male urethra"
+   "arabic": "smooth",
+   "english": "smooth"
   },
   {
-   "arabic": "internal urethral sphincter",
-   "english": "male internal urethral sphincter"
+   "arabic": "muscles",
+   "english": "muscles"
   },
   {
-   "arabic": "external urethral sphincter",
-   "english": "male external urethral sphincter"
+   "arabic": "smooth",
+   "english": "smooth"
   },
   {
-   "arabic": "membranous part",
-   "english": "membranous part of male urethra"
+   "arabic": "muscles",
+   "english": "muscles"
   },
   {
-   "arabic": "internal iliac",
-   "english": "internal iliac vein"
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "urethral",
+   "english": "urethral"
+  },
+  {
+   "arabic": "sphincter",
+   "english": "sphincter"
+  },
+  {
+   "arabic": "external",
+   "english": "external"
+  },
+  {
+   "arabic": "urethral",
+   "english": "urethral"
+  },
+  {
+   "arabic": "sphincter",
+   "english": "sphincter"
+  },
+  {
+   "arabic": "sphincter",
+   "english": "sphincter"
+  },
+  {
+   "arabic": "sphincter",
+   "english": "sphincter"
+  },
+  {
+   "arabic": "smooth",
+   "english": "smooth"
+  },
+  {
+   "arabic": "muscles",
+   "english": "muscles"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "smooth",
+   "english": "smooth"
+  },
+  {
+   "arabic": "muscle",
+   "english": "muscle"
+  },
+  {
+   "arabic": "external",
+   "english": "external"
+  },
+  {
+   "arabic": "skeletal",
+   "english": "skeletal"
+  },
+  {
+   "arabic": "muscle",
+   "english": "muscle"
+  },
+  {
+   "arabic": "muscles",
+   "english": "muscles"
+  },
+  {
+   "arabic": "muscles",
+   "english": "muscles"
+  },
+  {
+   "arabic": "thickening",
+   "english": "thickening"
+  },
+  {
+   "arabic": "external",
+   "english": "external"
+  },
+  {
+   "arabic": "urethral",
+   "english": "urethral"
+  },
+  {
+   "arabic": "sphincter",
+   "english": "sphincter"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "urethral",
+   "english": "urethral"
+  },
+  {
+   "arabic": "sphincter",
+   "english": "sphincter"
+  },
+  {
+   "arabic": "external",
+   "english": "external"
+  },
+  {
+   "arabic": "urethral",
+   "english": "urethral"
+  },
+  {
+   "arabic": "sphincter",
+   "english": "sphincter"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "external",
+   "english": "external"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "iliac",
+   "english": "iliac"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "iliac",
+   "english": "iliac"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "iliac",
+   "english": "iliac"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "iliac",
+   "english": "iliac"
+  },
+  {
+   "arabic": "superficial",
+   "english": "superficial"
+  },
+  {
+   "arabic": "deep",
+   "english": "deep"
+  },
+  {
+   "arabic": "arterial",
+   "english": "arterial"
+  },
+  {
+   "arabic": "neck",
+   "english": "neck"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "iliac",
+   "english": "iliac"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "opening",
+   "english": "opening"
+  },
+  {
+   "arabic": "external",
+   "english": "external"
+  },
+  {
+   "arabic": "opening",
+   "english": "opening"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "opening",
+   "english": "opening"
+  },
+  {
+   "arabic": "orifice",
+   "english": "orifice"
+  },
+  {
+   "arabic": "neck",
+   "english": "neck"
+  },
+  {
+   "arabic": "glans",
+   "english": "glans"
+  },
+  {
+   "arabic": "muscular",
+   "english": "muscular"
   }
  ],
- "raw": "```json\n{\n  \"terms\": [\n    {\n      \"arabic\": \"male urethra\",\n      \"english\": \"male urethra\"\n    },\n    {\n      \"arabic\": \"internal urethral sphincter\",\n      \"english\": \"male internal urethral sphincter\"\n    },\n    {\n      \"arabic\": \"external urethral sphincter\",\n      \"english\": \"male external urethral sphincter\"\n    },\n    {\n      \"arabic\": \"membranous part\",\n      \"english\": \"membranous part of male urethra\"\n    },\n    {\n      \"arabic\": \"internal iliac\",\n      \"english\": \"internal iliac vein\"\n    }\n  ]\n}\n```"
+ "raw": "```json\n{\n  \"terms\": [\n    {\n      \"arabic\": \"smooth\",\n      \"english\": \"smooth\"\n    },\n    {\n      \"arabic\": \"muscles\",\n      \"english\": \"muscles\"\n    },\n    {\n      \"arabic\": \"smooth\",\n      \"english\": \"smooth\"\n    },\n    {\n      \"arabic\": \"muscles\",\n      \"english\": \"muscles\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"urethral\",\n      \"english\": \"urethral\"\n    },\n    {\n      \"arabic\": \"sphincter\",\n      \"english\": \"sphincter\"\n    },\n    {\n      \"arabic\": \"external\",\n      \"english\": \"external\"\n    },\n    {\n      \"arabic\": \"urethral\",\n      \"english\": \"urethral\"\n    },\n    {\n      \"arabic\": \"sphincter\",\n      \"english\": \"sphincter\"\n    },\n    {\n      \"arabic\": \"sphincter\",\n      \"english\": \"sphincter\"\n    },\n    {\n      \"arabic\": \"sphincter\",\n      \"english\": \"sphincter\"\n    },\n    {\n      \"arabic\": \"smooth\",\n      \"english\": \"smooth\"\n    },\n    {\n      \"arabic\": \"muscles\",\n      \"english\": \"muscles\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"smooth\",\n      \"english\": \"smooth\"\n    },\n    {\n      \"arabic\": \"muscle\",\n      \"english\": \"muscle\"\n    },\n    {\n      \"arabic\": \"external\",\n      \"english\": \"external\"\n    },\n    {\n      \"arabic\": \"skeletal\",\n      \"english\": \"skeletal\"\n    },\n    {\n      \"arabic\": \"muscle\",\n      \"english\": \"muscle\"\n    },\n    {\n      \"arabic\": \"muscles\",\n      \"english\": \"muscles\"\n    },\n    {\n      \"arabic\": \"muscles\",\n      \"english\": \"muscles\"\n    },\n    {\n      \"arabic\": \"thickening\",\n      \"english\": \"thickening\"\n    },\n    {\n      \"arabic\": \"external\",\n      \"english\": \"external\"\n    },\n    {\n      \"arabic\": \"urethral\",\n      \"english\": \"urethral\"\n    },\n    {\n      \"arabic\": \"sphincter\",\n      \"english\": \"sphincter\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"urethral\",\n      \"english\": \"urethral\"\n    },\n    {\n      \"arabic\": \"sphincter\",\n      \"english\": \"sphincter\"\n    },\n    {\n      \"arabic\": \"external\",\n      \"english\": \"external\"\n    },\n    {\n      \"arabic\": \"urethral\",\n      \"english\": \"urethral\"\n    },\n    {\n      \"arabic\": \"sphincter\",\n      \"english\": \"sphincter\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"external\",\n      \"english\": \"external\"\n    },\n    {\n      \"arabic\": \"Internal\",\n      \"English\": \"Internal\"\n    },\n    {\n      \"arabic\": \"Urethral\",\n      \"English\": \"Urethral\"\n    },\n    {\n      \"arabic\": \"Sphincter\",\n      \"English\": \"Sphincter\"\n    },\n    {\n      \"arabic\": \"External\",\n      \"English\": \"External\"\n    },\n    {\n      \"arabic\": \"Urethral\",\n      \"English\": \"Urethral\"\n    },\n    {\n      \"arabic\": \"Sphincter\",\n      \"English\": \"Sphincter\"\n    },\n    {\n      \"arabic\": \"Internal\",\n      \"English\": \"Internal\"\n    },\n    {\n      \"arabic\": \"External\",\n      \"English\": \"External\"\n    },\n    {\n      \"arabic\": \"Internal\",\n      \"English\": \"Internal\"\n    },\n    {\n      \"arabic\": \"External\",\n      \"English\": \"External\"\n    },\n    {\n      \"arabic\": \"Somatic\",\n      \"English\": \"Somatic\"\n    },\n    {\n      \"arabic\": \"Somatic\",\n      \"English\": \"Somatic\"\n    },\n    {\n      \"arabic\": \"Nerve\",\n      \"English\": \"Nerve\"\n    },\n    {\n      \"arabic\": \"Supply\",\n      \"English\": \"Supply\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"iliac\",\n      \"english\": \"iliac\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"iliac\",\n      \"english\": \"iliac\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"iliac\",\n      \"english\": \"iliac\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"iliac\",\n      \"english\": \"iliac\"\n    },\n    {\n      \"arabic\": \"superficial\",\n      \"english\": \"superficial\"\n    },\n    {\n      \"arabic\": \"deep\",\n      \"english\": \"deep\"\n    },\n    {\n      \"arabic\": \"arterial\",\n      \"english\": \"arterial\"\n    },\n    {\n      \"arabic\": \"neck\",\n      \"english\": \"neck\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"iliac\",\n      \"english\": \"iliac\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"opening\",\n      \"english\": \"opening\"\n    },\n    {\n      \"arabic\": \"external\",\n      \"english\": \"external\"\n    },\n    {\n      \"arabic\": \"opening\",\n      \"english\": \"opening\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"opening\",\n      \"english\": \"opening\"\n    },\n    {\n      \"arabic\": \"orifice\",\n      \"english\": \"orifice\"\n    },\n    {\n      \"arabic\": \"neck\",\n      \"english\": \"neck\"\n    },\n    {\n      \"arabic\": \"glans\",\n      \"english\": \"glans\"\n    },\n    {\n      \"arabic\": \"muscular\",\n      \"english\": \"muscular\"\n    }\n  ]\n}\n```"
 }

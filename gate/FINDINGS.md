@@ -59,3 +59,23 @@ the arm with real headroom on this lecture and it has not been measured yet.
   list and the known Flow mishearings, not a fresh diff.
 * The chunk-3 answer stored in `term_ab/chunk3.raw` was cut off by maxOutputTokens; recovering it
   (130/155, 36) does not beat the baseline, so the truncation is not where the gain is.
+
+## 2026-12-30 10:19: the per-lecture active set in the prompt (flash-lite)
+
+Same six chunks, same measure, the term task asked with a 300-term allowed list in the prompt.
+
+| variant | coverage | inventions | pairs | seconds |
+| --- | --- | --- | --- | --- |
+| flash-lite, unconstrained prompt (delivered) | 127/155 (+curated 131) | 35 | 307 | ~2400 budget |
+| flash-lite, active list in the prompt (TA2 long names) | 113/155 (+curated 117) | 32 | 31 | 21 |
+| flash-lite, active list in the prompt (single words + short phrases) | 112/155 (+curated 116) | 32 | 188 | 38 |
+
+The active set built from the TA2 neighbourhood holds 71 of the 155 canonical terms when it is reduced
+to single words and short phrases, and only 5 when TA2's long descriptive names are used as they are.
+The model obeys the list, so the list becomes the ceiling: coverage falls by 15 and inventions by 3.
+Putting the lexicon in the prompt is the wrong place for it. The gate belongs after the model, on what
+it proposes, with the full lexicon behind it.
+
+gemma-3-27b-it is not on this API key's model list (only gemma-4-26b-a4b-it and gemma-4-31b-it are);
+gemma-4-31b-it answered 503 Service Unavailable on every attempt (chunk 0 and chunk 1), so the Gemma
+comparison is not measured yet.

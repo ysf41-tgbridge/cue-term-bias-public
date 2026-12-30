@@ -2,21 +2,77 @@
  "model": "gemini-flash-lite-latest",
  "chunk": 1,
  "status": "ok",
- "seconds": 1.1,
- "proposed": 3,
+ "seconds": 1.8,
+ "proposed": 17,
  "pairs": [
   {
-   "arabic": "membranous part",
-   "english": "membranous part of male urethra"
+   "arabic": "membranous",
+   "english": "membranous"
   },
   {
-   "arabic": "corpus spongiosum",
-   "english": "corpus spongiosum of penis"
+   "arabic": "corpus",
+   "english": "corpus"
   },
   {
-   "arabic": "urinary bladder",
-   "english": "urinary bladder"
+   "arabic": "spongiosum",
+   "english": "spongiosum"
+  },
+  {
+   "arabic": "external",
+   "english": "external"
+  },
+  {
+   "arabic": "urethral",
+   "english": "urethral"
+  },
+  {
+   "arabic": "opening",
+   "english": "opening"
+  },
+  {
+   "arabic": "orifice",
+   "english": "orifice"
+  },
+  {
+   "arabic": "navicular",
+   "english": "navicular"
+  },
+  {
+   "arabic": "fossa",
+   "english": "fossa"
+  },
+  {
+   "arabic": "urinary",
+   "english": "urinary"
+  },
+  {
+   "arabic": "bladder",
+   "english": "bladder"
+  },
+  {
+   "arabic": "muscle",
+   "english": "muscle"
+  },
+  {
+   "arabic": "internal",
+   "english": "internal"
+  },
+  {
+   "arabic": "neck",
+   "english": "neck"
+  },
+  {
+   "arabic": "ejaculatory",
+   "english": "ejaculatory"
+  },
+  {
+   "arabic": "duct",
+   "english": "duct"
+  },
+  {
+   "arabic": "ducts",
+   "english": "ducts"
   }
  ],
- "raw": "```json\n{\n  \"terms\": [\n    {\n      \"arabic\": \"membranous part\",\n      \"english\": \"membranous part of male urethra\"\n    },\n    {\n      \"arabic\": \"corpus spongiosum\",\n      \"english\": \"corpus spongiosum of penis\"\n    },\n    {\n      \"arabic\": \"urinary bladder\",\n      \"english\": \"urinary bladder\"\n    }\n  ]\n}\n```"
+ "raw": "```json\n{\n  \"terms\": [\n    {\n      \"arabic\": \"membranous\",\n      \"english\": \"membranous\"\n    },\n    {\n      \"arabic\": \"corpus\",\n      \"english\": \"corpus\"\n    },\n    {\n      \"arabic\": \"spongiosum\",\n      \"english\": \"spongiosum\"\n    },\n    {\n      \"arabic\": \"external\",\n      \"english\": \"external\"\n    },\n    {\n      \"arabic\": \"urethral\",\n      \"english\": \"urethral\"\n    },\n    {\n      \"arabic\": \"opening\",\n      \"english\": \"opening\"\n    },\n    {\n      \"arabic\": \"orifice\",\n      \"english\": \"orifice\"\n    },\n    {\n      \"arabic\": \"navicular\",\n      \"english\": \"navicular\"\n    },\n    {\n      \"arabic\": \"fossa\",\n      \"english\": \"fossa\"\n    },\n    {\n      \"arabic\": \"urinary\",\n      \"english\": \"urinary\"\n    },\n    {\n      \"arabic\": \"bladder\",\n      \"english\": \"bladder\"\n    },\n    {\n      \"arabic\": \"muscle\",\n      \"english\": \"muscle\"\n    },\n    {\n      \"arabic\": \"internal\",\n      \"english\": \"internal\"\n    },\n    {\n      \"arabic\": \"neck\",\n      \"english\": \"neck\"\n    },\n    {\n      \"arabic\": \"ejaculatory\",\n      \"english\": \"ejaculatory\"\n    },\n    {\n      \"arabic\": \"duct\",\n      \"english\": \"duct\"\n    },\n    {\n      \"arabic\": \"ducts\",\n      \"english\": \"ducts\"\n    }\n  ]\n}\n```"
 }

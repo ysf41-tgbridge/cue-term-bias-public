@@ -274,7 +274,8 @@ def ta2_order(path=None) -> list[tuple[int, str]]:
     return rows
 
 
-def active_set(seeds: list[str], radius: int = 250, cap: int = 300, path=None) -> list[str]:
+def active_set(seeds: list[str], radius: int = 250, cap: int = 300, path=None,
+               max_words: int = 3) -> list[str]:
     """Per-lecture candidate vocabulary, seeded from the lecture topic and the TA2 order.
 
     TA2 is laid out by system, so the rows within `radius` of a seed row are the seed's anatomical
@@ -294,7 +295,24 @@ def active_set(seeds: list[str], radius: int = 250, cap: int = 300, path=None) -
             if t and (t not in dist or d < dist[t]):
                 dist[t] = d
     ordered = [t for t, _ in sorted(dist.items(), key=lambda kv: (kv[1], kv[0]))]
-    return ordered[:cap] if cap else ordered
+    # A lecture says single words and short phrases, not TA2's long descriptive names: keep the
+    # head noun and each content word of every neighbourhood term, then the short phrases.
+    words: dict[str, int] = {}
+    phrases: list[str] = []
+    for t in ordered:
+        parts = t.split()
+        if len(parts) <= max_words:
+            phrases.append(t)
+        for w in parts:
+            words.setdefault(w, dist[t])
+    word_list = [w for w, _ in sorted(words.items(), key=lambda kv: (kv[1], kv[0]))]
+    out: list[str] = []
+    seen = set()
+    for t in word_list + phrases:
+        if t not in seen:
+            seen.add(t)
+            out.append(t)
+    return out[:cap] if cap else out
 
 
 # ---------------------------------------------------------------- English-side repair

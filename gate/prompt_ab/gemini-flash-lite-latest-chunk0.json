@@ -2,45 +2,53 @@
  "model": "gemini-flash-lite-latest",
  "chunk": 0,
  "status": "ok",
- "seconds": 1.5,
- "proposed": 9,
+ "seconds": 9.7,
+ "proposed": 11,
  "pairs": [
   {
-   "arabic": "urinary bladder",
-   "english": "urinary bladder"
+   "arabic": "neck",
+   "english": "neck"
   },
   {
-   "arabic": "neck of the urinary bladder",
-   "english": "neck of bladder"
+   "arabic": "urinary",
+   "english": "urinary"
   },
   {
-   "arabic": "internal urethral opening",
-   "english": "internal urethral orifice"
+   "arabic": "bladder",
+   "english": "bladder"
   },
   {
-   "arabic": "external urethral opening",
-   "english": "external orifice of male urethra"
+   "arabic": "body",
+   "english": "body"
   },
   {
-   "arabic": "ejaculatory duct",
-   "english": "ejaculatory duct"
+   "arabic": "muscular",
+   "english": "muscular"
   },
   {
-   "arabic": "ejaculatory duct",
-   "english": "ejaculatory duct"
+   "arabic": "internal",
+   "english": "internal"
   },
   {
-   "arabic": "ejaculatory duct",
-   "english": "ejaculatory duct"
+   "arabic": "urethral",
+   "english": "urethral"
   },
   {
-   "arabic": "ejaculatory duct",
-   "english": "ejaculatory duct"
+   "arabic": "opening",
+   "english": "opening"
   },
   {
-   "arabic": "ejaculatory duct",
-   "english": "ejaculatory duct"
+   "arabic": "external",
+   "english": "external"
+  },
+  {
+   "arabic": "ejaculatory",
+   "english": "ejaculatory"
+  },
+  {
+   "arabic": "duct",
+   "english": "duct"
   }
  ],
- "raw": "```json\n{\"terms\":[{\"arabic\":\"urinary bladder\",\"english\":\"urinary bladder\"},{\"arabic\":\"neck of the urinary bladder\",\"english\":\"neck of bladder\"},{\"arabic\":\"internal urethral opening\",\"english\":\"internal urethral orifice\"},{\"arabic\":\"external urethral opening\",\"english\":\"external orifice of male urethra\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"},{\"arabic\":\"ejaculatory duct\",\"english\":\"ejaculatory duct\"}]}\n```"
+ "raw": "```json\n{\"terms\":[{\"arabic\":\"neck\",\"english\":\"neck\"},{\"arabic\":\"urinary\",\"english\":\"urinary\"},{\"arabic\":\"bladder\",\"english\":\"bladder\"},{\"arabic\":\"body\",\"english\":\"body\"},{\"arabic\":\"muscular\",\"english\":\"muscular\"},{\"arabic\":\"internal\",\"english\":\"internal\"},{\"arabic\":\"urethral\",\"english\":\"urethral\"},{\"arabic\":\"opening\",\"english\":\"opening\"},{\"arabic\":\"external\",\"english\":\"external\"},{\"arabic\":\"ejaculatory\",\"english\":\"ejaculatory\"},{\"arabic\":\"duct\",\"english\":\"duct\"}]}\n```"
 }
