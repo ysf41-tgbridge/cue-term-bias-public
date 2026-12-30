@@ -280,6 +280,11 @@ open("/tmp/patch_engine.py", "w").write(PATCH_ENGINE)
 r = sh("python /tmp/patch_engine.py", check=True)
 log("engine patch: " + (r.stdout + r.stderr).strip()[-200:])
 
+# Cohere only: the Whisper path is removed from the pipeline itself, not just left unused
+sh("wget -qO /tmp/patch_nowhisper.py https://raw.githubusercontent.com/ysf41-tgbridge/cue-term-bias-public/main/colab/patch_nowhisper.py")
+r = sh("python /tmp/patch_nowhisper.py", check=True)
+log("whisper removal: " + (r.stdout + r.stderr).strip()[-200:])
+
 open("/tmp/patch_v3.py", "w").write(PATCH_V3)
 r = sh("python /tmp/patch_v3.py", check=True)
 log("v3 patch: " + (r.stdout + r.stderr).strip()[-300:])
