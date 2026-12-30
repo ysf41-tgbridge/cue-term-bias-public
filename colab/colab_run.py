@@ -159,7 +159,7 @@ from concurrent.futures import ThreadPoolExecutor
 # flight, and thinking is set to low so the output budget is spent on the answer, not on reasoning
 # (a medium-thinking call on a 12k budget was being cut off mid-JSON, which is what forced the
 # truncation retries in the first place).
-_GEM_SEM = threading.Semaphore(2)
+_GEM_SEM = threading.Semaphore(3)
 
 def gem(prompt, body, mo=30000, think="low"):
     with _GEM_SEM:
@@ -220,15 +220,18 @@ def _verdicts(items):
     """Skeptic pass: 80 proposals per call, a few integers back, one call at a time."""
     if not items:
         return set()
-    drops = set()
-    for i in range(0, len(items), 80):
-        batch = items[i:i + 80]
+    def one(batch):
         payload = [{"id": it["id"], "span": it["span"], "english": it["english"], "ctx": (it["context"] or "")[:150]} for it in batch]
-        r = gem("Reject any proposal where the span is not really a rendering of that English term in its line, or that invents words the lecturer did not say. Be strict. Return JSON {\"drop\":[id,...]} listing ONLY the ids to reject. Proposals:\n" + json.dumps(payload, ensure_ascii=False), "(medical lecture)", 4000)
+        r = gem("Reject any proposal where the span is not really a rendering of that English term in its line, or that invents words the lecturer did not say. Be strict. Return JSON {\"drop\":[id,...]} listing ONLY the ids to reject. Proposals:\n" + json.dumps(payload, ensure_ascii=False), "(medical lecture)", 5000)
         if not r:
             print("verdict batch failed, keeping its", len(batch), "proposals", flush=True)
-            continue
-        drops |= {int(x) for x in (r.get("drop") or []) if str(x).lstrip("-").isdigit()}
+            return set()
+        return {int(x) for x in (r.get("drop") or []) if str(x).lstrip("-").isdigit()}
+    batches = [items[i:i + 100] for i in range(0, len(items), 100)]
+    drops = set()
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        for d in ex.map(lambda b: one(b), batches):
+            drops |= d
     return {it["id"] for it in items} - drops
 
 def debate(text, topic):
@@ -236,11 +239,14 @@ def debate(text, topic):
     expert = str(topic.get("expert") or "medical educator")
     tp = gem("Read this ASR transcript of a medical lecture. Return JSON {\"topic\":str,\"expert\":str} where expert is the specific specialist who would teach it (e.g. 'renal physiologist').", "\n".join(lines[:60]), 1500)
     expert = str(tp.get("expert") or expert)[:60]
-    eds = []
-    for a in range(0, n, seg):
+    def one(a):
         sb = "\n".join("%d|%s" % (i, TS.sub("", lines[i])) for i in range(a, min(n, a + seg)))
         r = gem("You are a " + expert + ". Propose fixes: English medical terms the ASR wrote in Arabic letters or garbled, in these lines (line numbers are global). Span copied EXACTLY from the line (1-3 words), exact standard English term, never add unsaid content. Return JSON {\"edits\":[{\"line\":int,\"span\":str,\"english\":str}]}.", sb, 24000, think="medium")
-        eds += [e for e in (r.get("edits") or []) if isinstance(e, dict) and "span" in e and "english" in e and "line" in e]
+        return [e for e in (r.get("edits") or []) if isinstance(e, dict) and "span" in e and "english" in e and "line" in e]
+    eds = []
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        for lst in ex.map(lambda a: one(a), range(0, n, seg)):
+            eds += lst
     items = []
     for k, e in enumerate(eds):
         try:
