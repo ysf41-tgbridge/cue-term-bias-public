@@ -82,7 +82,7 @@ log("transformers " + sh("python -c 'import transformers,torch;print(transformer
 
 # ---------------- stage 3: code + audio ----------------
 t = time.time()
-sh("rm -rf /tmp/bot /tmp/res")
+sh("rm -rf /tmp/bot /tmp/res /tmp/out /tmp/glossary.json")
 sh("git clone -q %s /tmp/bot" % BOT_REPO)
 sh("git clone -q %s /tmp/res" % RES_REPO)
 sh("curl -sL -o /tmp/lecture.m4a %s" % AUDIO_URL)
