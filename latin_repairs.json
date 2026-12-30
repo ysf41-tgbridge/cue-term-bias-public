@@ -1,0 +1,9 @@
+{
+  "note": "Garbled English phrases the engine and the layer leave behind, with the canonical phrase. Word-boundary match, case of the first letter preserved. Adding an entry here needs no code change; the tests read this file.",
+  "repairs": {
+    "ejaculate duct": "ejaculatory duct",
+    "ejaculate ducts": "ejaculatory ducts",
+    "vas difference": "vas deferens",
+    "vas differences": "vas deferens"
+  }
+}
