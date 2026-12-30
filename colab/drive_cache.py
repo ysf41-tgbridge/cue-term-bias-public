@@ -17,9 +17,12 @@ def du(p):
 
 # ---- 1. fresh download from Hugging Face (measured) ----
 from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
+DT = torch.float16 if DEV == "cuda" else torch.float32
+log("device %s (%s)" % (DEV, DT))
 t = time.time()
 proc = AutoProcessor.from_pretrained(MODEL)
-m = AutoModelForSpeechSeq2Seq.from_pretrained(MODEL, dtype=torch.float16).to("cuda")
+m = AutoModelForSpeechSeq2Seq.from_pretrained(MODEL, dtype=DT).to(DEV)
 download_and_load = round(time.time() - t, 1)
 log("HF download + load %.1fs (cache %s)" % (download_and_load, du(HUB)))
 
@@ -52,11 +55,12 @@ del m
 torch.cuda.empty_cache()
 t = time.time()
 proc2 = AutoProcessor.from_pretrained(DST)
-m2 = AutoModelForSpeechSeq2Seq.from_pretrained(DST, dtype=torch.float16).to("cuda")
+m2 = AutoModelForSpeechSeq2Seq.from_pretrained(DST, dtype=DT).to(DEV)
 drive_load = round(time.time() - t, 1)
 log("LOAD FROM DRIVE %.1fs" % drive_load)
 
 print("DRIVE_RESULT " + json.dumps({
+    "device": DEV,
     "hf_download_and_load_seconds": download_and_load,
     "copy_to_drive_seconds": copy_s,
     "drive_load_seconds": drive_load,
