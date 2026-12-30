@@ -1,0 +1,56 @@
+name: pairs-raw
+# The two models' raw pair lists on the same six chunks, nothing applied and nothing judged.
+# Runs when this workflow or pairs_raw.py lands on main; the results go to a branch named after
+# the run so the push can never be rejected as non-fast-forward.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pairs_raw.py'
+      - '.github/workflows/pairs-raw.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pairs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: english lexicon for the tests
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq hunspell-en-us
+      - name: tests
+        env:
+          GEMINI_API_KEY: unused
+        run: python -m unittest discover -s tests -v
+      - name: raw pairs from both models
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CHUNKS: '6'
+        run: python pairs_raw.py
+      - name: keep the output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pairs-raw-output
+          path: pairs/*.json
+          if-no-files-found: warn
+      - name: commit results
+        if: always()
+        run: |
+          set -x
+          git config user.name "cue-runner"
+          git config user.email "cue-runner@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B pairs-raw-results origin/main
+          git add -A pairs
+          git commit -m "pairs-raw: both models' raw pairs [skip ci]" || echo "nothing to commit"
+          git push origin HEAD:pairs-raw-results-${{ github.run_id }}
