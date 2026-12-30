@@ -295,7 +295,7 @@ os.environ.update({
     "ASR_T1": "1",
     "T1_TOPIC": "Renal Anatomy",
     "T1_CHUNK": "600",
-    "IMAGES": "1",
+    "IMAGES": "0",
     "TERMGATE": "1",
     "WIN_WORKERS": "4",
     "V3_GLOSSARY_FILE": GLOSS,
