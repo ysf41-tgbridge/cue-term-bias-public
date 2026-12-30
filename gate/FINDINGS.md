@@ -230,3 +230,19 @@ Measured on the three lectures, unknown English before (flat 24,624-term lexicon
 Sectioning on its own made the embryology lecture worse (55 unknown with embryonic structures alone):
 a lecture on renal embryology still says kidney, ureter, bladder, and its congenital terms
 (epispadias, hypospadias, oligohydramnios, polycystic) live in MeSH C, not A. The base chain fixed both.
+
+## 2026-12-30 11:00: the review loop, run once end to end on Renal_8d
+
+The gate's own log on the production transcript listed: podental, podontal, podendral, venile,
+micturation, dornal, re-prostatic, pre-prostatic. Each was read against the transcript, mapped to the
+term the lecturer said, and kept only if the target is a lexicon term. Two entries were dropped by that
+check (re-prostatic until the lexicon carried pre-prostatic; infero-vesicle, because infero-vesical is
+not a lexicon term).
+
+| Renal_8d production text | canonical | inventions | unknown English |
+| --- | --- | --- | --- |
+| before the table | 130/155 | 34 | 21 |
+| after the review loop | 132/155 | 29 | 10 |
+
+The loop took a few minutes and needs a human eye on each entry: of the eight candidates, six were
+mishearings, one was a lexicon gap and one was a fragment of a longer word.
