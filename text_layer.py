@@ -7,6 +7,13 @@ Rule:   an Arabic-script token is replaced only when exactly one glossary term's
         skeleton matches it within one edit. Two or more candidates, or a near match that is
         not unique, leaves the span untouched and records it as needs_review. Nothing else in
         the text is touched: no insertion, no reordering, no replacement of Arabic prose.
+
+Short terms: a glossary term whose Arabic skeleton is under 4 consonants (anus نس, vagina فجن,
+        vein فن) can never match under the skeleton rule above, and one edit on a 2-3 consonant
+        skeleton would let ordinary Arabic words match. Those terms are reachable only through
+        CURATED_SHORT, an exact-surface-form table: the token must be the listed Arabic form
+        itself, after normalisation and no other change. No skeleton match, no edit distance,
+        no clitic stripping beyond a leading و.
 """
 from __future__ import annotations
 
@@ -23,6 +30,31 @@ import translit  # noqa: E402
 ARABIC = re.compile(r"[\u0621-\u064A]{2,}")
 LATIN = re.compile(r"[A-Za-z][A-Za-z\-]{2,}")
 
+# Terms whose Arabic skeleton is shorter than the 4-consonant floor, with the exact Arabic
+# forms they were spoken as in Renal_8d. Exact surface match only; see module docstring.
+CURATED_SHORT = {
+    "anus": ("الانس",),
+    "clitoris": ("الكليترس", "كليترس"),
+    "vagina": ("الفاجينا",),
+    "veins": ("الفينز",),
+    "viscera": ("الفيسرا",),
+}
+
+
+def ar_surface(token: str) -> str:
+    """Shape of a token for exact curated matching: no diacritics, no tatweel, letter variants folded."""
+    s = translit.unicodedata.normalize("NFKC", token)
+    s = translit.AR_DIACRITICS.sub("", s).replace("\u0640", "")
+    return s.translate(translit.AR_NORM)
+
+
+def curated_index() -> dict[str, str]:
+    idx = {}
+    for term, forms in CURATED_SHORT.items():
+        for form in forms:
+            idx[ar_surface(form)] = term
+    return idx
+
 
 def glossary_from_texts(texts: list[str]) -> list[str]:
     """The model's own vocabulary: every Latin term it produced in its own passes over the clip."""
@@ -36,27 +68,43 @@ def glossary_from_texts(texts: list[str]) -> list[str]:
     return sorted(out)
 
 
-def index_glossary(glossary: list[str]) -> dict[str, str]:
+def index_glossary(glossary: list[str], floor: int = 4) -> dict[str, str]:
     """Arabic skeleton of each term's transliteration -> the English term."""
     idx = {}
     for term in glossary:
         sk = translit.ar_skeleton(translit.en_to_ar(term))
-        if len(sk) >= 4:
+        if len(sk) >= floor:
             idx.setdefault(sk, term)
     return idx
 
 
-def repair(text: str, glossary: list[str]) -> tuple[str, list[dict], list[dict]]:
-    idx = index_glossary(glossary)
+def repair(text: str, glossary: list[str], floor: int = 4, curated: bool = True
+           ) -> tuple[str, list[dict], list[dict]]:
+    """floor=4, curated=False is exactly the pre-fix behaviour."""
+    idx = index_glossary(glossary, floor)
+    short = curated_index() if curated else {}
     keys = list(idx)
     replaced, review = [], []
     out = []
     pos = 0
     for m in ARABIC.finditer(text):
         tok = m.group()
+        if short:
+            surf = ar_surface(tok)
+            term = short.get(surf)
+            prefix = ""
+            if term is None and surf.startswith("و"):
+                term = short.get(surf[1:])
+                prefix = "و" if term else ""
+            if term is not None:
+                out.append(text[pos:m.start()])
+                out.append((prefix + " " if prefix else "") + term)
+                pos = m.end()
+                replaced.append({"arabic": tok, "term": term, "how": "curated_exact"})
+                continue
         core = tok
         sk = translit.ar_skeleton(core)
-        if len(sk) < 4:
+        if len(sk) < floor:
             continue
         exact = idx.get(sk)
         near = [k for k in keys if translit.edit_distance_le1(sk, k)] if not exact else [sk]
