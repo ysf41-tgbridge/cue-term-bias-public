@@ -76,6 +76,27 @@ def dfn3(src: pathlib.Path, dst: pathlib.Path, work: pathlib.Path) -> dict:
             "binary_sha256": DF_BIN_SHA, "model_sha256": DF_MODEL_SHA, "delay_compensation": True}
 
 
+def peak_normalise(src: pathlib.Path, dst: pathlib.Path, target_db: float = -1.0) -> dict:
+    """Peak-normalise to a fixed ceiling: one pass to read max_volume, one to apply the gain.
+
+    loudnorm targets loudness (EBU R128) and leaves peaks wherever they fall; this targets the peak
+    itself, which is what the "raise the gain" arm is about.
+    """
+    t0 = time.time()
+    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(src), "-af", "volumedetect",
+                        "-f", "null", "-"], check=True, capture_output=True, text=True)
+    max_db = None
+    for line in (r.stderr or "").splitlines():
+        if "max_volume:" in line:
+            max_db = float(line.split("max_volume:")[1].split("dB")[0].strip())
+    assert max_db is not None, "volumedetect gave no max_volume"
+    gain = round(target_db - max_db, 2)
+    run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(src), "-af", f"volume={gain}dB",
+         "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(dst)])
+    return {"arm": "peak", "measured_max_db": max_db, "gain_db": gain, "target_db": target_db,
+            "seconds": round(time.time() - t0, 2), "sha256": sha(dst), "bytes": dst.stat().st_size}
+
+
 def transcribe(wav: pathlib.Path, outdir: pathlib.Path, tag: str) -> dict:
     import torch
     from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
@@ -116,11 +137,16 @@ def main(argv: list[str]) -> int:
     arms = []
     if which in ("levels", "both"):
         arms.append(("levels", lev))
-    if which in ("dfn3", "both"):
+    if which in ("dfn3", "both", "dfn3peak"):
         den = outdir / "dfn3_16k.wav"
         meta["arms"]["dfn3"] = dfn3(lev, den, work)
         print("DFN3", json.dumps(meta["arms"]["dfn3"]), flush=True)
         arms.append(("dfn3", den))
+    if which in ("dfn3peak", "both"):
+        pk = outdir / "dfn3peak_16k.wav"
+        meta["arms"]["dfn3peak"] = peak_normalise(den, pk)
+        print("PEAK", json.dumps(meta["arms"]["dfn3peak"]), flush=True)
+        arms = [a for a in arms if a[0] != "dfn3"] + [("dfn3peak", pk)]
 
     for tag, wav in arms:
         meta["arms"][tag].update(transcribe(wav, outdir, tag))

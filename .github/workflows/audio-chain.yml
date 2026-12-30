@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arm: [levels, dfn3]
+        arm: [levels, dfn3, dfn3peak]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
