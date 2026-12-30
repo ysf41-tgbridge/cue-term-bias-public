@@ -348,7 +348,9 @@ res = {}
 try:
     import gemma_rerun as gr
     import termgate as tg
-    cands = sorted(sh("find %s -name '*.txt' -size +2k" % OUT).stdout.split())
+    # score the FINAL transcript (after the term layer and the gate), never the raw first pass
+    final = os.path.join(OUT, "lecture.transcript.txt")
+    cands = [final] if os.path.exists(final) else sorted(sh("find %s -name '*.txt' -size +2k" % OUT).stdout.split())
     text, best = "", "none"
     for c in cands:
         d = open(c, encoding="utf-8", errors="replace").read()
