@@ -186,3 +186,18 @@ rectovesical, suprapubic, bulbourethral, ilioinguinal, intrabulbar). Renal Embry
 So the automatic part of the loop is the report, not the table: a table built from a lecture's own log
 would fix about one item per lecture. The table only earns its keep when the lexicon already covers the
 lecture's real vocabulary, which is a lexicon-widening job (FMA words), not a repair job.
+
+## 2026-12-30 10:53: FMA words in the production lexicon (data only)
+
+10,069 words from FMA's labels and synonyms joined the TA2 lexicon in tg-drive-bridge
+(`termlex_fma_words.txt`, 100 KB, data only; gate logic and table unchanged). Lexicon 17,841 -> 24,624.
+
+| lecture | unknown before | after FMA |
+| --- | --- | --- |
+| Renal Anatomy (102 min) | 53 | 30 |
+| Renal Embryology (43 min) | 45 | 27 |
+| Renal_8d production text | 23 | 22 |
+
+Renal_8d repairs still fire: 130/34 -> 132/30. What is left per lecture is ~30 lines of ordinary English
+words and word fragments (otomy, cysto, epi, s-) plus one or two real mishearings (tri-cone -> trigone),
+so a hand review of 5-10 minutes per lecture is realistic.
