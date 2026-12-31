@@ -331,7 +331,8 @@ transcript = os.path.join(OUT, "lecture.transcript.txt")
 have_t = os.path.exists(transcript) and os.path.getsize(transcript) > 2000
 log("reusing transcript for notes/questions: %s" % have_t)
 
-for mode in ("notes", "questions"):
+_stages = [x.strip() for x in (os.environ.get("STAGES") or "verbatim,notes,questions").split(",") if x.strip()]
+for mode in [m for m in ("notes", "questions") if m in _stages]:
     t = time.time()
     cmd = [sys.executable, "-u", "lecture.py", "/tmp/lecture.m4a", OUT, "--mode", mode, "--title", "Renal 8d", "--nofigs"]
     if have_t:
