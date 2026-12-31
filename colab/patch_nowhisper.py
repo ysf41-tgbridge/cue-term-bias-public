@@ -11,8 +11,12 @@ What this rewrites:
 import pathlib
 import py_compile
 
-p = pathlib.Path("/tmp/bot/lecture.py")
+import sys
+p = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/bot/lecture.py")
 src = p.read_text()
+if "the Whisper transcription path is removed" in src:
+    print("whisper removal already applied", flush=True)
+    raise SystemExit(0)
 
 
 def cut(start_marker, end_marker, replacement):
