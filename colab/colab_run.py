@@ -161,13 +161,20 @@ from concurrent.futures import ThreadPoolExecutor
 # truncation retries in the first place).
 _GEM_SEM = threading.Semaphore(2)
 
-def gem(prompt, body, mo=30000, think="low"):
-    with _GEM_SEM:
-        try:
-            return lecture.gemini_json(prompt, body, max_out=mo, think=think)
-        except Exception as e:
-            print("v3 gemini call failed:", str(e)[:120], flush=True)
-            return {}
+def gem(prompt, body, mo=30000, think="low", tries=2):
+    """Same retry rule as v3.groq: a failed call is re-sent once rather than silently deleting the
+    proposer's contribution. This function is what the GPU run actually uses, so the retry has to
+    live here too, not only in v3.py."""
+    last = ""
+    for a in range(tries):
+        with _GEM_SEM:
+            try:
+                return lecture.gemini_json(prompt, body, max_out=mo, think=think)
+            except Exception as e:
+                last = str(e)[:120]
+                print("v3 gemini call failed (try %d/%d):" % (a + 1, tries), last, flush=True)
+        if a + 1 < tries: time.sleep(2)
+    return {}
 
 def _par2(fns):
     """Two independent proposers side by side; a failed step yields {}."""
@@ -196,10 +203,25 @@ def build_glossary_topic(topic_hint):
     terms += [x.strip().lower() for x in (r.get("terms") or []) if isinstance(x, str) and 3 <= len(x) <= 45]
     return list(dict.fromkeys(terms))
 
+def _full_spans(n, size=120, cap=6):
+    """Part boundaries for the whole-transcript proposer: ~120 lines a part, at most 6 parts."""
+    parts = min(max(1, (n + size - 1) // size), cap)
+    size = (n + parts - 1) // parts
+    return [(i, min(n, i + size)) for i in range(0, n, size)]
+
 def fullctx(text, hint):
-    lines = text.split("\n"); body = "\n".join("%d|%s" % (i, TS.sub("", l)) for i, l in enumerate(lines))
-    r = gem("This is the complete noisy ASR transcript (Egyptian Arabic with English medical terms) of ONE medical lecture. Use your understanding of the whole lecture to find English medical terms that the ASR wrote in Arabic letters or garbled, and give the exact standard English term. Rules: span copied EXACTLY from the line, 1-3 consecutive words; only genuine English medical terms that the lecturer evidently said; never translate ordinary Arabic words; never add content that was not said; skip when unsure. Possible terms (hint only): " + "; ".join(hint[:250]) + ". Return JSON {\"edits\":[{\"line\":int,\"span\":str,\"english\":str}]}.", body, 30000, think="medium")
-    return [("full", str(e["span"]).strip(), str(e["english"]).strip().lower()) for e in (r.get("edits") or []) if isinstance(e, dict) and "span" in e and "english" in e]
+    """One call for a short lecture, several for a long one. A single call on a 50-minute transcript
+    collapsed to a handful of proposals (7 on Renal 8e against 117 on 8d), so the transcript is split
+    and each part is tagged: the per-proposer counts then show full1, full2, ... instead of one full."""
+    lines = text.split("\n"); spans = _full_spans(len(lines)); props = []
+    for k, (a, b) in enumerate(spans):
+        body = "\n".join("%d|%s" % (i, TS.sub("", lines[i])) for i in range(a, b))
+        part = "" if len(spans) == 1 else " This is part %d of %d of the transcript and line numbers are global; only propose fixes for lines in this part." % (k + 1, len(spans))
+        r = gem("This is a noisy ASR transcript (Egyptian Arabic with English medical terms) of ONE medical lecture." + part + " Use your understanding of the lecture to find English medical terms that the ASR wrote in Arabic letters or garbled, and give the exact standard English term. Rules: span copied EXACTLY from the line, 1-3 consecutive words; only genuine English medical terms that the lecturer evidently said; never translate ordinary Arabic words; never add content that was not said; skip when unsure. Possible terms (hint only): " + "; ".join(hint[:250]) + ". Return JSON {\"edits\":[{\"line\":int,\"span\":str,\"english\":str}]}.", body, 30000, think="medium")
+        tag = "full" if len(spans) == 1 else "full%d" % (k + 1)
+        props += [(tag, str(e["span"]).strip(), str(e["english"]).strip().lower()) for e in (r.get("edits") or []) if isinstance(e, dict) and "span" in e and "english" in e]
+    print("v3: full-context parts", [b - a for a, b in spans], flush=True)
+    return props
 
 _orig_build_glossary = build_glossary
 
@@ -216,8 +238,12 @@ def build_glossary(text, topic_hint, prior):
             print("v3 glossary file failed:", str(e)[:100], flush=True)
     return _orig_build_glossary(text, topic_hint, prior)
 
+UNVETTED = [0]   # proposals kept without a skeptic verdict: never count these as vetted
+
 def _verdicts(items):
-    """Skeptic pass: 80 proposals per call, a few integers back, one call at a time."""
+    """Skeptic pass: 80 proposals per call, a few integers back, one call at a time. A batch that
+    cannot be reviewed is kept (dropping it would silently lose the proposer's work), so every kept
+    proposal is counted here and the count goes into the RESULT line."""
     if not items:
         return set()
     drops = set()
@@ -226,7 +252,8 @@ def _verdicts(items):
         payload = [{"id": it["id"], "span": it["span"], "english": it["english"], "ctx": (it["context"] or "")[:150]} for it in batch]
         r = gem("Reject any proposal where the span is not really a rendering of that English term in its line, or that invents words the lecturer did not say. Be strict. Return JSON {\"drop\":[id,...]} listing ONLY the ids to reject. Proposals:\n" + json.dumps(payload, ensure_ascii=False), "(medical lecture)", 5000)
         if not r:
-            print("verdict batch failed, keeping its", len(batch), "proposals", flush=True)
+            UNVETTED[0] += len(batch)
+            print("verdict batch failed, keeping its", len(batch), "proposals UNVETTED (total", UNVETTED[0], ")", flush=True)
             continue
         drops |= {int(x) for x in (r.get("drop") or []) if str(x).lstrip("-").isdigit()}
     return {it["id"] for it in items} - drops
@@ -369,6 +396,13 @@ try:
         "repairs": len(glog2), "unknown_terms": len(unk), "unknown_sample": unk[:20],
         "raw_invented_sample": raw["invented"][:20], "missing_sample": raw["missing"][:20],
     }
+    try:
+        _v3 = json.loads(open(os.path.join(OUT, "lecture.v3_log.json"), encoding="utf-8").read())
+        res["unvetted_proposals"] = _v3.get("unvetted")
+    except Exception as e:
+        res["unvetted_proposals"] = None
+        log("v3 log unreadable: %s" % str(e)[:120])
+    log("UNVETTED proposals kept without a skeptic verdict: %s" % res.get("unvetted_proposals"))
     log("SCORE raw %s inv %d | gated %s inv %d | repairs %d | unknown %d"
         % (raw["coverage"], raw["invention_count"], gated["coverage"], gated["invention_count"], len(glog2), len(unk)))
 except Exception as e:
@@ -391,6 +425,7 @@ summary = {
     "marks": marks,
     "audio_seconds": dur,
     "scores": res,
+    "unvetted_proposals": res.get("unvetted_proposals"),
     "files": files,
 }
 open(os.path.join(OUT, "run_summary.json"), "w").write(json.dumps(summary, indent=1, ensure_ascii=False))
