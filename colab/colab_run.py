@@ -18,7 +18,7 @@ import sys
 import time
 
 T0 = time.time()
-AUDIO_URL = "https://raw.githubusercontent.com/ysf41-tgbridge/cue-term-bias-public/main/renal8d_full.m4a"
+AUDIO_URL = os.environ.get("AUDIO_URL") or "https://raw.githubusercontent.com/ysf41-tgbridge/cue-term-bias-public/main/renal8d_full.m4a"
 BOT_REPO = "https://github.com/ysf41-tgbridge/cue-term-bias-public.git".replace("cue-term-bias-public", "tg-drive-bridge")
 RES_REPO = "https://github.com/ysf41-tgbridge/cue-term-bias-public.git"
 OUT = "/tmp/out"
